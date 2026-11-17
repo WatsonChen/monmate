@@ -594,6 +594,11 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
                         className="text-xs font-semibold text-charcoal/50 hover:text-charcoal">查看異常紀錄</button>
                     </div>
                   )}
+                  {event.openRegistration && !event.isEnded && (
+                    <p className="mt-1 text-xs leading-5 text-charcoal/50">
+                      暫停後，新的人無法再報名；已報名的人照常報到。「異常紀錄」是被擋下的可疑或過於頻繁的報名。
+                    </p>
+                  )}
                   {pauseMsg && <p className="mt-1 text-xs font-semibold text-red-500">{pauseMsg}</p>}
                   {abuseRows && (
                     <ul className="mt-2 grid gap-1 text-xs text-charcoal/60">
@@ -615,6 +620,7 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
                       ? "活動開始才能報到"
                       : `開始前 ${event.selfCheckInBufferMinutes} 分鐘`}
                   </p>
+                  <p className="mt-0.5 text-xs text-charcoal/50">來賓掃現場 QR 自己報到的時段，工作人員掃票不受限制。</p>
                 </div>
                 {event.description && (
                   <div className="sm:col-span-2">

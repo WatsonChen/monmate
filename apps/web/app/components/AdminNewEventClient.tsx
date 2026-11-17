@@ -122,6 +122,7 @@ export function AdminNewEventClient() {
             <h2 className="text-lg font-bold">活動基本資料</h2>
             <p className="text-sm text-charcoal/60">
               目前剩餘 <span className="font-bold text-orange">{credits}</span> 點
+              <span className="text-charcoal/50">・每位報名者使用 1 點</span>
             </p>
           </div>
         </div>
@@ -238,28 +239,6 @@ export function AdminNewEventClient() {
           )}
         </div>
 
-        {/* 報名欄位 */}
-        <div className="mt-5">
-          <label className="flex items-start gap-2 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={registrationRequired}
-              onChange={(e) => setRegistrationRequired(e.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded accent-orange"
-            />
-            <div>
-              <p className="text-sm font-semibold">需要填寫報名資訊才能取得 QR Code</p>
-              <p className="mt-0.5 text-xs text-charcoal/55">受邀者填寫完成後才會顯示 QR Code</p>
-            </div>
-          </label>
-
-          {registrationRequired && (
-            <div className="mt-3 ml-6">
-              <RegistrationFieldsEditor fields={regFields} onChange={setRegFields} />
-            </div>
-          )}
-        </div>
-
         {/* 公開報名開關 */}
         <div className="mt-4">
           <label className="flex items-start gap-2 cursor-pointer">
@@ -285,6 +264,31 @@ export function AdminNewEventClient() {
               <p className="mt-0.5 text-xs text-charcoal/55">開啟後，收到連結的人可直接在活動頁面報名</p>
             </div>
           </label>
+        </div>
+
+        {/* 進階設定：多數活動不需要動，預設收起來 */}
+        <details className="group mt-5 rounded-lg border border-charcoal/10 bg-paper/60 px-4 py-3">
+          <summary className="cursor-pointer select-none text-sm font-bold">進階設定<span className="ml-2 text-xs font-normal text-charcoal/55">報名資訊欄位、超額報名、自助報到時間（一般活動不用改）</span></summary>
+        {/* 報名欄位 */}
+        <div className="mt-5">
+          <label className="flex items-start gap-2 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={registrationRequired}
+              onChange={(e) => setRegistrationRequired(e.target.checked)}
+              className="mt-0.5 h-4 w-4 rounded accent-orange"
+            />
+            <div>
+              <p className="text-sm font-semibold">需要填寫報名資訊才能取得 QR Code</p>
+              <p className="mt-0.5 text-xs text-charcoal/55">受邀者填寫完成後才會顯示 QR Code</p>
+            </div>
+          </label>
+
+          {registrationRequired && (
+            <div className="mt-3 ml-6">
+              <RegistrationFieldsEditor fields={regFields} onChange={setRegFields} />
+            </div>
+          )}
         </div>
 
         {/* 允許超額報名開關 */}
@@ -339,12 +343,15 @@ export function AdminNewEventClient() {
               min={0}
               value={selfCheckInBufferMinutes}
               onChange={(e) => setSelfCheckInBufferMinutes(e.target.value)}
-              placeholder="留空 = 不限制；0 = 開始才能報到"
+              placeholder="留空＝不限制"
               className="mt-2 h-11 w-full max-w-xs rounded-lg border border-charcoal/15 bg-paper px-3 outline-none focus:border-mint sm:w-48"
             />
           </label>
-          <p className="mt-1 text-xs text-charcoal/55">僅影響來賓自助報到，工作人員現場報到不受限制</p>
+          <p className="mt-1 text-xs leading-5 text-charcoal/55">
+            指來賓掃現場 QR 自己報到的時段。留空：隨時可報到；填 30：開始前 30 分鐘才開放；填 0：活動開始才開放。工作人員掃票不受限制。
+          </p>
         </div>
+        </details>
 
         <button
           type="button"

@@ -158,6 +158,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 {credits !== null && (
                   <Link
                     href="/admin/billing"
+                    title="每位報名者使用 1 點"
                     className="flex h-9 items-center gap-1 rounded-lg border border-orange/20 bg-orange/10 px-2 text-xs font-bold text-orange whitespace-nowrap sm:gap-1.5 sm:px-3"
                   >
                     <CreditCard size={13} className="shrink-0" />
@@ -211,6 +212,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               </div>
             ) : null}
             {children}
+            {/* 手機版沒有側邊欄，登出所有裝置放在頁面最下方 */}
+            <div className="mt-10 border-t border-charcoal/10 pt-4 text-center md:hidden print:hidden">
+              <button
+                type="button"
+                onClick={() => void logoutAll()}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-charcoal/45 hover:text-charcoal"
+              >
+                <ShieldOff size={13} />
+                登出所有裝置
+              </button>
+            </div>
           </div>
         </section>
       </div>
