@@ -29,13 +29,13 @@ export function OnboardingChecklist({ eventId, openRegistration, hasAttendees, h
       done: hasAttendees,
       title: "把名單放進來",
       body: openRegistration
-        ? "用上方「活動頁面」的連結或 LINE 分享，讓大家自己報名；也可以在下方報名名單直接新增或匯入 Excel。"
+        ? "用下方「活動頁面」的連結或 LINE 分享，讓大家自己報名；也可以在下方報名名單直接新增或匯入 Excel。"
         : "在下方報名名單新增參與者或匯入 Excel，再從每位參與者寄出邀請連結。"
     },
     {
       done: hasStaff || hasCheckIns,
       title: "準備現場報到",
-      body: "按上方「現場 QR」下載並貼在入口，來賓可以自己掃碼報到；現場有人協助的話，用「工作人員」新增帳號，他們用手機掃來賓票券就好。（沒有人手協助可略過）"
+      body: "按下方「現場 QR」下載並貼在入口，來賓可以自己掃碼報到；現場有人協助的話，用「工作人員」新增帳號，他們用手機掃來賓票券就好。（沒有人手協助可略過）"
     },
     {
       done: hasCheckIns,

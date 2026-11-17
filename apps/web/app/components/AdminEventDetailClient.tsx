@@ -505,6 +505,15 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
 
       {event && (
         <>
+          {/* 新手引導放最上面：第一次使用的人先看到下一步，完成後會自己收起來 */}
+          <OnboardingChecklist
+            eventId={event.id}
+            openRegistration={!!event.openRegistration}
+            hasAttendees={attendees.length > 0}
+            hasStaff={staffList.length > 0}
+            hasCheckIns={totalCheckedInCount > 0}
+          />
+
           {/* 活動資訊卡 */}
           <section className="mt-5 rounded-lg border border-charcoal/10 bg-white p-4 sm:p-5">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
@@ -647,14 +656,6 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
               </div>
             </div>
           </section>
-
-          <OnboardingChecklist
-            eventId={event.id}
-            openRegistration={!!event.openRegistration}
-            hasAttendees={attendees.length > 0}
-            hasStaff={staffList.length > 0}
-            hasCheckIns={totalCheckedInCount > 0}
-          />
 
           {/* 超額報名警示 */}
           {event.attendeeLimit != null && totalRegistered > event.attendeeLimit && (

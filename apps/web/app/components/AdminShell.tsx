@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BarChart2, ClipboardCheck, CreditCard, Download, Home, ListChecks, LogOut, QrCode, Users, X, ShieldOff } from "lucide-react";
+import { BarChart2, ClipboardCheck, CreditCard, Download, Home, ListChecks, LogOut, X, ShieldOff } from "lucide-react";
 import { useEffect, useState } from "react";
 import { BrandLogo } from "./BrandLogo";
 import { apiFetch } from "../lib/api";
@@ -14,7 +14,6 @@ const navItems = [
   { label: "活動問卷", icon: ClipboardCheck, href: "/admin/survey" },
   { label: "數據分析", icon: BarChart2, href: "/admin/analytics" },
   { label: "匯出報表", icon: Download, href: "/admin/export" },
-  { label: "工作人員掃描", icon: QrCode, href: "/staff/scan" },
 ];
 
 function isActive(pathname: string, href: string) {
@@ -177,26 +176,26 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 </button>
               </div>
             </div>
-            <nav className="grid grid-cols-3 gap-2 px-3 pb-3 sm:flex sm:max-w-full sm:overflow-x-auto sm:px-4">
-              {navItems.map((item) => {
-                const active = isActive(pathname, item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`flex h-10 min-w-0 items-center justify-center gap-1.5 rounded-lg px-2 text-xs font-bold sm:shrink-0 sm:justify-start sm:gap-2 sm:px-3 sm:text-sm ${
-                      active
-                        ? "bg-mint/30 text-charcoal"
-                        : "bg-paper text-charcoal/65"
-                    }`}
-                  >
-                    <item.icon size={16} className="shrink-0" />
-                    <span className="truncate whitespace-nowrap">{item.label}</span>
-                  </Link>
-                );
-              })}
-            </nav>
           </header>
+
+          {/* 手機導覽：單列、可左右滑，不跟著釘在上方，讓內容有更多空間 */}
+          <nav className="flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-b border-charcoal/10 bg-white px-3 py-2 md:hidden print:hidden sm:px-4">
+            {navItems.map((item) => {
+              const active = isActive(pathname, item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-3 text-sm font-bold ${
+                    active ? "bg-mint/30 text-charcoal" : "bg-paper text-charcoal/65"
+                  }`}
+                >
+                  <item.icon size={16} className="shrink-0" />
+                  <span className="whitespace-nowrap">{item.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
 
           <div className="px-4 py-5 sm:px-6 md:px-8 md:py-7">
             {credits !== null && credits < 0 && !creditReminderDismissed && !isActive(pathname, "/admin/billing") ? (
