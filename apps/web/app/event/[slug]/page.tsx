@@ -66,7 +66,7 @@ export async function generateMetadata({
   const description = event.description || "使用 MonMate 建立的活動報到頁面";
 
   // 分享預覽圖（LINE／FB）優先用活動封面；沒有封面才退回品牌圖。
-  const image = event.coverImageUrl && /^https?:\/\//.test(event.coverImageUrl) ? event.coverImageUrl : "/brand/logo-slogan.png";
+  const image = event.coverImageUrl && /^https?:\/\//.test(event.coverImageUrl) ? event.coverImageUrl : "/brand/og-image.png";
   return {
     title,
     description,

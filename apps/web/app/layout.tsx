@@ -32,13 +32,13 @@ export const metadata: Metadata = {
     title: "MonMate 活動報到系統｜QR Code 報到、線上報名、名單管理",
     description: siteDescription,
     url: "/",
-    images: [{ url: "/brand/logo-slogan.png", alt: "MonMate 活動報到系統" }]
+    images: [{ url: "/brand/og-image.png", width: 1200, height: 630, alt: "MonMate 活動報到系統" }]
   },
   twitter: {
     card: "summary_large_image",
     title: "MonMate 活動報到系統",
     description: siteDescription,
-    images: ["/brand/logo-slogan.png"]
+    images: ["/brand/og-image.png"]
   }
 };
 
