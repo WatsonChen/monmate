@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CONTACT_EMAIL } from "../lib/site-content";
 import Link from "next/link";
 import { BrandLogo } from "../components/BrandLogo";
 
@@ -130,7 +131,7 @@ export default function PrivacyPage() {
               如您對本隱私權政策有任何疑問，請聯絡我們：
             </p>
             <p className="mt-2">
-              電子郵件：<a href="mailto:support@monmate.tw" className="text-orange hover:underline">support@monmate.tw</a>
+              電子郵件：<a href={`mailto:${CONTACT_EMAIL}`} className="text-orange hover:underline">{CONTACT_EMAIL}</a>
             </p>
           </section>
         </div>

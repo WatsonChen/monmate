@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CONTACT_EMAIL } from "../lib/site-content";
 import Link from "next/link";
 import {
   Breadcrumb,
@@ -85,8 +86,8 @@ export default function AboutPage() {
       <Section id="contact" title="聯絡我們">
         <p className="max-w-2xl">
           產品使用、付款或退款問題，請來信：
-          <a href="mailto:support@monmate.tw" className="ml-1 font-bold text-orange">
-            support@monmate.tw
+          <a href={`mailto:${CONTACT_EMAIL}`} className="ml-1 font-bold text-orange">
+            {CONTACT_EMAIL}
           </a>
           。
         </p>
