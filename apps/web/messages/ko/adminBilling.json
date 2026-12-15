@@ -8,11 +8,11 @@
   "kicker": "충전",
   "title": "포인트 관리",
   "currentCredits": "현재 포인트",
-  "currentCreditsHint": "체크인 인원을 추가하거나 행사의 고급 기능을 잠금 해제하는 데 사용할 수 있습니다",
+  "currentCreditsHint": "체크인 인원을 추가하거나 행사의 고급 기능을 활성화하는 데 사용할 수 있습니다",
   "unit": "포인트",
   "deductNote": "등록자를 추가하거나 가져올 때 실제 인원수만큼 포인트가 차감되며, 행사 인원 상한은 정원 설정일 뿐입니다",
   "buyCredits": "포인트 구매",
-  "buyHint": "요금제를 선택한 후 NewebPay(藍新金流)에서 결제합니다",
+  "buyHint": "포인트 패키지를 선택한 후 NewebPay(藍新金流)에서 결제합니다",
   "summaryCredits": "구매 포인트",
   "unitPrice": "단가",
   "perCredit": "{price} / 포인트",
@@ -21,7 +21,7 @@
   "buyNow": "지금 구매",
   "planLabel": "{label} ({credits}포인트)",
   "paymentHistory": "결제 내역",
-  "colPlan": "요금제",
+  "colPlan": "포인트 패키지",
   "colCredits": "포인트",
   "colAmount": "금액",
   "colStatus": "상태",
@@ -44,6 +44,6 @@
     "ATTENDEE_IMPORT": "등록자 가져오기",
     "MANUAL_ADJUSTMENT": "수동 조정",
     "SIGNUP_BONUS": "가입 보너스",
-    "FEATURE_UNLOCK": "고급 기능 잠금 해제"
+    "FEATURE_UNLOCK": "고급 기능 활성화"
   }
 }

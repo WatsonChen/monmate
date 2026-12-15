@@ -10,7 +10,7 @@
     },
     "brandEvent": {
       "label": "브랜드 행사·전시회",
-      "note": "브랜드 맞춤 설정과 셀프 체크인"
+      "note": "브랜드 커스터마이징과 셀프 체크인"
     },
     "community": {
       "label": "커뮤니티 모임",
@@ -66,7 +66,7 @@
     "colCredits": "차감 포인트",
     "colPlan": "가장 저렴한 구매 방법",
     "colCost": "잔액이 0일 때 최소 구매 금액",
-    "colBranded": "브랜드 맞춤 설정 추가 시 구매 금액",
+    "colBranded": "브랜드 커스터마이징 추가 시 구매 금액",
     "people": "{count}명",
     "credits": "{count}포인트",
     "brandedTotal": "(총 {count}포인트)",

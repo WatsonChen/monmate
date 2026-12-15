@@ -34,7 +34,8 @@
     "guides": "Guides",
     "about": "About MonMate",
     "privacy": "Privacy Policy",
-    "refund": "Refund Policy"
+    "refund": "Refund Policy",
+    "contact": "Contact us: "
   },
   "breadcrumb": "Breadcrumb",
   "lastUpdated": "Last updated: <time>{date}</time>",

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Link } from "../../../i18n/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "../../../i18n/config";
+import { CONTACT_EMAIL } from "../../lib/site-content";
 import { BrandLogo } from "../../components/BrandLogo";
 import { REFUND_TERMS_DATE_ZH } from "../../lib/refund-terms";
 
@@ -95,7 +96,7 @@ export default async function RefundPage() {
               <li className="list-disc">申請退款原因</li>
             </ul>
             <p className="mt-3">
-              退款申請信箱：<a href="mailto:support@monmate.tw" className="text-orange hover:underline">support@monmate.tw</a>
+              退款申請信箱：<a href={`mailto:${CONTACT_EMAIL}`} className="text-orange hover:underline">{CONTACT_EMAIL}</a>
             </p>
           </section>
 
@@ -129,7 +130,7 @@ export default async function RefundPage() {
               如您對本退款條款有任何疑問，請聯絡我們：
             </p>
             <p className="mt-2">
-              電子郵件：<a href="mailto:support@monmate.tw" className="text-orange hover:underline">support@monmate.tw</a>
+              電子郵件：<a href={`mailto:${CONTACT_EMAIL}`} className="text-orange hover:underline">{CONTACT_EMAIL}</a>
             </p>
           </section>
         </div>

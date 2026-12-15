@@ -34,7 +34,8 @@
     "guides": "使用指南",
     "about": "關於 MonMate",
     "privacy": "隱私權條款",
-    "refund": "退款條款"
+    "refund": "退款條款",
+    "contact": "聯絡我們："
   },
   "breadcrumb": "麵包屑",
   "lastUpdated": "最後更新：<time>{date}</time>",

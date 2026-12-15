@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Link } from "../../../i18n/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Locale } from "../../../i18n/config";
+import { CONTACT_EMAIL } from "../../lib/site-content";
 import { BrandLogo } from "../../components/BrandLogo";
 
 // 條款只有繁中版：其他語言的網址內容相同，標示 noindex 並把 canonical 指向繁中，不重複被索引
@@ -145,7 +146,7 @@ export default async function PrivacyPage() {
               如您對本隱私權政策有任何疑問，請聯絡我們：
             </p>
             <p className="mt-2">
-              電子郵件：<a href="mailto:support@monmate.tw" className="text-orange hover:underline">support@monmate.tw</a>
+              電子郵件：<a href={`mailto:${CONTACT_EMAIL}`} className="text-orange hover:underline">{CONTACT_EMAIL}</a>
             </p>
           </section>
         </div>

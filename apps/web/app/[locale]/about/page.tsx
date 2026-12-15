@@ -10,6 +10,7 @@ import {
   pageJsonLd,
   type Crumb
 } from "../../components/SiteChrome";
+import { CONTACT_EMAIL } from "../../lib/site-content";
 import { ogLocale, type Locale } from "../../../i18n/config";
 import { localePath, localizedAlternates } from "../../../i18n/seo";
 
@@ -110,8 +111,8 @@ export default async function AboutPage() {
       <Section id="contact" title={t("about.contactTitle")}>
         <p className="max-w-2xl">
           {t("about.contact")}
-          <a href="mailto:support@monmate.tw" className="ml-1 font-bold text-orange">
-            support@monmate.tw
+          <a href={`mailto:${CONTACT_EMAIL}`} className="ml-1 font-bold text-orange">
+            {CONTACT_EMAIL}
           </a>
         </p>
         <p className="mt-3 max-w-2xl text-[13px] text-charcoal/60">

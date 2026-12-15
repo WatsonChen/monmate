@@ -1,10 +1,10 @@
 {
   "failed": "アップロードに失敗しました",
-  "unlockAfterCreate": "イベント作成後に解放できます",
+  "unlockAfterCreate": "イベント作成後に有効化できます",
   "uploading": "アップロード中…",
   "replace": "画像を変更",
   "upload": "画像をアップロード",
-  "needBranding": "ブランドカスタマイズを解放するとアップロードできます",
+  "needBranding": "ブランドカスタマイズを有効化するとアップロードできます",
   "logoTitle": "イベントロゴ（任意）",
   "logoHelp": "イベントページに、既定の MonMate ロゴの代わりに表示されます。PNG / JPG / WebP、ファイルサイズは 2MB まで",
   "logoAlt": "イベントロゴ",

@@ -8,7 +8,7 @@
   "kicker": "チャージ",
   "title": "ポイント管理",
   "currentCredits": "現在のポイント",
-  "currentCreditsHint": "受付枠の追加や、イベントの高度な機能の解放に使えます",
+  "currentCreditsHint": "受付枠の追加や、イベントの高度な機能の有効化に使えます",
   "unit": "ポイント",
   "deductNote": "登録者の追加やインポート時に、実際の人数分のポイントが消費されます。イベントの定員は容量の設定にすぎません",
   "buyCredits": "ポイントを購入",
@@ -44,6 +44,6 @@
     "ATTENDEE_IMPORT": "参加者のインポート",
     "MANUAL_ADJUSTMENT": "手動調整",
     "SIGNUP_BONUS": "登録ボーナス",
-    "FEATURE_UNLOCK": "高度な機能の解放"
+    "FEATURE_UNLOCK": "高度な機能の有効化"
   }
 }

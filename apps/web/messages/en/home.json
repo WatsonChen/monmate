@@ -37,7 +37,7 @@
     "title": "The 3 biggest headaches for organizers — solved by MonMate",
     "items": [
       {
-        "pain": "Guest lists scattered across Excel, LINE and sign-up forms — cross-checking everywhere",
+        "pain": "Guest lists scattered across Excel, messaging apps and sign-up forms — cross-checking everywhere",
         "fix": "One unified list: open registration or import directly"
       },
       {
@@ -181,7 +181,7 @@
   "pricing": {
     "kicker": "Pricing",
     "title": "Top up credits and pay only for what you use",
-    "body": "Buy credits as you need them. Adding or importing registrants deducts credits by headcount, and credits can also unlock advanced event features. Credits work across events — no need to reactivate for every event — and creating an event itself costs nothing extra.",
+    "body": "Buy credits as you need them. Adding or importing registrants deducts credits by headcount, and credits can also unlock advanced event features. Credits work across events — no need to set up billing again for every event — and creating an event itself costs nothing extra.",
     "perUnit": "{credits} credits · about NT$ {perUnit} / credit",
     "exampleLabel": "Cost examples: ",
     "exampleItem": "an event of {count} people is about {amount}",

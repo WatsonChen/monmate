@@ -6,6 +6,7 @@ import { htmlLang, type Locale } from "../../i18n/config";
 import { localeUrl } from "../../i18n/seo";
 import { BrandLogo } from "./BrandLogo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { CONTACT_EMAIL } from "../lib/site-content";
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.monmate.tw").replace(
   /\/$/,
@@ -164,6 +165,19 @@ export async function SiteHeader() {
   );
 }
 
+/** 頁尾的聯絡信箱，首頁與其他公開頁共用 */
+export async function ContactLine({ className = "" }: { className?: string }) {
+  const t = await getTranslations("common");
+  return (
+    <p className={className}>
+      {t("footer.contact")}
+      <a href={`mailto:${CONTACT_EMAIL}`} className="underline-offset-2 hover:text-charcoal hover:underline">
+        {CONTACT_EMAIL}
+      </a>
+    </p>
+  );
+}
+
 export async function SiteFooter() {
   const t = await getTranslations("common");
   const links = [
@@ -191,7 +205,10 @@ export async function SiteFooter() {
           ))}
         </div>
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs font-semibold text-charcoal/50">© 2026 MonMate. All rights reserved.</p>
+          <div className="flex flex-col gap-1 text-xs font-semibold text-charcoal/50">
+            <ContactLine />
+            <p>© 2026 MonMate. All rights reserved.</p>
+          </div>
           <LanguageSwitcher />
         </div>
       </div>
