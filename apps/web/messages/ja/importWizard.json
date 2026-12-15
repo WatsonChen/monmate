@@ -1,0 +1,114 @@
+{
+  "errorCsv": {
+    "headers": [
+      "行番号",
+      "項目",
+      "修正が必要な理由"
+    ],
+    "fileName": "インポートエラー一覧-{name}.csv"
+  },
+  "sessionExpired": "インポートデータの有効期限が切れたか、存在しません。ファイルをもう一度アップロードしてください。",
+  "loadSessionFailed": "インポートデータを読み込めませんでした",
+  "payment": {
+    "checking": "お支払い結果を確認しています…決済会社からの通知で確定するため、数秒かかることがあります。",
+    "paid": "お支払いが完了し、ポイントが加算されました。下の最新の費用と残高をご確認のうえ「インポートを確定」を押してください。インポートは自動では実行されません。",
+    "failed": "お支払いに失敗したかキャンセルされました。課金もポイント加算もされていません。インポートデータは保持されているので、もう一度お支払いできます。",
+    "pending": "お支払い結果をまだ受け取っていません。お支払い済みの場合は、決済会社からの通知が届き次第ポイントが自動で加算されます。しばらくしてから「再確認」を押してください。未払いの場合は、もう一度お支払いできます。"
+  },
+  "readFileFailed": "ファイルを読み込めませんでした",
+  "saveDecisionFailed": "選択を保存できませんでした",
+  "importFailed": "インポートに失敗しました",
+  "changedNotice": "プレビュー後に名簿またはポイントが変更されたため、費用を再計算しました。新しい費用を確認して、もう一度「インポートを確定」を押してください。",
+  "title": "名簿をインポート",
+  "intro": "Excel（.xlsx / .xls）とCSVに対応しています。「氏名」と「電話番号」の列が必要です。アップロード後に差分と費用をプレビューし、確認してから書き込みます。",
+  "closeAria": "インポートを閉じる",
+  "recheck": "再確認",
+  "payAgain": "もう一度支払う",
+  "dropzone": "クリックして選択、またはファイルをここにドラッグ",
+  "analyzing": "分析中",
+  "uploadPreview": "アップロードしてプレビュー",
+  "file": "ファイル：<strong>{name}</strong>",
+  "previouslyImported": "このファイルは以前にインポート済みです",
+  "compare": {
+    "title": "名簿の照合（単位：件数）",
+    "totalRows": "ファイルの総行数",
+    "toCreate": "追加予定",
+    "rowsUnit": "件",
+    "toUpdate": "更新予定",
+    "existingRecords": "既存の記録",
+    "duplicates": "完全に重複・スキップ",
+    "duplicatesInFile": "ファイル内の重複 {count} 行を含む",
+    "sameAsExisting": "既存の名簿と同じ",
+    "suspect": "重複の疑い",
+    "suspectPending": "{count} 行が確認待ち",
+    "suspectDone": "すべて確認済み",
+    "errorRows": "形式エラー",
+    "errorHint": "行（インポートされません）",
+    "skippedByUser": "あなたがスキップ"
+  },
+  "cost": {
+    "title": "費用（単位：ポイント、同伴者を含む課金人数）",
+    "billable": "純増の課金人数",
+    "billableValue": "{count} 名",
+    "billableHint": "新規＋同伴者の増加分",
+    "charge": "今回確定する消費ポイント",
+    "chargeValue": "{count} ポイント",
+    "notFinal": "未確定",
+    "pendingSuspects": "重複の疑いを処理中",
+    "balance": "現在の残高",
+    "balanceAfter": "操作後の予定残高",
+    "tempAllowance": "臨時枠を使用（下限 {floor}）",
+    "estimateNote": "重複の疑いがまだ処理されていないため、上の費用は現時点の見積もりです。処理後に確定します。"
+  },
+  "suspects": {
+    "title": "重複の疑い（{count} 行）",
+    "allNew": "未選択をすべて別人として扱う",
+    "allSkip": "未選択をすべてスキップ",
+    "note": "電話番号は同じで氏名が異なります。保護者とお子さまが同じ電話を使っている場合があるため、自動では統合しません。1件ずつ選択してください。",
+    "row": "{n} 行目",
+    "people": "（{count} 名）",
+    "existing": "既存：{list}",
+    "listSeparator": "、",
+    "updateOne": "「{name}」を更新",
+    "asNew": "別人として扱う（追加）",
+    "skip": "スキップ"
+  },
+  "errors": {
+    "summary": "形式エラー {count} 行（インポートされません。修正してから別途インポートしてください）",
+    "item": "{n} 行目・{field}：{reason}",
+    "truncated": "最初の500件のみ表示しています。",
+    "download": "エラー一覧をダウンロード"
+  },
+  "actions": {
+    "topUpContinue": "ポイントが不足しています。チャージして続行",
+    "importing": "インポート中",
+    "confirmAndCharge": "インポートを確定して {count} ポイント消費",
+    "confirm": "インポートを確定",
+    "cancel": "キャンセル",
+    "nothingToDo": "追加・更新するデータはありません。",
+    "cancelNote": "キャンセルしてもデータは書き込まれず、ポイントも消費されません。一時保存のプレビューデータはすぐに削除されます。キャンセルしない場合も24時間後に自動で削除されます。"
+  },
+  "result": {
+    "title": "インポート完了",
+    "summary": "追加 {created} 件、更新 {updated} 件、スキップ {skipped} 件",
+    "errors": "、エラー {count} 行",
+    "charged": "。今回の消費は {billed} ポイント、現在の残高は {balance} ポイントです。",
+    "lowBalance": "ポイント残高は <strong>{balance}</strong> ポイントです（臨時枠を使用中、最低 -3 ポイントまで）。次回の追加やインポートがブロックされないよう、チャージをおすすめします。",
+    "goTopUp": "チャージへ",
+    "dismissAria": "通知を閉じる",
+    "importAnother": "別のファイルをインポート",
+    "done": "完了"
+  },
+  "history": {
+    "title": "インポート履歴",
+    "loading": "読み込み中…",
+    "empty": "インポート履歴はまだありません。",
+    "line": "追加 {created}、更新 {updated}、スキップ {skipped}。消費 {billed} ポイント、残高 {balance}"
+  },
+  "page": {
+    "eyebrow": "名簿のインポート",
+    "title": "登録名簿をアップロード",
+    "event": "イベント",
+    "loadFailed": "イベントの読み込みに失敗しました"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "prompt": "직접 해 보세요: 등록자 1명이 동반 인원을 몇 명 데려올까요?",
+  "registrant": "등록",
+  "total": "총 <strong>{count}</strong>명, <strong>{count}</strong>포인트 차감",
+  "remove": "동반 인원 1명 줄이기",
+  "add": "동반 인원 1명 늘리기",
+  "companions": "동반 {count}"
+}

@@ -1,0 +1,32 @@
+{
+  "loadFailed": "アンケートを読み込めませんでした",
+  "saved": "保存しました",
+  "saveFailed": "保存できませんでした",
+  "sendFailed": "送信できませんでした",
+  "sentTo": "チェックイン済みの参加者 {count} 名にアンケートを送信しました",
+  "eyebrow": "イベントアンケート",
+  "title": "アンケート管理",
+  "chooseEvent": "イベントを選択",
+  "pleaseChoose": "— 選択してください —",
+  "emptyHint": "先にイベントを選択してください。アンケートが自動で読み込まれるか作成されます",
+  "surveyTitle": "アンケートのタイトル",
+  "questionN": "質問 {n}",
+  "type": {
+    "text": "自由記述",
+    "rating": "5段階評価（1〜5）",
+    "choice": "単一選択"
+  },
+  "addQuestion": "質問を追加",
+  "saving": "保存中",
+  "save": "アンケートを保存",
+  "sendManual": "アンケートを今すぐ送信",
+  "autoSend": "イベント終了の3時間後に自動送信されます（約 {hours} 時間後）",
+  "lastSent": "最終送信：{date}",
+  "confirm": {
+    "title": "アンケートを送信しますか？",
+    "body": "チェックイン済みの全参加者に送信します。この操作は取り消せません。",
+    "cancel": "キャンセル",
+    "sending": "送信中",
+    "send": "送信する"
+  }
+}

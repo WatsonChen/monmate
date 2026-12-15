@@ -1,0 +1,17 @@
+{
+  "failed": "Upload failed",
+  "unlockAfterCreate": "Unlock after creating the event",
+  "uploading": "Uploading…",
+  "replace": "Replace image",
+  "upload": "Upload image",
+  "needBranding": "Unlock branding customization to upload",
+  "logoTitle": "Event logo (optional)",
+  "logoHelp": "Shown on the event page in place of the default MonMate mark. PNG / JPG / WebP, up to 2MB",
+  "logoAlt": "Event logo",
+  "logoRemove": "Remove logo",
+  "coverTitle": "Event cover image (optional)",
+  "coverHelp": "Shown at the top of the event page in place of the default artwork. PNG / JPG / WebP, up to 2MB; a wide image is recommended (e.g. 1600×600)",
+  "coverAlt": "Event cover image",
+  "coverRemove": "Remove image",
+  "fileTooLarge": "Images can't be larger than 2MB"
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { QrCode, X, Download } from "lucide-react";
 import { apiFetch } from "../lib/api";
@@ -32,7 +33,8 @@ function loadImage(src: string): Promise<HTMLImageElement> {
 async function buildBrandedQrCanvas(
   qrImageUrl: string,
   eventName: string,
-  showBrandMark: boolean
+  showBrandMark: boolean,
+  hint: string
 ): Promise<HTMLCanvasElement> {
   const [qrImg, markImg] = await Promise.all([
     loadImage(qrImageUrl),
@@ -98,7 +100,7 @@ async function buildBrandedQrCanvas(
 
   ctx.fillStyle = "#1A242199";
   ctx.font = "400 13px system-ui, sans-serif";
-  ctx.fillText("將此 QR Code 列印後張貼於活動現場，掃描即可自助報到", width / 2, y);
+  ctx.fillText(hint, width / 2, y);
 
   return canvas;
 }
@@ -120,6 +122,7 @@ function wrapText(ctx: CanvasRenderingContext2D, text: string, maxWidth: number)
 }
 
 export function VenueQrButton({ eventId, eventName, token, brandingUnlocked = false }: Props) {
+  const t = useTranslations("venueQr");
   const [open, setOpen] = useState(false);
   const [data, setData] = useState<VenueQrData | null>(null);
   const [loading, setLoading] = useState(false);
@@ -153,13 +156,13 @@ export function VenueQrButton({ eventId, eventName, token, brandingUnlocked = fa
   useEffect(() => {
     if (!qrImageUrl) return;
     let cancelled = false;
-    void buildBrandedQrCanvas(qrImageUrl, eventName, !brandingUnlocked).then((canvas) => {
+    void buildBrandedQrCanvas(qrImageUrl, eventName, !brandingUnlocked, t("printHint")).then((canvas) => {
       if (!cancelled) setDownloadUrl(canvas.toDataURL("image/png"));
     });
     return () => {
       cancelled = true;
     };
-  }, [qrImageUrl, eventName, brandingUnlocked]);
+  }, [qrImageUrl, eventName, brandingUnlocked, t]);
 
   return (
     <>
@@ -169,7 +172,7 @@ export function VenueQrButton({ eventId, eventName, token, brandingUnlocked = fa
         className="flex h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-charcoal/15 bg-white px-3 text-sm font-bold hover:bg-paper sm:w-auto sm:px-4"
       >
         <QrCode size={14} />
-        現場 QR
+        {t("button")}
       </button>
 
       {open && (
@@ -182,7 +185,7 @@ export function VenueQrButton({ eventId, eventName, token, brandingUnlocked = fa
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold">現場報到 QR Code</h2>
+              <h2 className="text-lg font-bold">{t("title")}</h2>
               <button type="button" onClick={() => setOpen(false)} className="rounded-lg p-1 hover:bg-cloud">
                 <X size={20} />
               </button>
@@ -203,7 +206,7 @@ export function VenueQrButton({ eventId, eventName, token, brandingUnlocked = fa
                     className="mt-4 flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-orange text-sm font-bold text-white"
                   >
                     <Download size={16} />
-                    下載 QR Code
+                    {t("download")}
                   </a>
                 </>
               )}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Image as ImageIcon, Link as LinkIcon, Loader2 } from "lucide-react";
 import { uploadImage } from "../lib/api";
@@ -12,6 +13,7 @@ interface Props {
 }
 
 export function RichEditor({ value, onChange, placeholder, token }: Props) {
+  const t = useTranslations("richEditor");
   const ref = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const isComposing = useRef(false);
@@ -52,7 +54,7 @@ export function RichEditor({ value, onChange, placeholder, token }: Props) {
     const res = await uploadImage(file, token);
     setIsUploadingImage(false);
     if (!res.success || !res.data) {
-      setUploadError(res.error?.message ?? "圖片上傳失敗");
+      setUploadError(res.error?.message ?? t("uploadFailed"));
       return;
     }
     insertImage(res.data.url);
@@ -93,7 +95,7 @@ export function RichEditor({ value, onChange, placeholder, token }: Props) {
         <div className="mx-1 h-5 w-px bg-charcoal/15" />
         <button
           type="button"
-          title="插入圖片"
+          title={t("insertImage")}
           disabled={isUploadingImage}
           onMouseDown={(e) => { e.preventDefault(); fileRef.current?.click(); }}
           className="flex h-7 w-7 items-center justify-center rounded text-sm hover:bg-charcoal/10 disabled:opacity-50"
@@ -102,7 +104,7 @@ export function RichEditor({ value, onChange, placeholder, token }: Props) {
         </button>
         <button
           type="button"
-          title="插入連結"
+          title={t("insertLink")}
           onMouseDown={(e) => { e.preventDefault(); setShowLinkInput((v) => !v); }}
           className="flex h-7 w-7 items-center justify-center rounded text-sm hover:bg-charcoal/10"
         >
@@ -134,9 +136,9 @@ export function RichEditor({ value, onChange, placeholder, token }: Props) {
             className="h-8 flex-1 rounded-lg border border-charcoal/15 bg-white px-2 text-xs outline-none focus:border-mint"
           />
           <button type="button" onClick={confirmLink}
-            className="h-8 rounded-lg bg-mint/30 px-3 text-xs font-semibold">插入</button>
+            className="h-8 rounded-lg bg-mint/30 px-3 text-xs font-semibold">{t("insert")}</button>
           <button type="button" onClick={() => setShowLinkInput(false)}
-            className="h-8 rounded-lg border border-charcoal/15 px-3 text-xs">取消</button>
+            className="h-8 rounded-lg border border-charcoal/15 px-3 text-xs">{t("cancel")}</button>
         </div>
       )}
 
@@ -152,7 +154,7 @@ export function RichEditor({ value, onChange, placeholder, token }: Props) {
         onInput={() => {
           if (!isComposing.current) onChange(ref.current?.innerHTML ?? "");
         }}
-        data-placeholder={placeholder ?? "活動內容說明…"}
+        data-placeholder={placeholder ?? t("placeholder")}
         className="min-h-[160px] p-3 text-sm outline-none [&:empty]:before:text-charcoal/30 [&:empty]:before:content-[attr(data-placeholder)]"
       />
     </div>

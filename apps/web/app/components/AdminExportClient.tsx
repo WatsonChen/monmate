@@ -4,10 +4,12 @@ import type { EventDTO } from "@monmate/types";
 import { Download, Printer } from "lucide-react";
 import { useEffect, useState } from "react";
 import { apiFetch, getApiBaseUrl } from "../lib/api";
+import { useTranslations } from "next-intl";
 import { LogoSpinner } from "./LogoSpinner";
 import { AnalyticsReport, type Analytics } from "./AnalyticsReport";
 
 export function AdminExportClient() {
+  const t = useTranslations("adminExport");
   const [token, setToken] = useState("");
   const [events, setEvents] = useState<EventDTO[]>([]);
   const [eventId, setEventId] = useState("");
@@ -35,21 +37,21 @@ export function AdminExportClient() {
         const response = await apiFetch<EventDTO[]>("/events", { token });
 
         if (!response.success || !response.data) {
-          setMessage(response.error?.message ?? "讀取活動失敗");
+          setMessage(response.error?.message ?? t("loadFailed"));
           return;
         }
 
         setEvents(response.data);
         setEventId(response.data[0]?.id ?? "");
       } catch {
-        setMessage("無法連線到伺服器，請稍後再試");
+        setMessage(t("connectFailed"));
       } finally {
         setIsLoading(false);
       }
     }
 
     void loadEvents();
-  }, [token]);
+  }, [token, t]);
 
   // window.print() only has something to print once the report has
   // actually painted, so the print call waits for the next frame after
@@ -64,7 +66,7 @@ export function AdminExportClient() {
     const apiBaseUrl = getApiBaseUrl();
 
     if (!apiBaseUrl || !eventId) {
-      setMessage("尚未設定 API 或活動");
+      setMessage(t("notConfigured"));
       return;
     }
 
@@ -78,7 +80,7 @@ export function AdminExportClient() {
     setIsExporting(false);
 
     if (!response.ok) {
-      setMessage("匯出失敗");
+      setMessage(t("exportFailed"));
       return;
     }
 
@@ -95,7 +97,7 @@ export function AdminExportClient() {
 
   async function generatePdfReport() {
     if (!eventId) {
-      setMessage("尚未設定 API 或活動");
+      setMessage(t("notConfigured"));
       return;
     }
 
@@ -107,7 +109,7 @@ export function AdminExportClient() {
     setIsGeneratingReport(false);
 
     if (!response.success || !response.data) {
-      setMessage(response.error?.message ?? "讀取數據失敗");
+      setMessage(response.error?.message ?? t("dataFailed"));
       return;
     }
 
@@ -118,8 +120,8 @@ export function AdminExportClient() {
   return (
     <>
       <div className="print:hidden">
-        <p className="text-sm font-bold text-orange">匯出報表</p>
-        <h1 className="text-2xl font-bold">下載報到紀錄</h1>
+        <p className="text-sm font-bold text-orange">{t("eyebrow")}</p>
+        <h1 className="text-2xl font-bold">{t("title")}</h1>
       </div>
 
       {message ? (
@@ -130,7 +132,7 @@ export function AdminExportClient() {
 
       <section className="mt-5 rounded-lg border border-charcoal/10 bg-white p-5 print:hidden">
         <label className="text-sm font-semibold">
-          選擇活動
+          {t("chooseEvent")}
           {token && isLoading ? (
             <div className="mt-2 flex justify-center py-4">
               <LogoSpinner size={40} />
@@ -158,8 +160,8 @@ export function AdminExportClient() {
               <Download size={20} />
             </span>
             <div>
-              <h2 className="text-lg font-bold">CSV / Excel 報表</h2>
-              <p className="text-sm text-charcoal/60">包含姓名、電話、報到狀態、報到時間、報到方式</p>
+              <h2 className="text-lg font-bold">{t("csv.title")}</h2>
+              <p className="text-sm text-charcoal/60">{t("csv.desc")}</p>
             </div>
           </div>
 
@@ -170,7 +172,7 @@ export function AdminExportClient() {
             className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-orange px-4 text-sm font-bold text-white disabled:cursor-not-allowed disabled:bg-charcoal/25"
           >
             <Download size={18} />
-            {isExporting ? "匯出中..." : "匯出報表"}
+            {isExporting ? t("csv.exporting") : t("csv.button")}
           </button>
         </section>
 
@@ -180,8 +182,8 @@ export function AdminExportClient() {
               <Printer size={20} />
             </span>
             <div>
-              <h2 className="text-lg font-bold">PDF 活動摘要報告</h2>
-              <p className="text-sm text-charcoal/60">報名/報到統計與圖表，適合列印或存成 PDF</p>
+              <h2 className="text-lg font-bold">{t("pdf.title")}</h2>
+              <p className="text-sm text-charcoal/60">{t("pdf.desc")}</p>
             </div>
           </div>
 
@@ -192,7 +194,7 @@ export function AdminExportClient() {
             className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-mint/30 px-4 text-sm font-bold text-charcoal disabled:cursor-not-allowed disabled:bg-charcoal/10"
           >
             <Printer size={18} />
-            {isGeneratingReport ? "產生中..." : "下載 PDF"}
+            {isGeneratingReport ? t("pdf.generating") : t("pdf.button")}
           </button>
         </section>
       </div>

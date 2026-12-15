@@ -27,6 +27,7 @@ import {
   X
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { apiFetch } from "../lib/api";
 import { DateTimePicker } from "./DateTimePicker";
 import { DotsLoading } from "./DotsLoading";
@@ -41,8 +42,10 @@ import { VenueQrButton } from "./VenueQrModal";
 
 type Props = { eventId: string; created?: boolean };
 
-function formatDate(value: string) {
-  return new Date(value).toLocaleString("zh-TW", {
+type T = (key: string, values?: Record<string, string | number>) => string;
+
+function formatDate(value: string, locale: string) {
+  return new Date(value).toLocaleString(locale, {
     year: "numeric", month: "2-digit", day: "2-digit",
     hour: "2-digit", minute: "2-digit"
   });
@@ -55,37 +58,35 @@ function toDatetimeLocal(value: string) {
 
 const PRESET_KEYS = ["email", "age", "gender", "capacity"];
 
-function genderLabel(gender?: string | null) {
-  return gender === "M" ? "男" : gender === "F" ? "女" : gender === "OTHER" ? "其他" : "";
+function genderLabel(t: T, gender?: string | null) {
+  return gender === "M" || gender === "F" || gender === "OTHER" ? t(`gender.${gender}`) : "";
 }
 
-function getAttendanceState(attendee: AttendeeDTO) {
+function getAttendanceState(t: T, attendee: AttendeeDTO) {
   const capacity = attendee.checkInCapacity ?? 1;
   const count = attendee.checkInCount ?? (attendee.checkInStatus === "CHECKED_IN" ? capacity : 0);
   if (count >= capacity) {
-    return { label: "已報到", tone: "text-green-600", showCheck: true };
+    return { label: t("attendance.checkedIn"), tone: "text-green-600", showCheck: true };
   }
   if (count > 0) {
-    return { label: "部分報到", tone: "text-orange", showCheck: false };
+    return { label: t("attendance.partial"), tone: "text-orange", showCheck: false };
   }
-  return { label: "未報到", tone: "text-charcoal/40", showCheck: false };
+  return { label: t("attendance.notCheckedIn"), tone: "text-charcoal/40", showCheck: false };
 }
 
-const abuseTypeLabel: Record<string, string> = {
-  RATE_ALERT_EVENT: "此活動短時間內大量新增報名（告警）",
-  RATE_ALERT_IP: "單一來源短時間內大量新增報名（告警）",
-  RATE_LIMITED: "有請求因過於頻繁被限制",
-  CAPTCHA_FAILED: "有請求未通過人機驗證",
-  REGISTRATION_PAUSED: "已手動暫停新增報名",
-  REGISTRATION_RESUMED: "已恢復新增報名"
-};
+const ABUSE_TYPES = [
+  "RATE_ALERT_EVENT", "RATE_ALERT_IP", "RATE_LIMITED", "CAPTCHA_FAILED", "REGISTRATION_PAUSED", "REGISTRATION_RESUMED"
+];
 
 export function AdminEventDetailClient({ eventId, created }: Props) {
+  const t = useTranslations("adminEventDetail");
+  const locale = useLocale();
+  const abuseLabel = (type: string) => (ABUSE_TYPES.includes(type) ? t(`abuse.${type}`) : type);
   const [token, setToken] = useState("");
   const [event, setEvent] = useState<EventDTO | null>(null);
   const [attendees, setAttendees] = useState<AttendeeDTO[]>([]);
   const [staffList, setStaffList] = useState<StaffDTO[]>([]);
-  const [message, setMessage] = useState(created ? "活動已建立！現在可以匯入名單並發送邀請。" : "");
+  const [message, setMessage] = useState(created ? t("createdMsg") : "");
 
   // Modal visibility
   const [showEditModal, setShowEditModal] = useState(false);
@@ -128,6 +129,7 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
   const [addEmail, setAddEmail] = useState("");
   const [addCapacity, setAddCapacity] = useState(1);
   const [isAdding, setIsAdding] = useState(false);
+  const [inviteOk, setInviteOk] = useState(false);
   const [addMsg, setAddMsg] = useState("");
   const [isSendingInvite, setIsSendingInvite] = useState(false);
   const [inviteMsg, setInviteMsg] = useState("");
@@ -179,7 +181,7 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
           apiFetch<AttendeeDTO[]>(`/events/${eventId}/attendees`, { token }),
           apiFetch<StaffDTO[]>(`/events/${eventId}/staff`, { token })
         ]);
-        if (!eventRes.success || !eventRes.data) { setMessage(eventRes.error?.message ?? "讀取活動失敗"); return; }
+        if (!eventRes.success || !eventRes.data) { setMessage(eventRes.error?.message ?? t("loadEventFailed")); return; }
         const ev = eventRes.data;
         setEvent(ev);
         setEditName(ev.name);
@@ -203,7 +205,7 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
         if (attendeesRes.success && attendeesRes.data) setAttendees(attendeesRes.data);
         if (staffRes.success && staffRes.data) setStaffList(staffRes.data);
       } catch {
-        setMessage("無法連線到伺服器，請稍後再試");
+        setMessage(t("connectFailed"));
       }
     }
     void load();
@@ -218,7 +220,7 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
   }, [token, eventId]);
 
   async function saveEdit() {
-    if (!editName.trim()) { setMessage("活動名稱不能為空"); return; }
+    if (!editName.trim()) { setMessage(t("nameRequired")); return; }
     setIsSaving(true);
     const res = await apiFetch<EventDTO>(`/events/${eventId}`, {
       method: "PATCH", token,
@@ -240,15 +242,15 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
       })
     });
     setIsSaving(false);
-    if (!res.success || !res.data) { setMessage(res.error?.message ?? "儲存失敗"); return; }
+    if (!res.success || !res.data) { setMessage(res.error?.message ?? t("saveFailed")); return; }
     setEvent(res.data);
     setShowEditModal(false);
-    setMessage("活動已更新！");
+    setMessage(t("eventUpdated"));
   }
 
   async function addStaff() {
     // 對方已經有帳號時只需要 Email；全新帳號才需要姓名與密碼（由後端判斷並回報）
-    if (!staffEmail.trim()) { setStaffMsg("請填寫 Email"); return; }
+    if (!staffEmail.trim()) { setStaffMsg(t("staffEmailRequired")); return; }
     setIsAddingStaff(true); setStaffMsg("");
     const res = await apiFetch<StaffDTO>(`/events/${eventId}/staff`, {
       method: "POST", token,
@@ -259,14 +261,14 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
       })
     });
     setIsAddingStaff(false);
-    if (!res.success || !res.data) { setStaffMsg(res.error?.message ?? "新增失敗"); return; }
+    if (!res.success || !res.data) { setStaffMsg(res.error?.message ?? t("addFailed")); return; }
     setStaffList((prev) => [...prev, res.data!]);
     setStaffName(""); setStaffEmail(""); setStaffPassword("");
     setShowStaffForm(false); setStaffMsg("");
   }
 
   async function removeStaff(staffId: string) {
-    if (!confirm("確定要移除此工作人員帳號？")) return;
+    if (!confirm(t("removeStaffConfirm"))) return;
     const res = await apiFetch<{ id: string }>(`/events/${eventId}/staff/${staffId}`, { method: "DELETE", token });
     if (res.success) setStaffList((prev) => prev.filter((s) => s.id !== staffId));
   }
@@ -284,13 +286,13 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
   async function togglePublicRegistrationPause() {
     if (!event || isTogglingPause) return;
     const pausing = !event.registrationPausedAt;
-    if (pausing && !window.confirm("暫停後，新的公開報名會被擋下；已報名者的報到與查詢不受影響。確定要暫停嗎？")) return;
+    if (pausing && !window.confirm(t("pauseConfirm"))) return;
     setIsTogglingPause(true); setPauseMsg("");
     const res = await apiFetch<{ registrationPausedAt: string | null }>(
       `/events/${eventId}/public-registration/${pausing ? "pause" : "resume"}`, { method: "POST", token }
     );
     setIsTogglingPause(false);
-    if (!res.success || !res.data) { setPauseMsg(res.error?.message ?? "操作失敗，請稍後再試"); return; }
+    if (!res.success || !res.data) { setPauseMsg(res.error?.message ?? t("actionFailed")); return; }
     setEvent({ ...event, registrationPausedAt: res.data.registrationPausedAt });
     setAbuseRows(null);
   }
@@ -301,7 +303,7 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
   }
 
   async function addAttendee() {
-    if (!addName.trim() || !addPhone.trim()) { setAddMsg("請填寫姓名與電話"); return; }
+    if (!addName.trim() || !addPhone.trim()) { setAddMsg(t("nameAndPhoneRequired")); return; }
     setIsAdding(true); setAddMsg("");
     const res = await apiFetch<AttendeeDTO>(`/events/${eventId}/attendees`, {
       method: "POST", token,
@@ -314,7 +316,7 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
         setAddMsg("");
         return;
       }
-      setAddMsg(res.error?.message ?? "新增失敗");
+      setAddMsg(res.error?.message ?? t("addFailed"));
       return;
     }
     setAttendees((prev) => [...prev, res.data!]);
@@ -347,11 +349,11 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
     const capacity = Math.max(1, parseInt(editAttendeeCapacity) || 1);
     const count = Math.max(0, editAttendeeCount || 0);
     if (!editAttendeeName.trim() || !editAttendeePhone.trim()) {
-      setEditAttendeeMsg("請填寫姓名與電話");
+      setEditAttendeeMsg(t("nameAndPhoneRequired"));
       return;
     }
     if (count > capacity) {
-      setEditAttendeeMsg("實際報到人數不能超過報名人數");
+      setEditAttendeeMsg(t("countExceedsCapacity"));
       return;
     }
     setIsSavingAttendee(true);
@@ -387,12 +389,12 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
     });
     setIsSavingAttendee(false);
     if (!res.success || !res.data) {
-      setEditAttendeeMsg(res.error?.message ?? "儲存失敗");
+      setEditAttendeeMsg(res.error?.message ?? t("saveFailed"));
       return;
     }
     setAttendees((prev) => prev.map((attendee) => attendee.id === res.data!.id ? res.data! : attendee));
     setEditingAttendee(null);
-    setMessage("報名資料已更新！");
+    setMessage(t("attendeeUpdated"));
   }
 
   async function downloadExport(format: "csv" | "xlsx") {
@@ -416,8 +418,9 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
     });
     setIsSendingInvite(false);
     setConfirmSendAll(false);
-    if (!res.success || !res.data) { setInviteMsg(res.error?.message ?? "寄送失敗"); return; }
-    setInviteMsg(`已寄送 ${res.data.sent} 封 Email，失敗 ${res.data.failed} 封`);
+    if (!res.success || !res.data) { setInviteOk(false); setInviteMsg(res.error?.message ?? t("sendFailed")); return; }
+    setInviteOk(res.data.sent > 0);
+    setInviteMsg(t("inviteBatchResult", { sent: res.data.sent, failed: res.data.failed }));
   }
 
   async function sendSingleInvite(attendeeId: string) {
@@ -428,9 +431,9 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
     );
     setSendingInviteId(null);
     if (!res.success || res.data?.success === false) {
-      setMessage(res.data?.message ?? res.error?.message ?? "寄送失敗");
+      setMessage(res.data?.message ?? res.error?.message ?? t("sendFailed"));
     } else {
-      setMessage("邀請信已寄出！");
+      setMessage(t("inviteSentOne"));
     }
   }
 
@@ -453,6 +456,8 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
     (sum, a) => sum + (a.checkInCount ?? (a.checkInStatus === "CHECKED_IN" ? (a.checkInCapacity ?? 1) : 0)),
     0
   );
+
+  const okMessages = [t("createdMsg"), t("eventUpdated"), t("attendeeUpdated"), t("inviteSentOne")];
 
   const q = searchQuery.trim().toLowerCase();
 
@@ -479,14 +484,14 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
           <ArrowLeft size={16} />
         </Link>
         <div className="min-w-0">
-          <p className="text-sm font-bold text-orange">活動詳情</p>
-          <h1 className="break-words text-2xl font-bold leading-tight">{event?.name ?? <span className="text-charcoal/40">載入中<DotsLoading /></span>}</h1>
+          <p className="text-sm font-bold text-orange">{t("header.eyebrow")}</p>
+          <h1 className="break-words text-2xl font-bold leading-tight">{event?.name ?? <span className="text-charcoal/40">{t("header.loading")}<DotsLoading /></span>}</h1>
         </div>
       </div>
 
       {message && (
         <section className={`mt-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4 text-sm font-semibold ${
-          message.includes("更新") || message.includes("已") ? "border-green-200 bg-green-50 text-green-700" : "border-orange/20 bg-orange/10"
+          okMessages.includes(message) ? "border-green-200 bg-green-50 text-green-700" : "border-orange/20 bg-orange/10"
         }`}>
           <span>{message}</span>
           {created && event && (
@@ -497,7 +502,7 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
               className="flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-white px-3 text-xs font-bold text-green-700 shadow-sm hover:bg-green-50"
             >
               <ExternalLink size={13} />
-              預覽活動頁面
+              {t("previewEvent")}
             </a>
           )}
         </section>
@@ -519,11 +524,11 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
             <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
               <div className="grid min-w-0 flex-1 grid-cols-1 gap-2 text-sm sm:grid-cols-2">
                 <div className="sm:col-span-2">
-                  <span className="text-charcoal/50">活動名稱</span>
+                  <span className="text-charcoal/50">{t("info.name")}</span>
                   <p className="break-words font-semibold">{event.name}</p>
                 </div>
                 <div className="sm:col-span-2">
-                  <span className="text-charcoal/50">活動頁面</span>
+                  <span className="text-charcoal/50">{t("info.page")}</span>
                   <div className="mt-0.5 flex items-center gap-2">
                     <a
                       href={`/event/${event.slug}`}
@@ -546,7 +551,7 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
                         });
                       }}
                       className="shrink-0 text-charcoal/40 hover:text-orange"
-                      title="複製連結"
+                      title={t("info.copyLink")}
                     >
                       {copied ? <Check size={14} className="text-green-500" /> : <Copy size={14} />}
                     </button>
@@ -558,73 +563,73 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
                   </div>
                 </div>
                 <div>
-                  <span className="text-charcoal/50">開始時間</span>
-                  <p className="break-words font-semibold">{formatDate(event.startAt)}</p>
+                  <span className="text-charcoal/50">{t("info.startAt")}</span>
+                  <p className="break-words font-semibold">{formatDate(event.startAt, locale)}</p>
                 </div>
                 {event.endAt && (
                   <div>
-                    <span className="text-charcoal/50">結束時間</span>
-                    <p className="break-words font-semibold">{formatDate(event.endAt)}</p>
+                    <span className="text-charcoal/50">{t("info.endAt")}</span>
+                    <p className="break-words font-semibold">{formatDate(event.endAt, locale)}</p>
                   </div>
                 )}
                 {event.location && (
                   <div>
-                    <span className="text-charcoal/50">地點</span>
+                    <span className="text-charcoal/50">{t("info.location")}</span>
                     <p className="break-words font-semibold">{event.location}</p>
                   </div>
                 )}
                 {event.attendeeLimit && (
                   <div>
-                    <span className="text-charcoal/50">人數上限</span>
-                    <p className="font-semibold">{event.attendeeLimit} 人</p>
+                    <span className="text-charcoal/50">{t("info.limit")}</span>
+                    <p className="font-semibold">{t("info.limitValue", { count: event.attendeeLimit })}</p>
                   </div>
                 )}
                 <div>
-                  <span className="text-charcoal/50">公開報名</span>
+                  <span className="text-charcoal/50">{t("info.publicRegistration")}</span>
                   <p className={`font-semibold ${event.isEnded ? "text-charcoal/50" : event.openRegistration ? "text-green-600" : "text-charcoal/40"}`}>
-                    {event.isEnded ? "活動已結束" : event.openRegistration ? (event.registrationPausedAt ? "已暫停新增報名" : "開放中") : "未開放"}
+                    {event.isEnded ? t("info.ended") : event.openRegistration ? (event.registrationPausedAt ? t("info.paused") : t("info.open")) : t("info.closed")}
                   </p>
                   {event.openRegistration && !event.isEnded && (
                     <div className="mt-1.5 flex flex-wrap items-center gap-2">
                       <button type="button" disabled={isTogglingPause} onClick={() => void togglePublicRegistrationPause()}
                         className="h-8 rounded-lg border border-charcoal/15 px-3 text-xs font-semibold hover:bg-paper disabled:opacity-40">
-                        {event.registrationPausedAt ? "恢復新增報名" : "暫停新增報名"}
+                        {event.registrationPausedAt ? t("info.resume") : t("info.pause")}
                       </button>
                       <button type="button" onClick={() => void loadAbuseEvents()}
-                        className="text-xs font-semibold text-charcoal/50 hover:text-charcoal">查看異常紀錄</button>
+                        className="text-xs font-semibold text-charcoal/50 hover:text-charcoal">{t("info.viewAbuse")}</button>
                     </div>
                   )}
                   {event.openRegistration && !event.isEnded && (
                     <p className="mt-1 text-xs leading-5 text-charcoal/50">
-                      暫停後，新的人無法再報名；已報名的人照常報到。「異常紀錄」是被擋下的可疑或過於頻繁的報名。
+                      {t("info.pauseHint")}
                     </p>
                   )}
                   {pauseMsg && <p className="mt-1 text-xs font-semibold text-red-500">{pauseMsg}</p>}
                   {abuseRows && (
                     <ul className="mt-2 grid gap-1 text-xs text-charcoal/60">
-                      {abuseRows.length === 0 && <li>目前沒有異常紀錄</li>}
+                      {abuseRows.length === 0 && <li>{t("info.noAbuse")}</li>}
                       {abuseRows.map((r) => (
                         <li key={r.id}>
-                          {new Date(r.createdAt).toLocaleString("zh-TW")}・{abuseTypeLabel[r.type] ?? r.type}
+                          {new Date(r.createdAt).toLocaleString(locale)}・{abuseLabel(r.type)}
                         </li>
                       ))}
                     </ul>
                   )}
                 </div>
                 <div>
-                  <span className="text-charcoal/50">自助報到開放時間</span>
+                  <span className="text-charcoal/50">{t("info.selfCheckInWindow")}</span>
                   <p className="font-semibold">
                     {event.selfCheckInBufferMinutes == null
-                      ? "不限制"
+                      ? t("info.noLimit")
                       : event.selfCheckInBufferMinutes === 0
-                      ? "活動開始才能報到"
-                      : `開始前 ${event.selfCheckInBufferMinutes} 分鐘`}
+                      ? t("info.onlyAtStart")
+                      : t("info.minutesBefore", { minutes: event.selfCheckInBufferMinutes })}
                   </p>
-                  <p className="mt-0.5 text-xs text-charcoal/50">來賓掃現場 QR 自己報到的時段，工作人員掃票不受限制。</p>
+                  <p className="mt-0.5 text-xs text-charcoal/50">{t("info.selfCheckInHint")}</p>
                 </div>
                 {event.description && (
                   <div className="sm:col-span-2">
-                    <span className="text-charcoal/50">簡短說明</span>
+                    <span className="text-charcoal/50">{t("info.description")}</span>
                     <p className="whitespace-pre-wrap break-words font-semibold">{event.description}</p>
                   </div>
                 )}
@@ -636,7 +641,7 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
                   className="flex h-10 items-center justify-center gap-2 rounded-lg border border-charcoal/15 bg-white px-3 text-sm font-bold hover:bg-paper sm:px-4"
                 >
                   <Pencil size={14} />
-                  編輯
+                  {t("actions.edit")}
                 </button>
                 <button
                   type="button"
@@ -644,14 +649,14 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
                   className="flex h-10 items-center justify-center gap-2 rounded-lg border border-charcoal/15 bg-white px-3 text-sm font-bold hover:bg-paper sm:px-4"
                 >
                   <UserCog size={14} />
-                  工作人員
+                  {t("actions.staff")}
                 </button>
                 <Link
                   href={`/admin/survey?eventId=${event.id}`}
                   className="flex h-10 items-center justify-center gap-2 rounded-lg border border-charcoal/15 bg-white px-3 text-sm font-bold hover:bg-paper sm:px-4"
                 >
                   <ClipboardList size={14} />
-                  活動問卷
+                  {t("actions.survey")}
                 </Link>
                 <VenueQrButton
                   eventId={event.id}
@@ -669,13 +674,11 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
               <AlertTriangle size={18} className="mt-0.5 shrink-0 text-orange" />
               <div className="text-sm">
                 <p className="font-bold text-orange">
-                  報名人數已超過上限 {totalRegistered - event.attendeeLimit} 人
+                  {t("over.title", { count: totalRegistered - event.attendeeLimit })}
                 </p>
                 <p className="mt-0.5 text-charcoal/70">
-                  目前報名 {totalRegistered} 人、上限 {event.attendeeLimit} 人。
-                  {event.allowOverCapacity
-                    ? "已開啟允許超額，超出的人頭費用照常計入額度（費用候補）。"
-                    : "已關閉超額報名，新報名將被擋下；如需繼續收單請於「編輯」開啟允許超額報名。"}
+                  {t("over.status", { registered: totalRegistered, limit: event.attendeeLimit })}{" "}
+                  {event.allowOverCapacity ? t("over.allowed") : t("over.blocked")}
                 </p>
               </div>
             </div>
@@ -688,14 +691,14 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
             <div className="mb-3 flex flex-col flex-wrap gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="order-1 flex items-center gap-2">
                 <Users size={18} />
-                <h2 className="text-lg font-bold">報名名單</h2>
+                <h2 className="text-lg font-bold">{t("list.title")}</h2>
                 {attendees.length > 0 && (
                   <div className="relative">
                     <Search size={13} className="absolute left-2 top-1/2 -translate-y-1/2 text-charcoal/40 pointer-events-none" />
                     <input
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="搜尋…"
+                      placeholder={t("list.searchPlaceholder")}
                       className="h-8 w-44 rounded-lg border border-charcoal/15 bg-paper pl-7 pr-6 text-xs outline-none focus:border-mint"
                     />
                     {searchQuery && (
@@ -711,14 +714,14 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
               {/* 統計數字，用淺色底區隔，避免資訊全部擠在同一行 */}
               <div className="order-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-paper px-3 py-2 text-sm sm:w-full">
                 <span className="text-charcoal/60">
-                  報名 <strong>{attendees.length}</strong> 組 / <strong>{totalRegistered}</strong> 人
+                  {t.rich("list.stats", { groups: attendees.length, people: totalRegistered, strong: (c) => <strong>{c}</strong> })}
                 </span>
                 <span className="flex items-center gap-1 font-semibold text-green-600">
-                  <Check size={14} />實際報到 <strong>{totalCheckedInCount}</strong> 人
+                  <Check size={14} />{t.rich("list.actualCheckedIn", { count: totalCheckedInCount, strong: (c) => <strong>{c}</strong> })}
                 </span>
-                <span className="text-charcoal/50">已報到 {checkedIn} 組</span>
+                <span className="text-charcoal/50">{t("list.checkedInGroups", { count: checkedIn })}</span>
                 {partiallyCheckedIn > 0 && (
-                  <span className="font-semibold text-orange">部分 {partiallyCheckedIn} 組</span>
+                  <span className="font-semibold text-orange">{t("list.partialGroups", { count: partiallyCheckedIn })}</span>
                 )}
               </div>
 
@@ -734,7 +737,7 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
                 >
                   <Send size={12} className="sm:hidden" />
                   <Send size={13} className="hidden sm:block" />
-                  {isSendingInvite ? "發送中…" : `發送全部`}
+                  {isSendingInvite ? t("list.sending") : t("list.sendAll")}
                 </button>
 
                 <div className="flex items-center gap-0.5 rounded-lg border border-charcoal/15 bg-paper p-0.5">
@@ -746,7 +749,7 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
                     >
                       <FileSpreadsheet size={12} className="sm:hidden" />
                       <FileSpreadsheet size={13} className="hidden sm:block" />
-                      匯出
+                      {t("list.export")}
                       <ChevronDown size={10} className={`sm:hidden ${showExportMenu ? "rotate-180" : ""}`} />
                       <ChevronDown size={11} className={`hidden sm:block ${showExportMenu ? "rotate-180" : ""}`} />
                     </button>
@@ -759,14 +762,14 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
                             onClick={() => { void downloadExport("xlsx"); setShowExportMenu(false); }}
                             className="block w-full px-3 py-1.5 text-left text-xs font-semibold hover:bg-paper"
                           >
-                            匯出 XLSX
+                            {t("list.exportXlsx")}
                           </button>
                           <button
                             type="button"
                             onClick={() => { void downloadExport("csv"); setShowExportMenu(false); }}
                             className="block w-full px-3 py-1.5 text-left text-xs font-semibold hover:bg-paper"
                           >
-                            匯出 CSV
+                            {t("list.exportCsv")}
                           </button>
                         </div>
                       </>
@@ -780,7 +783,7 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
                   >
                     <Upload size={12} className="sm:hidden" />
                     <Upload size={13} className="hidden sm:block" />
-                    匯入
+                    {t("list.import")}
                   </button>
                 </div>
 
@@ -791,13 +794,13 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
                 >
                   <Plus size={12} className="sm:hidden" />
                   <Plus size={13} className="hidden sm:block" />
-                  新增
+                  {t("list.add")}
                 </button>
               </div>
             </div>
 
             {inviteMsg && (
-              <p className={`mb-3 text-sm font-semibold ${inviteMsg.includes("已發送") ? "text-green-600" : "text-red-600"}`}>
+              <p className={`mb-3 text-sm font-semibold ${inviteOk ? "text-green-600" : "text-red-600"}`}>
                 {inviteMsg}
               </p>
             )}
@@ -805,26 +808,26 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
             {/* 新增表單 */}
             {showAddForm && (
               <div className="mb-4 rounded-lg border border-charcoal/10 bg-paper p-4">
-                <p className="mb-3 text-sm font-bold">新增參與者</p>
+                <p className="mb-3 text-sm font-bold">{t("add.title")}</p>
                 {addMsg && <p className="mb-3 text-xs font-semibold text-red-500">{addMsg}</p>}
                 <div className="grid gap-3 sm:grid-cols-2">
                   <label className="text-xs font-semibold">
-                    姓名
-                    <input value={addName} onChange={(e) => setAddName(e.target.value)} placeholder="王小明"
+                    {t("add.name")}
+                    <input value={addName} onChange={(e) => setAddName(e.target.value)} placeholder={t("add.namePlaceholder")}
                       className="mt-1.5 h-10 w-full rounded-lg border border-charcoal/15 bg-white px-3 text-sm outline-none focus:border-mint" />
                   </label>
                   <label className="text-xs font-semibold">
-                    電話
+                    {t("add.phone")}
                     <input value={addPhone} onChange={(e) => setAddPhone(e.target.value)} placeholder="0912345678"
                       className="mt-1.5 h-10 w-full rounded-lg border border-charcoal/15 bg-white px-3 text-sm outline-none focus:border-mint" />
                   </label>
                   <label className="text-xs font-semibold">
-                    Email<span className="ml-1 font-normal text-charcoal/40">（選填）</span>
+                    {t("add.email")}<span className="ml-1 font-normal text-charcoal/40">{t("add.optional")}</span>
                     <input type="email" value={addEmail} onChange={(e) => setAddEmail(e.target.value)} placeholder="name@example.com"
                       className="mt-1.5 h-10 w-full rounded-lg border border-charcoal/15 bg-white px-3 text-sm outline-none focus:border-mint" />
                   </label>
                   <label className="text-xs font-semibold">
-                    參加人數（含本人）
+                    {t("add.capacity")}
                     <input type="number" min={1} max={20} value={addCapacity}
                       onChange={(e) => setAddCapacity(Math.max(1, parseInt(e.target.value) || 1))}
                       className="mt-1.5 h-10 w-full rounded-lg border border-charcoal/15 bg-white px-3 text-sm outline-none focus:border-mint" />
@@ -832,13 +835,13 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
                 </div>
                 <div className="mt-3 flex gap-2">
                   <button type="button" onClick={() => { setShowAddForm(false); setAddMsg(""); }}
-                    className="h-9 rounded-lg border border-charcoal/15 px-4 text-sm font-semibold hover:bg-white">取消</button>
+                    className="h-9 rounded-lg border border-charcoal/15 px-4 text-sm font-semibold hover:bg-white">{t("add.cancel")}</button>
                   <button type="button" disabled={isAdding} onClick={() => void addAttendee()}
                     className="flex h-9 items-center gap-1.5 rounded-lg bg-orange px-4 text-sm font-bold text-white disabled:opacity-40">
-                    <Plus size={14} />{isAdding ? "新增中…" : "新增"}
+                    <Plus size={14} />{isAdding ? t("add.adding") : t("list.add")}
                   </button>
                 </div>
-                <p className="mt-2 text-xs text-charcoal/50">此筆將消耗 <strong>{addCapacity}</strong> 個報到額度（依參加人數計算）</p>
+                <p className="mt-2 text-xs text-charcoal/50">{t.rich("add.cost", { count: addCapacity, strong: (c) => <strong>{c}</strong> })}</p>
               </div>
             )}
 
@@ -859,34 +862,34 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
               needed={topUpNeed?.required ?? 0}
               balance={topUpNeed?.balance ?? 0}
               returnTo={`/admin/events/${eventId}`}
-              description="付款完成後會回到這個活動頁，請再按一次「新增」。"
+              description={t("topUpDescription")}
             />
 
             {attendees.length === 0 ? (
               <div className="py-8 text-center text-sm text-charcoal/50">
                 <ClipboardList size={32} className="mx-auto mb-2 opacity-30" />
-                目前沒有報名資料
+                {t("list.empty")}
               </div>
             ) : displayedAttendees.length === 0 ? (
-              <div className="py-8 text-center text-sm text-charcoal/50">沒有符合的搜尋結果</div>
+              <div className="py-8 text-center text-sm text-charcoal/50">{t("list.noMatch")}</div>
             ) : (
               <div className="overflow-x-auto">
                 <div className="overflow-hidden rounded-lg border border-charcoal/10" style={{ minWidth: attendeeTableMinWidth }}>
                   <div className="grid bg-cloud px-4 py-3 text-sm font-bold" style={attendeeTableGridStyle}>
-                    <span>姓名</span><span>電話</span><span>Email</span>
-                    {showAgeCol && <span>年齡</span>}
-                    {showGenderCol && <span>性別</span>}
-                    <span>報到碼</span><span>報名人數</span>
+                    <span>{t("table.name")}</span><span>{t("table.phone")}</span><span>{t("table.email")}</span>
+                    {showAgeCol && <span>{t("table.age")}</span>}
+                    {showGenderCol && <span>{t("table.gender")}</span>}
+                    <span>{t("table.code")}</span><span>{t("table.people")}</span>
                     {customCols.map((f) => <span key={f.key} className="truncate">{f.label || f.key}</span>)}
                     <button type="button" onClick={() => setStatusSort((s) => s === "" ? "checked" : s === "checked" ? "unchecked" : "")}
                       className={`flex items-center gap-1 transition-colors ${statusSort ? "text-orange" : "hover:text-charcoal/60"}`}>
-                      狀態<ArrowUpDown size={12} />
+                      {t("table.status")}<ArrowUpDown size={12} />
                     </button>
-                    <span>備註</span><span>操作</span>
+                    <span>{t("table.note")}</span><span>{t("table.actions")}</span>
                   </div>
                   {displayedAttendees.map((attendee) => (
                     (() => {
-                      const attendance = getAttendanceState(attendee);
+                      const attendance = getAttendanceState(t, attendee);
                       const attendeeCustomFields = (attendee.customFields ?? {}) as Record<string, string | number | null>;
                       return (
                         <div key={attendee.id}
@@ -903,14 +906,14 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
                           )}
                           {showGenderCol && (
                             <span className="text-sm text-charcoal/70">
-                              {genderLabel(attendee.gender) || <span className="text-charcoal/30">—</span>}
+                              {genderLabel(t, attendee.gender) || <span className="text-charcoal/30">—</span>}
                             </span>
                           )}
                           <span className="font-mono text-sm text-charcoal/60">{attendee.checkInCode}</span>
                           <span className="text-sm text-charcoal/70">
                             {(attendee.checkInCapacity ?? 1) > 1
-                              ? `${attendee.checkInCount ?? 0}／${attendee.checkInCapacity} 人`
-                              : "1 人"}
+                              ? t("table.peopleOf", { count: attendee.checkInCount ?? 0, capacity: attendee.checkInCapacity ?? 1 })
+                              : t("table.onePerson")}
                           </span>
                           {customCols.map((f) => {
                             const v = attendeeCustomFields[f.key] ?? (f.label ? attendeeCustomFields[f.label] : undefined);
@@ -932,19 +935,19 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
                               href={`/event/${event?.slug}/ticket?token=${attendee.qrToken}`}
                               target="_blank"
                               rel="noreferrer"
-                              title="預覽票券"
+                              title={t("table.previewTicket")}
                               className="flex h-7 w-7 items-center justify-center rounded-lg border border-charcoal/15 text-charcoal/50 hover:border-mint/60 hover:text-charcoal transition-colors">
                               <QrCode size={13} />
                             </a>
                             <button type="button"
                               onClick={() => void sendSingleInvite(attendee.id)}
                               disabled={!attendee.email || sendingInviteId === attendee.id}
-                              title={attendee.email ? "發送邀請信" : "無 Email，無法寄送"}
+                              title={attendee.email ? t("table.sendInvite") : t("table.noEmail")}
                               className="flex h-7 w-7 items-center justify-center rounded-lg border border-charcoal/15 text-charcoal/50 hover:border-orange/60 hover:text-orange transition-colors disabled:opacity-30 disabled:cursor-not-allowed">
                               <Send size={12} className={sendingInviteId === attendee.id ? "animate-pulse" : ""} />
                             </button>
                             <button type="button" onClick={() => openEditAttendee(attendee)}
-                              title="編輯報名資料"
+                              title={t("table.editAttendee")}
                               className="flex h-7 w-7 items-center justify-center rounded-lg border border-charcoal/15 text-charcoal/50 hover:border-mint/60 hover:text-charcoal transition-colors">
                               <Pencil size={13} />
                             </button>
@@ -968,7 +971,7 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
             <div className="mb-5 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Pencil size={18} />
-                <h2 className="text-lg font-bold">編輯報名資料</h2>
+                <h2 className="text-lg font-bold">{t("editAttendee.title")}</h2>
               </div>
               <button type="button" onClick={() => setEditingAttendee(null)}
                 className="flex h-8 w-8 items-center justify-center rounded-lg border border-charcoal/15 hover:bg-paper">
@@ -980,12 +983,12 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="text-sm font-semibold">
-                姓名
+                {t("table.name")}
                 <input value={editAttendeeName} onChange={(e) => setEditAttendeeName(e.target.value)}
                   className="mt-2 h-11 w-full rounded-lg border border-charcoal/15 bg-paper px-3 outline-none focus:border-mint" />
               </label>
               <label className="text-sm font-semibold">
-                電話
+                {t("table.phone")}
                 <input value={editAttendeePhone} onChange={(e) => setEditAttendeePhone(e.target.value)}
                   className="mt-2 h-11 w-full rounded-lg border border-charcoal/15 bg-paper px-3 outline-none focus:border-mint" />
               </label>
@@ -997,7 +1000,7 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
               </label>
               {showAgeCol && (
                 <label className="text-sm font-semibold">
-                  年齡
+                  {t("table.age")}
                   <input type="number" min={1} max={120} value={editAttendeeAge}
                     onChange={(e) => setEditAttendeeAge(e.target.value)}
                     className="mt-2 h-11 w-full rounded-lg border border-charcoal/15 bg-paper px-3 outline-none focus:border-mint" />
@@ -1005,13 +1008,13 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
               )}
               {showGenderCol && (
                 <label className="text-sm font-semibold">
-                  性別
+                  {t("table.gender")}
                   <select value={editAttendeeGender} onChange={(e) => setEditAttendeeGender(e.target.value)}
                     className="mt-2 h-11 w-full rounded-lg border border-charcoal/15 bg-paper px-3 outline-none focus:border-mint">
-                    <option value="">未填寫</option>
-                    <option value="M">男</option>
-                    <option value="F">女</option>
-                    <option value="OTHER">其他</option>
+                    <option value="">{t("gender.none")}</option>
+                    <option value="M">{t("gender.M")}</option>
+                    <option value="F">{t("gender.F")}</option>
+                    <option value="OTHER">{t("gender.OTHER")}</option>
                   </select>
                 </label>
               )}
@@ -1025,7 +1028,7 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
                       {label}
                       <select value={val} onChange={(e) => setVal(e.target.value)}
                         className="mt-2 h-11 w-full rounded-lg border border-charcoal/15 bg-paper px-3 outline-none focus:border-mint">
-                        <option value="">未填寫</option>
+                        <option value="">{t("gender.none")}</option>
                         {f.options.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
                       </select>
                     </label>
@@ -1041,7 +1044,7 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
                 );
               })}
               <label className="text-sm font-semibold">
-                報名人數
+                {t("editAttendee.registered")}
                 <input type="number" min={1} max={999} value={editAttendeeCapacity}
                   onChange={(e) => setEditAttendeeCapacity(e.target.value)}
                   onBlur={(e) => {
@@ -1051,13 +1054,13 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
                   className="mt-2 h-11 w-full rounded-lg border border-charcoal/15 bg-paper px-3 outline-none focus:border-mint" />
               </label>
               <label className="text-sm font-semibold">
-                實際報到人數
+                {t("editAttendee.checkedInCount")}
                 <input type="number" min={0} max={parseInt(editAttendeeCapacity) || 1} value={editAttendeeCount}
                   onChange={(e) => setEditAttendeeCount(Math.max(0, parseInt(e.target.value) || 0))}
                   className="mt-2 h-11 w-full rounded-lg border border-charcoal/15 bg-paper px-3 outline-none focus:border-mint" />
               </label>
               <label className="sm:col-span-2 text-sm font-semibold">
-                備註
+                {t("editAttendee.note")}
                 <textarea rows={3} value={editAttendeeNote} onChange={(e) => setEditAttendeeNote(e.target.value)}
                   className="mt-2 w-full resize-none rounded-lg border border-charcoal/15 bg-paper p-3 text-sm outline-none focus:border-mint" />
               </label>
@@ -1065,10 +1068,10 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
 
             <div className="mt-5 flex flex-wrap justify-end gap-2">
               <button type="button" onClick={() => setEditingAttendee(null)}
-                className="h-10 rounded-lg border border-charcoal/15 px-4 text-sm font-semibold hover:bg-paper">取消</button>
+                className="h-10 rounded-lg border border-charcoal/15 px-4 text-sm font-semibold hover:bg-paper">{t("add.cancel")}</button>
               <button type="button" disabled={isSavingAttendee} onClick={() => void saveAttendeeEdit()}
                 className="h-10 rounded-lg bg-orange px-5 text-sm font-bold text-white disabled:opacity-40">
-                {isSavingAttendee ? "儲存中…" : "儲存變更"}
+                {isSavingAttendee ? t("editAttendee.saving") : t("editAttendee.save")}
               </button>
             </div>
           </div>
@@ -1081,7 +1084,7 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
           onClick={() => setShowEditModal(false)}>
           <div className="w-full max-w-xl rounded-xl bg-white p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
             <div className="mb-5 flex items-center justify-between">
-              <h2 className="text-lg font-bold">編輯活動</h2>
+              <h2 className="text-lg font-bold">{t("edit.title")}</h2>
               <button type="button" onClick={() => setShowEditModal(false)}
                 className="flex h-8 w-8 items-center justify-center rounded-lg border border-charcoal/15 hover:bg-paper">
                 <X size={15} />
@@ -1089,17 +1092,17 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="text-sm font-semibold">
-                活動名稱
+                {t("info.name")}
                 <input value={editName} onChange={(e) => setEditName(e.target.value)}
                   className="mt-2 h-11 w-full rounded-lg border border-charcoal/15 bg-paper px-3 outline-none focus:border-mint" />
               </label>
               <label className="text-sm font-semibold">
                 <span className="flex items-center gap-1.5">
-                  活動網址代號
+                  {t("edit.slug")}
                   <div className="group relative inline-flex">
                     <Info size={13} className="text-charcoal/40 cursor-help" />
                     <div className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 w-64 -translate-x-1/2 rounded-lg bg-charcoal p-3 text-xs text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100">
-                      <p className="text-white/80">會用於報到連結，例如 /event/你的代號/checkin；修改後原連結將失效</p>
+                      <p className="text-white/80">{t("edit.slugHint")}</p>
                     </div>
                   </div>
                 </span>
@@ -1107,20 +1110,20 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
                   className="mt-2 h-11 w-full rounded-lg border border-charcoal/15 bg-paper px-3 outline-none focus:border-mint" />
               </label>
               <label className="text-sm font-semibold">
-                開始時間
+                {t("info.startAt")}
                 <DateTimePicker value={editStartAt} onChange={setEditStartAt} />
               </label>
               <label className="text-sm font-semibold">
-                結束時間
-                <DateTimePicker value={editEndAt} onChange={setEditEndAt} placeholder="選填" />
+                {t("info.endAt")}
+                <DateTimePicker value={editEndAt} onChange={setEditEndAt} placeholder={t("edit.optional")} />
               </label>
               <label className="sm:col-span-2 text-sm font-semibold">
-                地點
+                {t("info.location")}
                 <input value={editLocation} onChange={(e) => setEditLocation(e.target.value)}
                   className="mt-2 h-11 w-full rounded-lg border border-charcoal/15 bg-paper px-3 outline-none focus:border-mint" />
               </label>
               <label className="sm:col-span-2 text-sm font-semibold">
-                簡短說明
+                {t("info.description")}
                 <textarea value={editDescription} onChange={(e) => setEditDescription(e.target.value)} rows={2}
                   className="mt-2 w-full rounded-lg border border-charcoal/15 bg-paper p-3 text-sm outline-none focus:border-mint" />
               </label>
@@ -1158,19 +1161,19 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
               />
             </div>
             <div className="mt-4">
-              <p className="mb-2 text-sm font-semibold">活動內容（一頁式網站）</p>
-              <RichEditor value={editContent} onChange={setEditContent} token={token} placeholder="活動流程、講者陣容、交通資訊、注意事項…寫得越完整，越能提高報名意願" />
+              <p className="mb-2 text-sm font-semibold">{t("edit.contentTitle")}</p>
+              <RichEditor value={editContent} onChange={setEditContent} token={token} placeholder={t("edit.contentPlaceholder")} />
             </div>
             {/* 報名設定 */}
             <div className="mt-4 rounded-lg bg-paper p-4">
-              <p className="mb-3 text-sm font-bold">報名設定</p>
+              <p className="mb-3 text-sm font-bold">{t("edit.regSettings")}</p>
               <label className="flex cursor-pointer items-start gap-2">
                 <input type="checkbox" checked={editRegistrationRequired}
                   onChange={(e) => setEditRegistrationRequired(e.target.checked)}
                   className="mt-0.5 h-4 w-4 rounded accent-orange" />
                 <div>
-                  <p className="text-sm font-semibold">需要填寫報名資訊</p>
-                  <p className="mt-0.5 text-xs text-charcoal/55">受邀者填寫完成後才會顯示 QR Code</p>
+                  <p className="text-sm font-semibold">{t("edit.regRequired")}</p>
+                  <p className="mt-0.5 text-xs text-charcoal/55">{t("edit.regRequiredHint")}</p>
                 </div>
               </label>
               {editRegistrationRequired && (
@@ -1184,18 +1187,18 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
                   className="mt-0.5 h-4 w-4 rounded accent-orange" />
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <p className="text-sm font-semibold">開放公開報名</p>
+                    <p className="text-sm font-semibold">{t("edit.openReg")}</p>
                     <div className="group relative inline-flex">
                       <Info size={13} className="text-charcoal/40 cursor-help" />
                       <div className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 w-64 -translate-x-1/2 rounded-lg bg-charcoal p-3 text-xs text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100">
-                        <p className="font-semibold mb-1">開啟：公開報名</p>
-                        <p className="text-white/80 mb-2">活動頁面會顯示「我要報名」按鈕，任何收到連結的人都能直接報名。</p>
-                        <p className="font-semibold mb-1">關閉：純展示頁面</p>
-                        <p className="text-white/80">頁面僅供受邀者查看活動資訊，無法自行報名。</p>
+                        <p className="font-semibold mb-1">{t("edit.openRegOnTitle")}</p>
+                        <p className="text-white/80 mb-2">{t("edit.openRegOnBody")}</p>
+                        <p className="font-semibold mb-1">{t("edit.openRegOffTitle")}</p>
+                        <p className="text-white/80">{t("edit.openRegOffBody")}</p>
                       </div>
                     </div>
                   </div>
-                  <p className="mt-0.5 text-xs text-charcoal/55">開啟後，收到連結的人可直接在活動頁面報名</p>
+                  <p className="mt-0.5 text-xs text-charcoal/55">{t("edit.openRegHint")}</p>
                 </div>
               </label>
               <label className="mt-4 flex cursor-pointer items-start gap-2">
@@ -1204,30 +1207,30 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
                   className="mt-0.5 h-4 w-4 rounded accent-orange" />
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <p className="text-sm font-semibold">允許超額報名</p>
+                    <p className="text-sm font-semibold">{t("edit.overCap")}</p>
                     <div className="group relative inline-flex">
                       <Info size={13} className="text-charcoal/40 cursor-help" />
                       <div className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 w-64 -translate-x-1/2 rounded-lg bg-charcoal p-3 text-xs text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100">
-                        <p className="font-semibold mb-1">開啟：允許超過人數上限</p>
-                        <p className="text-white/80 mb-2">超過上限仍可繼續報名，超出的人頭費用照常計入額度（可先超支、之後補繳）。</p>
-                        <p className="font-semibold mb-1">關閉：達上限即停止</p>
-                        <p className="text-white/80">報名人頭達到人數上限後，新增／匯入／公開報名都會被擋下。</p>
+                        <p className="font-semibold mb-1">{t("edit.overCapOnTitle")}</p>
+                        <p className="text-white/80 mb-2">{t("edit.overCapOnBody")}</p>
+                        <p className="font-semibold mb-1">{t("edit.overCapOffTitle")}</p>
+                        <p className="text-white/80">{t("edit.overCapOffBody")}</p>
                       </div>
                     </div>
                   </div>
-                  <p className="mt-0.5 text-xs text-charcoal/55">關閉時達人數上限即停止收單；開啟則允許超額（費用候補）</p>
+                  <p className="mt-0.5 text-xs text-charcoal/55">{t("edit.overCapHint")}</p>
                 </div>
               </label>
               <div className="mt-4">
                 <label className="text-sm font-semibold">
                   <span className="flex items-center gap-1.5">
-                    自助報到開放時間
+                    {t("edit.selfCheckIn")}
                     <div className="group relative inline-flex">
                       <Info size={13} className="text-charcoal/40 cursor-help" />
                       <div className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 w-72 -translate-x-1/2 rounded-lg bg-charcoal p-3 text-xs text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100">
-                        <p className="text-white/80">留空：不限制，來賓隨時可自助報到（預設）</p>
-                        <p className="mt-1 text-white/80">設定 0：活動開始時間到才能報到</p>
-                        <p className="mt-1 text-white/80">設定 30：開始前 30 分鐘開放報到</p>
+                        <p className="text-white/80">{t("edit.selfCheckInEmpty")}</p>
+                        <p className="mt-1 text-white/80">{t("edit.selfCheckInZero")}</p>
+                        <p className="mt-1 text-white/80">{t("edit.selfCheckIn30")}</p>
                       </div>
                     </div>
                   </span>
@@ -1236,19 +1239,19 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
                     min={0}
                     value={editSelfCheckInBufferMinutes}
                     onChange={(e) => setEditSelfCheckInBufferMinutes(e.target.value)}
-                    placeholder="留空 = 不限制；0 = 開始才能報到"
+                    placeholder={t("edit.selfCheckInPlaceholder")}
                     className="mt-2 h-11 w-full max-w-xs rounded-lg border border-charcoal/15 bg-paper px-3 outline-none focus:border-mint"
                   />
                 </label>
-                <p className="mt-1 text-xs text-charcoal/55">僅影響來賓自助報到，工作人員現場報到不受限制</p>
+                <p className="mt-1 text-xs text-charcoal/55">{t("edit.selfCheckInNote")}</p>
               </div>
             </div>
             <div className="mt-5 flex gap-3">
               <button type="button" onClick={() => setShowEditModal(false)}
-                className="flex h-10 items-center gap-2 rounded-lg border border-charcoal/15 px-4 text-sm font-semibold hover:bg-paper">取消</button>
+                className="flex h-10 items-center gap-2 rounded-lg border border-charcoal/15 px-4 text-sm font-semibold hover:bg-paper">{t("edit.cancel")}</button>
               <button type="button" disabled={isSaving} onClick={() => void saveEdit()}
                 className="flex h-10 items-center gap-2 rounded-lg bg-orange px-4 text-sm font-bold text-white disabled:opacity-40">
-                {isSaving ? "儲存中…" : "儲存變更"}
+                {isSaving ? t("edit.saving") : t("edit.save")}
               </button>
             </div>
           </div>
@@ -1259,16 +1262,16 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
       {confirmSendAll && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-charcoal/30 p-6">
           <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
-            <h2 className="text-lg font-bold">確認發送全部邀請？</h2>
+            <h2 className="text-lg font-bold">{t("sendAll.title")}</h2>
             <p className="mt-2 text-sm text-charcoal/70">
-              將寄送 Email 邀請給「{event?.name ?? "此活動"}」所有報名者，此操作無法撤銷。
+              {t("sendAll.body", { name: event?.name ?? t("sendAll.thisEvent") })}
             </p>
             <div className="mt-5 flex gap-2">
               <button type="button" onClick={() => setConfirmSendAll(false)}
-                className="flex-1 rounded-lg border border-charcoal/15 py-2.5 text-sm font-semibold">取消</button>
+                className="flex-1 rounded-lg border border-charcoal/15 py-2.5 text-sm font-semibold">{t("sendAll.cancel")}</button>
               <button type="button" disabled={isSendingInvite} onClick={() => void sendInvites()}
                 className="flex-1 rounded-lg bg-orange py-2.5 text-sm font-bold text-white disabled:opacity-40">
-                {isSendingInvite ? "發送中…" : "確認發送"}
+                {isSendingInvite ? t("list.sending") : t("sendAll.confirm")}
               </button>
             </div>
           </div>
@@ -1283,12 +1286,12 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
             <div className="mb-5 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <UserCog size={18} />
-                <h2 className="text-lg font-bold">工作人員帳號</h2>
+                <h2 className="text-lg font-bold">{t("staff.title")}</h2>
               </div>
               <div className="flex items-center gap-2">
                 <button type="button" onClick={() => { setShowStaffForm((v) => !v); setStaffMsg(""); }}
                   className="flex h-9 items-center gap-2 rounded-lg border border-charcoal/15 px-3 text-sm font-bold hover:bg-paper">
-                  <Plus size={15} />新增人員
+                  <Plus size={15} />{t("staff.addButton")}
                 </button>
                 <button type="button" onClick={() => setShowStaffModal(false)}
                   className="flex h-8 w-8 items-center justify-center rounded-lg border border-charcoal/15 hover:bg-paper">
@@ -1299,61 +1302,61 @@ export function AdminEventDetailClient({ eventId, created }: Props) {
 
             {showStaffForm && (
               <div className="mb-4 rounded-lg border border-charcoal/10 bg-paper p-4">
-                <p className="mb-3 text-sm font-bold">新增工作人員</p>
+                <p className="mb-3 text-sm font-bold">{t("staff.formTitle")}</p>
                 {staffMsg && <p className="mb-3 text-xs font-semibold text-red-500">{staffMsg}</p>}
                 <div className="grid gap-3 sm:grid-cols-3">
                   <label className="text-xs font-semibold">
-                    姓名（新帳號才需要）
+                    {t("staff.name")}
                     <input value={staffName} onChange={(e) => setStaffName(e.target.value)}
                       className="mt-1.5 h-10 w-full rounded-lg border border-charcoal/15 bg-white px-3 text-sm outline-none focus:border-mint" />
                   </label>
                   <label className="text-xs font-semibold">
-                    Email（對方的登入帳號）
+                    {t("staff.email")}
                     <input type="email" value={staffEmail} onChange={(e) => setStaffEmail(e.target.value)}
                       className="mt-1.5 h-10 w-full rounded-lg border border-charcoal/15 bg-white px-3 text-sm outline-none focus:border-mint" />
                   </label>
                   <label className="text-xs font-semibold">
-                    密碼（新帳號才需要，至少 6 碼）
+                    {t("staff.password")}
                     <input type="password" value={staffPassword} onChange={(e) => setStaffPassword(e.target.value)}
                       className="mt-1.5 h-10 w-full rounded-lg border border-charcoal/15 bg-white px-3 text-sm outline-none focus:border-mint" />
                   </label>
                 </div>
                 <div className="mt-3 flex gap-2">
                   <button type="button" onClick={() => { setShowStaffForm(false); setStaffMsg(""); }}
-                    className="h-9 rounded-lg border border-charcoal/15 px-4 text-sm font-semibold hover:bg-white">取消</button>
+                    className="h-9 rounded-lg border border-charcoal/15 px-4 text-sm font-semibold hover:bg-white">{t("staff.cancel")}</button>
                   <button type="button" disabled={isAddingStaff} onClick={() => void addStaff()}
                     className="flex h-9 items-center gap-1.5 rounded-lg bg-orange px-4 text-sm font-bold text-white disabled:opacity-40">
-                    <Plus size={14} />{isAddingStaff ? "新增中…" : "新增工作人員"}
+                    <Plus size={14} />{isAddingStaff ? t("staff.adding") : t("staff.submit")}
                   </button>
                 </div>
-                <p className="mt-2 text-xs leading-5 text-charcoal/50">如果對方已經有 MonMate 帳號（例如用 Google 登入的主辦），只要填 Email 即可，不需要姓名與密碼；對方用原本的帳號登入，就會在「工作人員掃描」看到被指派的活動。工作人員只能報到與查看此活動的名單，支援多台裝置同時登入。</p>
+                <p className="mt-2 text-xs leading-5 text-charcoal/50">{t("staff.hint")}</p>
               </div>
             )}
 
             {staffList.length === 0 ? (
               <div className="py-8 text-center text-sm text-charcoal/50">
                 <UserCog size={28} className="mx-auto mb-2 opacity-30" />
-                尚未建立工作人員帳號
+                {t("staff.empty")}
               </div>
             ) : (
               <div className="overflow-hidden rounded-lg border border-charcoal/10">
                 <div className="hidden grid-cols-[1fr_1.5fr_1fr] bg-cloud px-4 py-3 text-sm font-bold sm:grid">
-                  <span>姓名</span><span>Email</span><span>建立時間</span>
+                  <span>{t("staff.colName")}</span><span>{t("staff.colEmail")}</span><span>{t("staff.colCreated")}</span>
                 </div>
                 {staffList.map((s) => (
                   <div key={s.id} className="grid gap-3 border-t border-charcoal/10 px-4 py-3 text-sm first:border-t-0 sm:grid-cols-[1fr_1.5fr_1fr] sm:items-center sm:first:border-t">
                     <div className="min-w-0">
-                      <span className="mb-0.5 block text-xs font-semibold text-charcoal/45 sm:hidden">姓名</span>
+                      <span className="mb-0.5 block text-xs font-semibold text-charcoal/45 sm:hidden">{t("staff.colName")}</span>
                       <span className="break-words font-semibold">{s.name}</span>
                     </div>
                     <div className="min-w-0">
-                      <span className="mb-0.5 block text-xs font-semibold text-charcoal/45 sm:hidden">Email</span>
+                      <span className="mb-0.5 block text-xs font-semibold text-charcoal/45 sm:hidden">{t("staff.colEmail")}</span>
                       <span className="break-all text-charcoal/70">{s.email}</span>
                     </div>
                     <div className="flex min-w-0 items-center justify-between gap-3">
                       <div className="min-w-0">
-                        <span className="mb-0.5 block text-xs font-semibold text-charcoal/45 sm:hidden">建立時間</span>
-                        <span className="text-xs text-charcoal/50">{formatDate(s.createdAt)}</span>
+                        <span className="mb-0.5 block text-xs font-semibold text-charcoal/45 sm:hidden">{t("staff.colCreated")}</span>
+                        <span className="text-xs text-charcoal/50">{formatDate(s.createdAt, locale)}</span>
                       </div>
                       <button type="button" onClick={() => void removeStaff(s.id)}
                         className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-charcoal/40 hover:bg-red-50 hover:text-red-500 transition-colors">

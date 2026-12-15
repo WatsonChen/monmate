@@ -1,0 +1,35 @@
+{
+  "chooseFirst": "먼저 행사를 선택해 주세요",
+  "sendFailed": "발송하지 못했습니다",
+  "tpl": {
+    "without": {
+      "label": "티켓을 바로 보내기",
+      "desc": "문자에 QR 코드 링크가 포함되며, 열기만 하면 체크인할 수 있어 입력이 필요 없습니다"
+    },
+    "with": {
+      "label": "등록 정보 입력 필수",
+      "desc": "문자에 등록 링크가 포함되며, 입력을 마치면 QR 코드가 표시됩니다"
+    }
+  },
+  "eyebrow": "문자 초대",
+  "title": "행사 초대장 발송",
+  "chooseEvent": "행사 선택",
+  "pleaseChoose": "— 선택해 주세요 —",
+  "chooseTemplate": "문자 템플릿 선택",
+  "previewTitle": "문자 미리보기",
+  "previewNote": "아래는 실제로 발송되는 내용의 예시입니다 (문자는 현재 번체 중국어로 발송됩니다).",
+  "sample": {
+    "without": "【MonMate】王小明 您好，您已報名「活動名稱」(2026/6/5)。報到 QR Code：https://monmate.vercel.app/event/slug/ticket?token=...",
+    "with": "【MonMate】王小明 您好，您已受邀參加「活動名稱」(2026/6/5)。請點擊連結完成報名並取得報到 QR Code：https://monmate.vercel.app/event/slug/ticket?token=..."
+  },
+  "result": "✅ {sent}건 발송, {failed}건 실패",
+  "sending": "발송 중…",
+  "send": "문자 초대 발송",
+  "confirm": {
+    "title": "문자 초대를 발송하시겠습니까?",
+    "body": "'{name}' 등록자 전원에게 발송됩니다. 문자는 추가 요금이 발생하며 이 작업은 되돌릴 수 없습니다.",
+    "thisEvent": "이 행사",
+    "cancel": "취소",
+    "send": "발송 확인"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "failed": "Login failed",
+  "backHome": "Back to home",
+  "homeAria": "Back to the MonMate home page",
+  "account": "Account",
+  "accountPlaceholder": "Your email, or the account your organizer gave you",
+  "password": "Password",
+  "passwordPlaceholder": "Enter your password",
+  "loggingIn": "Logging in",
+  "submit": "Log in",
+  "or": "or",
+  "googleFailed": "Google sign-in failed",
+  "googleFailedRetry": "Google sign-in failed. Please try again.",
+  "firstTime": "First time here? No separate sign-up needed — signing in with Google creates your account automatically."
+}

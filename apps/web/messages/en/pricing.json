@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "title": "MonMate Pricing | Credit plans and cost calculator for event check-in",
+    "description": "MonMate uses credits: 1 credit per person (registrants and plus-ones counted separately). Creating events is free and the capacity limit costs nothing. See the credits and cost for events of 50, 100, 300, 500 and 1,000 people."
+  },
+  "crumbs": {
+    "home": "Home",
+    "pricing": "Pricing"
+  },
+  "hero": {
+    "eyebrow": "Pricing",
+    "title": "Event check-in pricing: credits based on actual registrations",
+    "body": "Creating events is free. Top up credits first; credits are then deducted by headcount when you add or import registrants. Credits work across events, and unused credits stay in your account."
+  },
+  "playground": {
+    "title": "Quick estimate: how many credits does your event need?"
+  },
+  "rules": {
+    "title": "How pricing works",
+    "perPerson": "<strong>1 credit per person; registrants and plus-ones are counted separately.</strong> For example, 1 registrant with 2 plus-ones is 3 people and 3 credits.",
+    "free": "<strong>Creating an event is free.</strong>",
+    "limit": "<strong>The capacity limit is just a setting and costs nothing.</strong> Billable headcount = registrations added or imported (including plus-ones), not the number who actually show up.",
+    "branding": "<strong>Branding customization is {credits} credits per event, optional.</strong>",
+    "crossEvent": "<strong>Credits work across events.</strong> No need to set things up again for every event."
+  },
+  "tiers": {
+    "title": "Credit plans"
+  },
+  "table": {
+    "title": "Cost by event size",
+    "intro": "Calculated automatically from the plans and rules above, showing the cheapest way to buy enough credits (plans can be bought more than once).",
+    "colPeople": "Registered / imported people (incl. plus-ones)",
+    "colCredits": "Credits used",
+    "colPlan": "What to buy from a zero balance",
+    "colCost": "Amount to buy",
+    "colLeft": "Credits left afterwards",
+    "colBranded": "Amount to buy with branding",
+    "people": "{count} people",
+    "credits": "{count} credits",
+    "brandedTotal": "({count} credits total)",
+    "note": "\"Amount to buy\" is the lowest purchase that covers this event when your balance is zero. You don't pay again for every event — leftover credits stay in your account for the next one. The actual amount follows the plan prices at the time of purchase. {bonus}"
+  },
+  "brandingSection": {
+    "title": "How branding customization is charged",
+    "body": "Branding customization is unlocked per event for {credits} credits, deducted from your account balance. Once unlocked you can upload your own logo, replace the header image, and hide the MonMate marks in the footer and on the QR code. All check-in features work normally without it."
+  },
+  "refund": {
+    "title": "Refunds",
+    "body": "See the <link>Refund Policy</link> for payment and refund rules."
+  },
+  "scenarios": {
+    "title": "Want to see real cases or scenarios first?"
+  },
+  "faq": {
+    "title": "Pricing FAQ",
+    "signupQ": "Do I get free credits when I sign up?",
+    "signupA": "Yes. {headline}. {rules}",
+    "createQ": "Does it cost anything to create an event?",
+    "createA": "No. Creating an event is free; credits are only deducted when you add or import registrants, or unlock branding customization.",
+    "hundredQ": "How much does a 100-person event cost?",
+    "hundredA": "100 people (including plus-ones) need {needed} credits. {headline}, so a new account's first 100-person event costs nothing extra. With a zero balance, the minimum purchase is {plan}, about {total}, leaving {left} credits for your next event.",
+    "limitQ": "Does the capacity limit I set use credits?",
+    "limitA": "No. The capacity limit is only a setting; credits are deducted based on the registrations you add or import (including plus-ones).",
+    "actualQ": "Are credits based on who actually shows up?",
+    "actualA": "No. Billable headcount is the number of registrations added or imported (including plus-ones), at 1 credit per person; registrants and plus-ones are counted separately.",
+    "keepQ": "Can I keep credits for the next event? What if I don't use them all?",
+    "keepA": "Yes. Credits stay in your account and work across events — the next event simply continues to draw from them.",
+    "brandingQ": "How many credits is branding customization?",
+    "brandingA": "{credits} credits per event. You can upload your own logo, replace the header image, and hide the MonMate marks in the footer and on the QR code. Everything works normally without it.",
+    "refundQ": "Can I get a refund?",
+    "refundA": "Please see the Refund Policy page for the refund rules."
+  },
+  "bottomCta": "Creating an event is free — give it a try",
+  "estimator": {
+    "toggle": "Budget estimate: how many credits does an event need?",
+    "intro": "1 credit per person; registrants and plus-ones are counted separately (1 registrant with 2 plus-ones = 3 credits). Based on registrations added or imported, not on who actually attends. Creating events is free, and the capacity limit is just a setting that costs nothing. {bonus}",
+    "headcount": "Expected registrations / imports (incl. plus-ones)",
+    "branding": "Unlock branding customization ({credits} credits per event, optional)",
+    "breakdown": "Registration <b>{people}</b> credits + branding <b>{branding}</b> credits = ",
+    "needed": "<b>{count}</b> credits needed in total",
+    "best": "Best way to buy: {plan}, about <b>{total}</b>",
+    "keep": "Credits work across events, and unused credits stay in your account.",
+    "empty": "Enter the expected headcount to see the credits and estimated cost."
+  },
+  "pg": {
+    "headcount": "Expected registrations (incl. plus-ones)",
+    "peopleUnit": "people",
+    "sliderAria": "Drag to adjust the number of registrations",
+    "quickPick": "{count}",
+    "branding": "Add branding customization ({credits} credits per event, optional)",
+    "zeroBalance": "With a zero balance, this event needs a purchase of",
+    "barAria": "Buy {bought} credits, use {needed} this event, {left} left over",
+    "used": "<b>{count}</b> credits used this event",
+    "left": "<b>{count}</b> credits left for the next event",
+    "srSummary": "{people} people need {needed} credits; buy {plan} for {total}, leaving {left} credits after the event.",
+    "empty": "Enter or drag the headcount to see the credits and amount this event needs."
+  },
+  "tier": {
+    "credits": "{count} credits",
+    "perPoint": "About NT$ {price} per credit"
+  }
+}

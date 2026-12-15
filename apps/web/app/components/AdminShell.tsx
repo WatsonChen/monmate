@@ -1,19 +1,21 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { BarChart2, ClipboardCheck, CreditCard, Download, Home, ListChecks, LogOut, X, ShieldOff } from "lucide-react";
 import { useEffect, useState } from "react";
 import { BrandLogo } from "./BrandLogo";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 import { apiFetch } from "../lib/api";
 import { CREDIT_FLOOR, type UserDTO } from "@monmate/types";
 
 const navItems = [
-  { label: "總覽", icon: Home, href: "/admin" },
-  { label: "活動列表", icon: ListChecks, href: "/admin/events" },
-  { label: "活動問卷", icon: ClipboardCheck, href: "/admin/survey" },
-  { label: "數據分析", icon: BarChart2, href: "/admin/analytics" },
-  { label: "匯出報表", icon: Download, href: "/admin/export" },
+  { labelKey: "navOverview", icon: Home, href: "/admin" },
+  { labelKey: "navEvents", icon: ListChecks, href: "/admin/events" },
+  { labelKey: "navSurvey", icon: ClipboardCheck, href: "/admin/survey" },
+  { labelKey: "navAnalytics", icon: BarChart2, href: "/admin/analytics" },
+  { labelKey: "navExport", icon: Download, href: "/admin/export" },
 ];
 
 function isActive(pathname: string, href: string) {
@@ -24,6 +26,8 @@ function isActive(pathname: string, href: string) {
 }
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
+  const t = useTranslations("adminShell");
+  const tc = useTranslations("common");
   const pathname = usePathname();
   const router = useRouter();
   const [user, setUser] = useState<UserDTO | null>(null);
@@ -52,11 +56,11 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
   // 登出所有裝置：請伺服器讓這個帳號所有已發出的登入憑證失效（例如手機或別人的電腦忘了登出、憑證可能外洩時使用）
   async function logoutAll() {
-    if (!window.confirm("確定要登出所有裝置嗎？包含這台在內，所有已登入的裝置都需要重新登入。")) return;
+    if (!window.confirm(t("logoutAllConfirm"))) return;
     const token = window.localStorage.getItem("monmate.token") ?? "";
     const res = await apiFetch("/auth/logout-all", { method: "POST", token });
     if (!res.success) {
-      window.alert("登出所有裝置失敗，請稍後再試。");
+      window.alert(t("logoutAllFailed"));
       return;
     }
     logout();
@@ -78,7 +82,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               >
                 <div className="flex items-center gap-2">
                   <CreditCard size={15} />
-                  <span>點數</span>
+                  <span>{t("credits")}</span>
                 </div>
                 <span className="rounded-full bg-white/25 px-2.5 py-0.5 text-xs font-bold">
                   {credits}
@@ -100,7 +104,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                   }`}
                 >
                   <item.icon size={18} />
-                  {item.label}
+                  {t(item.labelKey)}
                 </Link>
               );
             })}
@@ -126,7 +130,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               }`}
             >
               <CreditCard size={16} />
-              儲值 / 購買額度
+              {t("topUp")}
             </Link>
             <button
               type="button"
@@ -134,7 +138,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               className="flex h-10 w-full items-center gap-2 rounded-lg px-3 text-sm font-semibold text-charcoal/55 hover:bg-paper hover:text-charcoal"
             >
               <LogOut size={16} />
-              登出
+              {t("logout")}
             </button>
             <button
               type="button"
@@ -142,8 +146,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               className="flex h-9 w-full items-center gap-2 rounded-lg px-3 text-xs font-semibold text-charcoal/45 hover:bg-paper hover:text-charcoal"
             >
               <ShieldOff size={14} />
-              登出所有裝置
+              {t("logoutAll")}
             </button>
+            <LanguageSwitcher className="w-full" />
           </div>
         </aside>
 
@@ -158,22 +163,22 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 {credits !== null && (
                   <Link
                     href="/admin/billing"
-                    title="每位報名者使用 1 點"
+                    title={t("creditsHint")}
                     className="flex h-9 items-center gap-1 rounded-lg border border-orange/20 bg-orange/10 px-2 text-xs font-bold text-orange whitespace-nowrap sm:gap-1.5 sm:px-3"
                   >
                     <CreditCard size={13} className="shrink-0" />
-                    <span>{credits} 點</span>
+                    <span>{tc("credits", { count: credits })}</span>
                   </Link>
                 )}
                 <button
                   type="button"
                   onClick={logout}
-                  aria-label="登出"
-                  title="登出"
+                  aria-label={t("logout")}
+                  title={t("logout")}
                   className="flex h-10 w-10 items-center justify-center rounded-lg border border-charcoal/15 text-sm font-bold sm:w-auto sm:gap-2 sm:px-3"
                 >
                   <LogOut size={16} />
-                  <span className="hidden sm:inline">登出</span>
+                  <span className="hidden sm:inline">{t("logout")}</span>
                 </button>
               </div>
             </div>
@@ -192,7 +197,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                   }`}
                 >
                   <item.icon size={16} className="shrink-0" />
-                  <span className="whitespace-nowrap">{item.label}</span>
+                  <span className="whitespace-nowrap">{t(item.labelKey)}</span>
                 </Link>
               );
             })}
@@ -202,11 +207,12 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             {credits !== null && credits < 0 && !creditReminderDismissed && !isActive(pathname, "/admin/billing") ? (
               <div className="mb-5 flex items-start justify-between gap-3 rounded-lg border border-orange/30 bg-orange/10 p-3 text-sm print:hidden" role="status">
                 <p>
-                  點數餘額為 <strong>{credits}</strong> 點，目前使用的是臨時額度（最低可到 {CREDIT_FLOOR} 點）。
-                  {credits <= CREDIT_FLOOR ? "臨時額度已用完，儲值後才能再新增報名者。" : "建議儲值，以免下次新增或匯入被擋下。"}
-                  <Link href="/admin/billing" className="ml-1 font-bold text-orange underline">前往儲值</Link>
+                  {t.rich("lowBalance", { credits, floor: CREDIT_FLOOR, strong: (c) => <strong>{c}</strong> })}
+                  {" "}
+                  {credits <= CREDIT_FLOOR ? t("lowBalanceUsedUp") : t("lowBalanceAdvice")}
+                  <Link href="/admin/billing" className="ml-1 font-bold text-orange underline">{t("goTopUp")}</Link>
                 </p>
-                <button type="button" onClick={() => setCreditReminderDismissed(true)} aria-label="關閉提醒" className="rounded p-1 text-charcoal/60 hover:bg-white/60">
+                <button type="button" onClick={() => setCreditReminderDismissed(true)} aria-label={t("dismissReminder")} className="rounded p-1 text-charcoal/60 hover:bg-white/60">
                   <X size={14} />
                 </button>
               </div>
@@ -220,8 +226,11 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-charcoal/45 hover:text-charcoal"
               >
                 <ShieldOff size={13} />
-                登出所有裝置
+                {t("logoutAll")}
               </button>
+              <div className="mt-4 flex justify-center">
+                <LanguageSwitcher />
+              </div>
             </div>
           </div>
         </section>

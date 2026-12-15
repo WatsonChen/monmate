@@ -2,6 +2,7 @@
 
 import { CREDIT_FLOOR, type CheckoutSessionDTO, type PricingTierDTO } from "@monmate/types";
 import { CreditCard, X } from "lucide-react";
+import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { apiFetch } from "../lib/api";
 import { REFUND_TERMS_VERSION } from "../lib/refund-terms";
@@ -22,7 +23,10 @@ type Props = {
   description?: string;
 };
 
-export function TopUpDialog({ open, token, onClose, needed, balance, returnTo, title = "點數不足，請先儲值", description = "付款完成後會自動回到這個操作，不需要重新選檔。" }: Props) {
+export function TopUpDialog({ open, token, onClose, needed, balance, returnTo, title, description }: Props) {
+  const t = useTranslations("topUp");
+  const tc = useTranslations("common");
+  const format = useFormatter();
   const [tiers, setTiers] = useState<PricingTierDTO[]>([]);
   const [tierId, setTierId] = useState("");
   const [isCheckingOut, setIsCheckingOut] = useState(false);
@@ -37,7 +41,7 @@ export function TopUpDialog({ open, token, onClose, needed, balance, returnTo, t
     if (!open || !token) return;
     void apiFetch<PricingTierDTO[]>("/billing/pricing-tiers", { token }).then((res) => {
       if (!res.success || !res.data) {
-        setError(res.error?.message ?? "讀取方案失敗");
+        setError(res.error?.message ?? t("loadFailed"));
         return;
       }
       setTiers(res.data);
@@ -61,7 +65,7 @@ export function TopUpDialog({ open, token, onClose, needed, balance, returnTo, t
     });
     if (!res.success || !res.data) {
       setIsCheckingOut(false);
-      setError(res.error?.message ?? "建立付款連結失敗");
+      setError(res.error?.message ?? t("checkoutFailed"));
       return;
     }
     const form = document.createElement("form");
@@ -83,27 +87,26 @@ export function TopUpDialog({ open, token, onClose, needed, balance, returnTo, t
       <div className="max-h-[92dvh] w-full overflow-y-auto rounded-t-2xl bg-white p-5 shadow-xl sm:max-w-md sm:rounded-2xl">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-lg font-bold">{title}</h2>
-            <p className="mt-1 text-sm text-charcoal/60">{description}</p>
+            <h2 className="text-lg font-bold">{title ?? t("defaultTitle")}</h2>
+            <p className="mt-1 text-sm text-charcoal/60">{description ?? t("defaultDescription")}</p>
           </div>
-          <button type="button" onClick={onClose} aria-label="關閉" className="rounded-lg p-1.5 text-charcoal/50 hover:bg-paper">
+          <button type="button" onClick={onClose} aria-label={tc("close")} className="rounded-lg p-1.5 text-charcoal/50 hover:bg-paper">
             <X size={18} />
           </button>
         </div>
 
         <dl className="mt-4 grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 rounded-lg bg-paper p-4 text-sm">
-          <dt className="text-charcoal/60">本次實際新增的計費人數</dt>
-          <dd className="font-bold">{needed} 人</dd>
-          <dt className="text-charcoal/60">本次所需點數</dt>
-          <dd className="font-bold">{needed} 點</dd>
-          <dt className="text-charcoal/60">目前餘額</dt>
-          <dd className="font-bold">{balance} 點</dd>
-          <dt className="text-charcoal/60">操作後預計餘額</dt>
-          <dd className="font-bold text-red-600">{balanceAfter} 點</dd>
+          <dt className="text-charcoal/60">{t("billedPeople")}</dt>
+          <dd className="font-bold">{tc("people", { count: needed })}</dd>
+          <dt className="text-charcoal/60">{t("neededCredits")}</dt>
+          <dd className="font-bold">{tc("credits", { count: needed })}</dd>
+          <dt className="text-charcoal/60">{t("balance")}</dt>
+          <dd className="font-bold">{tc("credits", { count: balance })}</dd>
+          <dt className="text-charcoal/60">{t("balanceAfter")}</dt>
+          <dd className="font-bold text-red-600">{tc("credits", { count: balanceAfter })}</dd>
         </dl>
         <p className="mt-2 text-xs text-charcoal/50">
-          帳戶最多可先使用 {Math.abs(CREDIT_FLOOR)} 點臨時額度，操作後餘額需在 {CREDIT_FLOOR} 點以上；
-          至少需再購買 <strong>{minTopUp}</strong> 點。
+          {t.rich("floorNote", { allowance: Math.abs(CREDIT_FLOOR), floor: CREDIT_FLOOR, min: minTopUp, strong: (c) => <strong>{c}</strong> })}
         </p>
 
         <div className="mt-4 space-y-2">
@@ -117,13 +120,13 @@ export function TopUpDialog({ open, token, onClose, needed, balance, returnTo, t
                 }`}
               >
                 <span>
-                  <span className="block font-bold">{tier.attendeeCredits} 點</span>
+                  <span className="block font-bold">{tc("credits", { count: tier.attendeeCredits })}</span>
                   <span className="text-xs text-charcoal/55">
-                    {tier.label}{enough ? "" : "・仍不足本次所需"}
+                    {tier.label}{enough ? "" : t("notEnough")}
                   </span>
                 </span>
                 <span className="flex items-center gap-2 font-bold">
-                  NT$ {tier.amount.toLocaleString()}
+                  NT$ {format.number(tier.amount)}
                   <input
                     type="radio"
                     name="topup-tier"
@@ -139,8 +142,11 @@ export function TopUpDialog({ open, token, onClose, needed, balance, returnTo, t
 
         {selected ? (
           <p className="mt-3 text-sm">
-            購買後、完成本次操作的預計餘額：<strong className={afterPurchase < CREDIT_FLOOR ? "text-red-600" : "text-green-700"}>{afterPurchase} 點</strong>
-            {afterPurchase < CREDIT_FLOOR ? "（仍低於下限，請改選較大的方案或分次購買）" : ""}
+            {t.rich("afterPurchase", {
+              credits: tc("credits", { count: afterPurchase }),
+              strong: (c) => <strong className={afterPurchase < CREDIT_FLOOR ? "text-red-600" : "text-green-700"}>{c}</strong>,
+            })}
+            {afterPurchase < CREDIT_FLOOR ? t("stillBelowFloor") : ""}
           </p>
         ) : null}
 
@@ -152,7 +158,7 @@ export function TopUpDialog({ open, token, onClose, needed, balance, returnTo, t
 
         <div className="mt-5 flex gap-2">
           <button type="button" onClick={onClose} className="h-11 flex-1 rounded-lg border border-charcoal/15 text-sm font-semibold hover:bg-paper">
-            稍後再說
+            {t("later")}
           </button>
           <button
             type="button"
@@ -161,7 +167,7 @@ export function TopUpDialog({ open, token, onClose, needed, balance, returnTo, t
             className="flex h-11 flex-[2] items-center justify-center gap-2 rounded-lg bg-orange text-sm font-bold text-white disabled:opacity-40"
           >
             <CreditCard size={16} />
-            {isCheckingOut ? <>前往付款<DotsLoading /></> : "前往付款"}
+            {isCheckingOut ? <>{t("goingToPay")}<DotsLoading /></> : t("goToPay")}
           </button>
         </div>
       </div>

@@ -1,0 +1,218 @@
+{
+  "meta": {
+    "title": "Event Check-in Guides | QR Code Sign-in, List Import and Report Export | MonMate",
+    "description": "Practical guides to running event check-in: backups when the venue network is unreliable, exporting attendance reports after the event, and how check-in and costs work for different event types (school, seminar, brand event, community meetup)."
+  },
+  "index": {
+    "crumb": "Guides",
+    "eyebrow": "Guides",
+    "h1": "Event check-in guides",
+    "intro": "From on-site check-in and list import to post-event attendance reports, we cover the questions organizers run into most and how to handle them. Each guide says plainly what MonMate can and can't do.",
+    "howtoTitle": "How-tos",
+    "read": "Read the guide →",
+    "scenariosTitle": "Find an approach by event type",
+    "scenariosBody": "Headcount, on-site staffing and check-in methods differ between events, and each use-case page lays out the flow and cost examples.",
+    "pricingTitle": "Want to know the cost first?",
+    "pricingBody": "Creating events is free, and registering or importing a list costs 1 credit per person.",
+    "pricingLink": "See pricing and cost estimates →"
+  },
+  "chrome": {
+    "pricingLink": "See cost estimates →",
+    "navAria": "On this page",
+    "faq": "FAQ",
+    "related": "Related pages",
+    "ctaTitle": "Ready to give it a try?",
+    "ctaBody": "Creating events is free, and you only use as many credits as you need.",
+    "home": "Home"
+  },
+  "offlineCheckIn": {
+    "metaTitle": "What If There's No Network at the Event? Backup Check-in Options | MonMate",
+    "description": "How do you back up check-in when the venue network is unreliable? Backup approaches such as a paper list, code check-in and phone lookup, plus MonMate's check-in methods and network requirements.",
+    "eyebrow": "Guide · On-site check-in",
+    "h1": "What if the network is unreliable at the venue? Backup check-in options",
+    "crumbName": "Backup check-in when the venue network is unreliable",
+    "intro": [
+      "Large events, basements, campuses and exhibition halls often have shaky connections. Your check-in process shouldn't assume the network is always smooth, and preparing a backup beforehand beats improvising.",
+      "This page covers common backup approaches and explains MonMate's check-in methods and network requirements directly."
+    ],
+    "sections": [
+      {
+        "id": "causes",
+        "title": "Where does unreliable venue network usually come from?",
+        "items": [
+          "Too many devices connected at once when the crowd arrives",
+          "Weak signal at the venue, such as basements, exhibition halls or deep inside a campus",
+          "Venue Wi-Fi that needs authentication or has bandwidth limits",
+          "Poor mobile reception indoors"
+        ]
+      },
+      {
+        "id": "backup",
+        "title": "Common backup approaches",
+        "items": [
+          "Prepare a paper list and a sign-in sheet beforehand",
+          "Bring several phones or tablets to spread the connections",
+          "Have a mobile data backup, such as a personal hotspot",
+          "Give attendees their check-in code in advance",
+          "Keep a manual lookup by name or phone number"
+        ]
+      },
+      {
+        "id": "monmate",
+        "title": "How check-in works in MonMate",
+        "paragraphs": [
+          "MonMate offers three ways to check in. Staff can do it from a phone, and attendees don't need to log in:"
+        ],
+        "items": [
+          "QR code: attendees show their personal QR code, or scan the QR code posted on site to check themselves in",
+          "Code: enter the check-in code received at registration",
+          "Phone: look up the phone number given at registration"
+        ],
+        "note": "If a QR code won't scan, switch to the code or the phone number. That solves \"can't scan\", but not \"no network\"."
+      },
+      {
+        "id": "offline",
+        "title": "Does MonMate support offline check-in?",
+        "paragraphs": [
+          "Not at the moment. Check-in in MonMate needs a network connection: every check-in is recorded in real time while online, and there is no offline check-in mode or offline list download.",
+          "So treat the backups above as part of your preparation: export the list and print it, bring mobile data, and you still have a fallback if the venue network drops."
+        ],
+        "items": [
+          "Before the event: export the list from the dashboard (CSV or Excel) and print it as a paper sign-in sheet",
+          "On site: use phone mobile data as a backup; you don't necessarily need the venue Wi-Fi",
+          "Once the network is back: edit each registrant's \"actual attendance\" in the dashboard to record those who signed in on paper"
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Can I check people in without Wi-Fi on site?",
+        "Yes. As long as the phone has mobile data, you can check in without venue Wi-Fi. But if there's no network at all, you can't check in with MonMate, so prepare a paper list as a backup."
+      ],
+      [
+        "Do I need to download the list in advance?",
+        "MonMate has no offline list download for now. Before the event, export the list from the dashboard (CSV or Excel) and print it as a backup."
+      ],
+      [
+        "Will check-in data sync after the network returns?",
+        "MonMate has no offline check-in mode, so there is no \"check in offline, sync later\". Every check-in is recorded in real time while online. If you used paper sign-in during an outage, edit the registrants' actual attendance in the dashboard once the network is back."
+      ],
+      [
+        "Can several devices check people in at once?",
+        "Yes. A desk can have several phones checking in at the same time, and the list updates in real time."
+      ]
+    ],
+    "related": [
+      {
+        "label": "Check-in for seminars, courses and conferences",
+        "desc": "How to check in multi-session or large events."
+      },
+      {
+        "label": "Already have an Excel list",
+        "desc": "The list is ready — import it and just check people in on site."
+      },
+      {
+        "label": "Pricing",
+        "desc": "How credits work and what each headcount costs."
+      }
+    ]
+  },
+  "exportReport": {
+    "metaTitle": "Export Event Attendance Reports | Tidy Check-in Data and Download Excel | MonMate",
+    "description": "How do you put together the attendee list and check-in data after an event? Covers MonMate's check-in records and CSV/Excel export, for organizers of conferences, courses and school events.",
+    "eyebrow": "Guide · After the event",
+    "h1": "How to export an attendance report after the event",
+    "crumbName": "Export event attendance reports",
+    "intro": [
+      "After an event, organizers usually need the attendee list, the no-show list, check-in times and contact details for follow-up. Tidying these by hand is easy to get wrong and hard to reuse.",
+      "This page explains MonMate's check-in records, how to export them, and how you can use the report."
+    ],
+    "sections": [
+      {
+        "id": "needs",
+        "title": "What do organizers usually need after an event?",
+        "items": [
+          "Attendee list: who came and how many",
+          "No-show list: who registered but didn't attend",
+          "Check-in times: to see traffic and peak hours",
+          "Follow-up contact details: for notices, surveys or the next event"
+        ]
+      },
+      {
+        "id": "what",
+        "title": "What can MonMate do?",
+        "items": [
+          "See registered and actual check-in counts live in the dashboard",
+          "Export CSV or Excel reports",
+          "View the check-in rate and a time-slot heat map",
+          "Automatically send a survey after check-in to collect feedback"
+        ]
+      },
+      {
+        "id": "steps",
+        "title": "How to export",
+        "steps": [
+          "Sign in to the dashboard and open the event you want to tidy up",
+          "Click \"Export\" above the registration list",
+          "Choose \"Export XLSX\" (Excel) or \"Export CSV\"",
+          "Download the file and open it in Excel or another spreadsheet app"
+        ],
+        "note": "You can also use \"Export reports\" in the left menu of the dashboard, pick the event, and export from there."
+      },
+      {
+        "id": "columns",
+        "title": "Which columns does the report include?",
+        "items": [
+          "Name, phone, email",
+          "Age and gender (only filled in when collected)",
+          "Check-in code",
+          "Registered headcount and actual attendance",
+          "Check-in status, check-in time and check-in method",
+          "Notes, plus any custom registration fields of the event"
+        ]
+      },
+      {
+        "id": "use",
+        "title": "How can you use the report?",
+        "items": [
+          "Attendance stats: compare registered headcount with actual attendance",
+          "No-show list: in your spreadsheet, filter the \"check-in status\" column to see who hasn't checked in",
+          "Follow-up or surveys: use the phone and email columns to build your contact list",
+          "Event review and preparing the next list: keep this attendance record for reference"
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "Which columns can I export?",
+        "Name, phone, email, age, gender, check-in code, registered headcount, actual attendance, check-in status, check-in time, check-in method, notes, and any custom registration fields of the event. Whether age and gender have data depends on whether they were collected at registration."
+      ],
+      [
+        "Can I export a no-show list?",
+        "The exported report contains all registrants with their check-in status, so you can filter the \"check-in status\" column in a spreadsheet to find those who haven't checked in. There's currently no separate option to export only no-shows."
+      ],
+      [
+        "Can I export CSV or Excel?",
+        "Yes, both: choose XLSX or CSV from the \"Export\" menu on the event page."
+      ],
+      [
+        "Is the check-in time included in the report?",
+        "Yes. The report has \"check-in time\" and \"check-in method\" columns."
+      ]
+    ],
+    "related": [
+      {
+        "label": "Check-in for seminars, courses and conferences",
+        "desc": "Check-in and attendance reports for multi-session events."
+      },
+      {
+        "label": "Already have an Excel list",
+        "desc": "Import the list, check in on site, reconcile after the event."
+      },
+      {
+        "label": "Pricing",
+        "desc": "How credits work and what each headcount costs."
+      }
+    ]
+  }
+}

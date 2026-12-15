@@ -1,5 +1,6 @@
 import type { ApiResponse, RegistrationField } from "@monmate/types";
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { BrandLogo } from "../../components/BrandLogo";
 import { EventLandingClient } from "../../components/EventLandingClient";
@@ -57,13 +58,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const event = await getEvent(slug);
+  const t = await getTranslations("event");
 
   if (!event) {
-    return { title: "找不到此活動", robots: { index: false } };
+    return { title: t("notFound"), robots: { index: false } };
   }
 
   const title = event.name;
-  const description = event.description || "使用 MonMate 建立的活動報到頁面";
+  const description = event.description || t("defaultDescription");
 
   // 分享預覽圖（LINE／FB）優先用活動封面；沒有封面才退回品牌圖。
   const image = event.coverImageUrl && /^https?:\/\//.test(event.coverImageUrl) ? event.coverImageUrl : "/brand/og-image.png";
@@ -85,6 +87,7 @@ export default async function PublicEventPage({
 }) {
   const { slug } = await params;
   const { token } = await searchParams;
+  const t = await getTranslations("event");
 
   const event = await getEvent(slug);
 
@@ -93,7 +96,7 @@ export default async function PublicEventPage({
       <main className="grid min-h-dvh place-items-center p-6 text-center">
         <div className="space-y-2">
           <BrandLogo variant="horizontal" className="mx-auto h-14 w-40 object-contain" />
-          <p className="mt-4 font-semibold text-charcoal/60">找不到此活動</p>
+          <p className="mt-4 font-semibold text-charcoal/60">{t("notFound")}</p>
         </div>
       </main>
     );

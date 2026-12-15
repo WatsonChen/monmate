@@ -1,0 +1,22 @@
+{
+  "statusSuccess": "Checked in!",
+  "statusAlready": "You've already checked in",
+  "statusNotFound": "Registration not found",
+  "statusInvalid": "Invalid number",
+  "statusNotStarted": "Check-in hasn't opened yet",
+  "errFailed": "Check-in failed",
+  "errNetwork": "Unable to reach the check-in service. Please try again later.",
+  "badge": "Self check-in",
+  "defaultEventName": "MonMate event",
+  "welcome": "Welcome, {name} 🎉",
+  "checkInCountDone": "Check-in #{count} complete",
+  "continue": "Check in another",
+  "back": "Back",
+  "eventLabel": "Event",
+  "phoneLabel": "Enter your mobile number",
+  "phoneHint": "Enter the mobile number you registered with to check in",
+  "processing": "Processing",
+  "confirm": "Check in",
+  "overCapacity": "Over the check-in limit",
+  "opensAt": "Check-in opens at {time}. Please try again then."
+}

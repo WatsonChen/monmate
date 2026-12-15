@@ -1,0 +1,35 @@
+{
+  "chooseFirst": "請先選擇活動",
+  "sendFailed": "發送失敗",
+  "tpl": {
+    "without": {
+      "label": "直接提供票券",
+      "desc": "簡訊含 QR Code 連結，點開即可報到，不需填寫資料"
+    },
+    "with": {
+      "label": "需要填寫報名資訊",
+      "desc": "簡訊含報名連結，填寫完成後才顯示 QR Code"
+    }
+  },
+  "eyebrow": "簡訊邀請",
+  "title": "發送活動邀請",
+  "chooseEvent": "選擇活動",
+  "pleaseChoose": "— 請選擇 —",
+  "chooseTemplate": "選擇簡訊模板",
+  "previewTitle": "簡訊預覽",
+  "previewNote": "以下為實際發送內容的範例（簡訊目前以繁體中文發送）。",
+  "sample": {
+    "without": "【MonMate】王小明 您好，您已報名「活動名稱」(2026/6/5)。報到 QR Code：https://monmate.vercel.app/event/slug/ticket?token=...",
+    "with": "【MonMate】王小明 您好，您已受邀參加「活動名稱」(2026/6/5)。請點擊連結完成報名並取得報到 QR Code：https://monmate.vercel.app/event/slug/ticket?token=..."
+  },
+  "result": "✅ 已發送 {sent} 封，失敗 {failed} 封",
+  "sending": "發送中…",
+  "send": "發送簡訊邀請",
+  "confirm": {
+    "title": "確認發送簡訊邀請？",
+    "body": "將發送給「{name}」的所有報名者，簡訊需要額外費用，此操作無法撤銷。",
+    "thisEvent": "此活動",
+    "cancel": "取消",
+    "send": "確認發送"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "brandingTitle": "品牌客製化",
+  "brandingDescription": "上傳專屬 Logo、置換頂部大圖，並隱藏頁尾與 QR Code 上的 MonMate 標示。不解鎖也能正常使用，解鎖後這場活動對外看起來完全是你自己的品牌。",
+  "failed": "解鎖失敗，請稍後再試",
+  "locked": "未解鎖",
+  "unlocking": "解鎖中…",
+  "unlock": "解鎖（{cost} 點）",
+  "cancel": "取消"
+}

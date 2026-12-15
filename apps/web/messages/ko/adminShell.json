@@ -1,0 +1,19 @@
+{
+  "navOverview": "개요",
+  "navEvents": "행사 목록",
+  "navSurvey": "설문",
+  "navAnalytics": "데이터 분석",
+  "navExport": "보고서 내보내기",
+  "credits": "포인트",
+  "creditsHint": "등록자 1명당 1포인트 사용",
+  "topUp": "충전 / 포인트 구매",
+  "logout": "로그아웃",
+  "logoutAll": "모든 기기에서 로그아웃",
+  "logoutAllConfirm": "모든 기기에서 로그아웃할까요? 이 기기를 포함해 로그인된 모든 기기에서 다시 로그인해야 합니다.",
+  "logoutAllFailed": "모든 기기에서 로그아웃하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+  "lowBalance": "포인트 잔액은 <strong>{credits}</strong>포인트이며 임시 한도를 사용 중입니다 (최저 {floor}포인트까지).",
+  "lowBalanceUsedUp": "임시 한도를 모두 사용했습니다. 충전해야 등록자를 더 추가할 수 있습니다.",
+  "lowBalanceAdvice": "다음 추가나 가져오기가 막히지 않도록 충전을 권장합니다.",
+  "goTopUp": "충전하러 가기",
+  "dismissReminder": "알림 닫기"
+}

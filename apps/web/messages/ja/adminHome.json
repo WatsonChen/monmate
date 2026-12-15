@@ -1,0 +1,19 @@
+{
+  "loadFailed": "管理画面のデータを読み込めませんでした",
+  "networkError": "サーバーに接続できません。しばらくしてからもう一度お試しください。",
+  "title": "受付の概要",
+  "addEvent": "イベントを追加",
+  "demoPage": "デモ受付ページ",
+  "pleaseLogin": "先に管理画面にログインしてください。",
+  "goLogin": "ログインへ",
+  "statEvents": "イベント数",
+  "statRegistrations": "登録総数",
+  "statCheckIns": "受付記録",
+  "statCredits": "ポイント",
+  "recentEvent": "最近のイベント",
+  "noEventsYet": "イベントはまだありません",
+  "registrations": "登録 {count}",
+  "noEventsHint": "イベントを作成すると、名簿のインポート、受付コードと QR トークンの発行ができ、ここで受付状況を確認できます。",
+  "createEvent": "イベントを作成",
+  "viewEvents": "イベントを見る"
+}

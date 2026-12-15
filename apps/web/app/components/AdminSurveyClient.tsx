@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { apiFetch } from "../lib/api";
 import { Send, Plus, Trash2, ClipboardList } from "lucide-react";
 import { DotsLoading } from "./DotsLoading";
@@ -11,6 +12,8 @@ type Survey = { id: string; title: string; sentAt: string | null; questions: Que
 type EventSummary = { id: string; name: string; endAt: string | null };
 
 export function AdminSurveyClient({ initialEventId }: { initialEventId?: string }) {
+  const t = useTranslations("adminSurvey");
+  const locale = useLocale();
   const [token, setToken] = useState("");
   const [events, setEvents] = useState<EventSummary[]>([]);
   const [selectedId, setSelectedId] = useState(initialEventId ?? "");
@@ -24,10 +27,10 @@ export function AdminSurveyClient({ initialEventId }: { initialEventId?: string 
   const [message, setMessage] = useState("");
 
   useEffect(() => {
-    const t = window.localStorage.getItem("monmate.token") ?? "";
-    setToken(t);
-    if (!t) return;
-    void apiFetch<EventSummary[]>("/events", { token: t }).then((res) => {
+    const tok = window.localStorage.getItem("monmate.token") ?? "";
+    setToken(tok);
+    if (!tok) return;
+    void apiFetch<EventSummary[]>("/events", { token: tok }).then((res) => {
       if (res.success && res.data) {
         const fetchedEvents = res.data;
         setEvents(fetchedEvents);
@@ -50,10 +53,10 @@ export function AdminSurveyClient({ initialEventId }: { initialEventId?: string 
         setTitle(res.data.title);
         setQuestions(res.data.questions);
       } else {
-        setMessage(res.error?.message ?? "載入問卷失敗");
+        setMessage(res.error?.message ?? t("loadFailed"));
       }
     });
-  }, [selectedId, token]);
+  }, [selectedId, token, t]);
 
   async function save() {
     if (!selectedId) return;
@@ -64,8 +67,8 @@ export function AdminSurveyClient({ initialEventId }: { initialEventId?: string 
       body: JSON.stringify({ title, questions: questions.map((q, i) => ({ ...q, order: i + 1 })) })
     });
     setSaving(false);
-    if (res.success && res.data) { setSurvey(res.data); setMessage("已儲存"); }
-    else setMessage(res.error?.message ?? "儲存失敗");
+    if (res.success && res.data) { setSurvey(res.data); setMessage(t("saved")); }
+    else setMessage(res.error?.message ?? t("saveFailed"));
   }
 
   async function sendSurvey() {
@@ -77,8 +80,8 @@ export function AdminSurveyClient({ initialEventId }: { initialEventId?: string 
     });
     setSending(false);
     setConfirmSend(false);
-    if (!res.success || !res.data) { setMessage(res.error?.message ?? "發送失敗"); return; }
-    setMessage(`問卷已發送給 ${res.data.sent} 位已報到的參與者`);
+    if (!res.success || !res.data) { setMessage(res.error?.message ?? t("sendFailed")); return; }
+    setMessage(t("sentTo", { count: res.data.sent }));
   }
 
   function addQuestion() {
@@ -100,18 +103,18 @@ export function AdminSurveyClient({ initialEventId }: { initialEventId?: string 
 
   return (
     <div>
-      <p className="text-sm font-bold text-orange">活動問卷</p>
-      <h1 className="text-2xl font-bold">問卷管理</h1>
+      <p className="text-sm font-bold text-orange">{t("eyebrow")}</p>
+      <h1 className="text-2xl font-bold">{t("title")}</h1>
 
       <section className="mt-5 rounded-lg border border-charcoal/10 bg-white p-5">
         <label className="text-sm font-semibold">
-          選擇活動
+          {t("chooseEvent")}
           <select
             value={selectedId}
             onChange={(e) => setSelectedId(e.target.value)}
             className="mt-2 h-10 w-full rounded-lg border border-charcoal/15 bg-paper px-3 text-sm outline-none focus:border-mint accent-orange"
           >
-            <option value="">— 請選擇 —</option>
+            <option value="">{t("pleaseChoose")}</option>
             {events.map((ev) => <option key={ev.id} value={ev.id}>{ev.name}</option>)}
           </select>
         </label>
@@ -120,7 +123,7 @@ export function AdminSurveyClient({ initialEventId }: { initialEventId?: string 
       {!selectedId && (
         <section className="mt-4 rounded-lg border border-dashed border-charcoal/15 bg-white p-10 text-center">
           <ClipboardList size={36} className="mx-auto mb-3 text-charcoal/25" />
-          <p className="text-sm font-semibold text-charcoal/50">請先選擇活動，系統將自動載入或建立問卷</p>
+          <p className="text-sm font-semibold text-charcoal/50">{t("emptyHint")}</p>
         </section>
       )}
 
@@ -138,7 +141,7 @@ export function AdminSurveyClient({ initialEventId }: { initialEventId?: string 
         <>
           <section className="mt-4 rounded-lg border border-charcoal/10 bg-white p-5">
             <label className="text-sm font-semibold">
-              問卷標題
+              {t("surveyTitle")}
               <input
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
@@ -155,7 +158,7 @@ export function AdminSurveyClient({ initialEventId }: { initialEventId?: string 
                     <input
                       value={q.question}
                       onChange={(e) => updateQuestion(i, { question: e.target.value })}
-                      placeholder={`問題 ${i + 1}`}
+                      placeholder={t("questionN", { n: i + 1 })}
                       className="h-9 w-full rounded-lg border border-charcoal/15 bg-paper px-3 text-sm outline-none focus:border-mint"
                     />
                     <select
@@ -163,9 +166,9 @@ export function AdminSurveyClient({ initialEventId }: { initialEventId?: string 
                       onChange={(e) => updateQuestion(i, { type: e.target.value })}
                       className="h-9 rounded-lg border border-charcoal/15 bg-paper px-2 text-xs outline-none"
                     >
-                      <option value="text">開放式文字</option>
-                      <option value="rating">1-5 分評分</option>
-                      <option value="choice">單選題</option>
+                      <option value="text">{t("type.text")}</option>
+                      <option value="rating">{t("type.rating")}</option>
+                      <option value="choice">{t("type.choice")}</option>
                     </select>
                   </div>
                   <button type="button" onClick={() => removeQuestion(i)} className="text-charcoal/30 hover:text-red-500">
@@ -181,7 +184,7 @@ export function AdminSurveyClient({ initialEventId }: { initialEventId?: string 
             onClick={addQuestion}
             className="mt-3 flex h-9 items-center gap-2 rounded-lg border border-dashed border-charcoal/20 px-3 text-xs font-semibold text-charcoal/50"
           >
-            <Plus size={14} /> 新增問題
+            <Plus size={14} /> {t("addQuestion")}
           </button>
 
           <div className="mt-4 flex gap-2">
@@ -191,25 +194,25 @@ export function AdminSurveyClient({ initialEventId }: { initialEventId?: string 
               onClick={() => void save()}
               className="flex h-10 items-center gap-2 rounded-lg bg-mint/30 px-4 text-sm font-bold text-charcoal disabled:opacity-40"
             >
-              {saving ? <>儲存中<DotsLoading /></> : "儲存問卷"}
+              {saving ? <>{t("saving")}<DotsLoading /></> : t("save")}
             </button>
             <button
               type="button"
               onClick={() => setConfirmSend(true)}
               className="flex h-10 items-center gap-2 rounded-lg bg-orange px-4 text-sm font-bold text-white"
             >
-              <Send size={14} /> 手動發送問卷
+              <Send size={14} /> {t("sendManual")}
             </button>
           </div>
 
           {hoursUntilAutoSend !== null && hoursUntilAutoSend > 0 && (
             <p className="mt-3 text-xs text-charcoal/50">
-              活動結束後 3 小時自動發送（約 {hoursUntilAutoSend} 小時後）
+              {t("autoSend", { hours: hoursUntilAutoSend })}
             </p>
           )}
           {survey.sentAt && (
             <p className="mt-2 text-xs text-charcoal/50">
-              最後發送：{new Date(survey.sentAt).toLocaleString("zh-TW")}
+              {t("lastSent", { date: new Date(survey.sentAt).toLocaleString(locale) })}
             </p>
           )}
         </>
@@ -218,16 +221,16 @@ export function AdminSurveyClient({ initialEventId }: { initialEventId?: string 
       {confirmSend && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-charcoal/30 p-6">
           <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
-            <h2 className="text-lg font-bold">確認發送問卷？</h2>
+            <h2 className="text-lg font-bold">{t("confirm.title")}</h2>
             <p className="mt-2 text-sm text-charcoal/70">
-              將發送給所有已報到的參與者，此操作無法撤銷。
+              {t("confirm.body")}
             </p>
             <div className="mt-5 flex gap-2">
               <button type="button" onClick={() => setConfirmSend(false)}
-                className="flex-1 rounded-lg border border-charcoal/15 py-2.5 text-sm font-semibold">取消</button>
+                className="flex-1 rounded-lg border border-charcoal/15 py-2.5 text-sm font-semibold">{t("confirm.cancel")}</button>
               <button type="button" disabled={sending} onClick={() => void sendSurvey()}
                 className="flex-1 rounded-lg bg-orange py-2.5 text-sm font-bold text-white disabled:opacity-40">
-                {sending ? <>發送中<DotsLoading /></> : "確認發送"}
+                {sending ? <>{t("confirm.sending")}<DotsLoading /></> : t("confirm.send")}
               </button>
             </div>
           </div>

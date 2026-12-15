@@ -1,12 +1,14 @@
 import { FEATURE_UNLOCK_COSTS } from "@monmate/types";
+import type { Translate } from "../components/RegistrationFieldsFieldset";
 
-export type PricingTier = { credits: number; price: number; fit: string };
+// 適用情境的簡短說明放在 messages/<locale>/common.json 的 tierFit.c<credits>，用 tierFit() 取
+export type PricingTier = { credits: number; price: number };
 
 // 與後端 billing.service.ts 的 pricingTiers 一致；不要在這裡調整價格
 export const PRICING_TIERS: PricingTier[] = [
-  { credits: 199, price: 590, fit: "小型講座首選" },
-  { credits: 599, price: 790, fit: "品牌活動熱門" },
-  { credits: 999, price: 990, fit: "大型展覽適用" },
+  { credits: 199, price: 590 },
+  { credits: 599, price: 790 },
+  { credits: 999, price: 990 },
 ];
 
 export const BRANDING_CREDITS = FEATURE_UNLOCK_COSTS.BRANDING;
@@ -47,11 +49,17 @@ export function cheapestPlan(needed: number, tiers: PricingTier[] = PRICING_TIER
   return { total: bestCost, counts, credits };
 }
 
-export function describePlan(counts: number[], tiers: PricingTier[] = PRICING_TIERS) {
+/** 方案描述，例如「199 點 × 2、599 點 × 1」；t 是 common 命名空間的翻譯函式 */
+export function describePlan(counts: number[], t: Translate, tiers: PricingTier[] = PRICING_TIERS) {
   return tiers
-    .map((t, i) => (counts[i] ? `${t.credits} 點 × ${counts[i]}` : null))
+    .map((tier, i) => (counts[i] ? t("plan.item", { credits: tier.credits, count: counts[i] }) : null))
     .filter(Boolean)
-    .join("、");
+    .join(t("plan.join"));
+}
+
+/** 方案的適用情境說明（小型講座首選…） */
+export function tierFit(t: Translate, tier: Pick<PricingTier, "credits">) {
+  return t(`tierFit.c${tier.credits}`);
 }
 
 export function estimateCost(headcount: number, withBranding = false) {
@@ -64,6 +72,11 @@ export function perPointPrice(tier: Pick<PricingTier, "credits" | "price">) {
   return (tier.price / tier.credits).toFixed(2);
 }
 
-export function formatTwd(amount: number) {
-  return `NT$${amount.toLocaleString("en-US")}`;
+// 金額一律是新台幣（NT$）：付款與扣款都以新台幣計，語系只影響千分位等數字格式
+export function formatNumber(value: number, locale = "zh-TW") {
+  return new Intl.NumberFormat(locale).format(value);
+}
+
+export function formatTwd(amount: number, locale = "zh-TW") {
+  return `NT$${formatNumber(amount, locale)}`;
 }

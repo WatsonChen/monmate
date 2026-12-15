@@ -1,55 +1,63 @@
 import type { Metadata } from "next";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
+import { htmlLang, ogLocale, type Locale } from "../i18n/config";
+import { SERVER_ONLY_NAMESPACES } from "../i18n/namespaces";
 import "./globals.css";
 import { MarketingAnalytics } from "./components/MarketingAnalytics";
 
-const siteName = "MonMate 活動報到系統";
-const siteDescription =
-  "MonMate 活動報到系統是結合線上報名與 QR Code 簽到的活動報到平台：建立活動、開放線上報名或匯入名單，現場用手機掃 QR Code、輸入序號或查電話即可報到，並提供報到率數據、報表匯出與問卷。講座、課程、品牌活動、展會都適用。";
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = (await getLocale()) as Locale;
+  const t = await getTranslations("meta");
+  const siteName = t("siteName");
+  const title = t("title");
+  const description = t("description");
 
-export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.monmate.tw"),
-  title: {
-    default: "MonMate 活動報到系統｜QR Code 報到、線上報名、名單管理",
-    template: "%s｜MonMate 活動報到系統"
-  },
-  description: siteDescription,
-  applicationName: "MonMate",
-  keywords: [
-    "MonMate",
-    "活動報到系統",
-    "QR Code 報到",
-    "線上報名系統",
-    "活動報名",
-    "報到名單管理",
-    "講座報到",
-    "展會報到"
-  ],
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    locale: "zh_TW",
-    siteName,
-    title: "MonMate 活動報到系統｜QR Code 報到、線上報名、名單管理",
-    description: siteDescription,
-    url: "/",
-    images: [{ url: "/brand/og-image.png", width: 1200, height: 630, alt: "MonMate 活動報到系統" }]
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "MonMate 活動報到系統",
-    description: siteDescription,
-    images: ["/brand/og-image.png"]
-  }
-};
+  return {
+    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.monmate.tw"),
+    title: {
+      default: title,
+      template: t("titleTemplate")
+    },
+    description,
+    applicationName: "MonMate",
+    keywords: t.raw("keywords") as string[],
+    alternates: { canonical: "/" },
+    openGraph: {
+      type: "website",
+      locale: ogLocale[locale],
+      siteName,
+      title,
+      description,
+      url: "/",
+      images: [{ url: "/brand/og-image.png", width: 1200, height: 630, alt: siteName }]
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: siteName,
+      description,
+      images: ["/brand/og-image.png"]
+    }
+  };
+}
 
-export default function RootLayout({
+export default async function RootLayout({
   children
 }: Readonly<{ children: React.ReactNode }>) {
+  const locale = (await getLocale()) as Locale;
+  const messages = await getMessages();
+  // 長篇內容、法律條款只在伺服器端元件用到，不送到瀏覽器
+  const clientMessages = Object.fromEntries(
+    Object.entries(messages).filter(([ns]) => !SERVER_ONLY_NAMESPACES.includes(ns))
+  );
+
   return (
-    <html lang="zh-Hant" data-scroll-behavior="smooth">
+    <html lang={htmlLang[locale]} data-scroll-behavior="smooth">
       <body>
-        {children}
-        <MarketingAnalytics />
+        <NextIntlClientProvider locale={locale} messages={clientMessages}>
+          {children}
+          <MarketingAnalytics />
+        </NextIntlClientProvider>
       </body>
     </html>
   );

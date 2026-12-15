@@ -1,0 +1,81 @@
+{
+  "links": {
+    "school": {
+      "label": "学校のイベント",
+      "note": "保護者会、校内研修、研究会"
+    },
+    "seminar": {
+      "label": "セミナー・講座・研修",
+      "note": "複数回の受付と事後の照合"
+    },
+    "brandEvent": {
+      "label": "ブランドイベント・展示会",
+      "note": "ブランドカスタマイズとセルフ受付"
+    },
+    "community": {
+      "label": "コミュニティの集まり",
+      "note": "来場者は氏名と電話番号だけ"
+    },
+    "excelList": {
+      "label": "Excel名簿がすでにある",
+      "note": "名簿をインポートし、現場では受付だけ"
+    },
+    "caseElementary": {
+      "tag": "お客様の事例",
+      "label": "小学校の保護者会の事例",
+      "note": "会場のQRコードによるセルフ受付に切り替え"
+    }
+  },
+  "guides": {
+    "offlineCheckIn": {
+      "label": "会場のネットワークが不安定なとき、受付のバックアップはどうする？",
+      "desc": "紙の名簿、コード受付、電話番号検索などのバックアップ方法と、MonMateの受付方法・ネットワーク要件をまとめています。"
+    },
+    "exportReport": {
+      "label": "イベント終了後、出席レポートを出力するには？",
+      "desc": "受付記録とCSV・Excel出力について説明します。研究会、講座、学校イベントの主催者向けです。"
+    }
+  },
+  "scenarioPage": {
+    "nav": {
+      "pains": "よくある課題",
+      "flow": "利用の流れ",
+      "suitable": "向いているイベント",
+      "compare": "方法の比較",
+      "staffing": "現場の人員",
+      "cost": "費用の例",
+      "faq": "よくある質問"
+    },
+    "navAria": "このページの内容",
+    "crumbScenarios": "活用シーン",
+    "crumbHome": "ホーム",
+    "defaultSecondaryCta": "費用シミュレーションを見る",
+    "painsTitle": "受付でよくある課題",
+    "flowTitle": "MonMateの利用の流れ",
+    "valueProp": "スタッフは名簿を一人ずつ照合する作業から、例外対応と動線の案内だけに専念できます。",
+    "step1": "STEP 1",
+    "step2": "STEP 2",
+    "step3": "STEP 3",
+    "before": "イベント前",
+    "during": "イベント当日",
+    "after": "イベント後",
+    "withMonmate": "MonMateを使うと",
+    "staffingTitle": "現場の人員配置",
+    "costTitle": "費用の例",
+    "colPeople": "登録・インポート人数（同伴者を含む）",
+    "colCredits": "消費ポイント",
+    "colPlan": "最もお得な購入方法",
+    "colCost": "残高ゼロの場合の最低購入金額",
+    "colBranded": "ブランドカスタマイズ追加時の購入金額",
+    "people": "{count} 名",
+    "credits": "{count} ポイント",
+    "brandedTotal": "（合計 {count} ポイント）",
+    "costNote": "1名につき1ポイント、登録者と同伴者は別々に計算します。登録・インポート人数で計算し、実際の来場者数ではありません。イベント作成は無料で、定員は容量の設定にすぎずポイントは消費しません。ポイントはイベントをまたいで使え、余ったぶんはアカウントに残ります。",
+    "fullPricing": "料金の詳細",
+    "faqTitle": "よくある質問",
+    "relatedTitle": "関連ページ",
+    "moreTitle": "その他の活用シーンと利用ガイド",
+    "ctaTitle": "お試しの準備はできましたか？",
+    "ctaBody": "イベントの作成は無料で、ポイントは使った分だけ消費されます。"
+  }
+}

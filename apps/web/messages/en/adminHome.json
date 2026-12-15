@@ -1,0 +1,19 @@
+{
+  "loadFailed": "Failed to load dashboard data",
+  "networkError": "Unable to reach the server. Please try again later.",
+  "title": "Check-in overview",
+  "addEvent": "New event",
+  "demoPage": "Demo check-in page",
+  "pleaseLogin": "Please log in to the dashboard first.",
+  "goLogin": "Go to login",
+  "statEvents": "Events",
+  "statRegistrations": "Total registrations",
+  "statCheckIns": "Check-in records",
+  "statCredits": "Credits",
+  "recentEvent": "Latest event",
+  "noEventsYet": "No events yet",
+  "registrations": "{count} registered",
+  "noEventsHint": "After you create an event you can import a list, generate check-in codes and QR tokens, and follow check-in status here.",
+  "createEvent": "Create event",
+  "viewEvents": "View events"
+}

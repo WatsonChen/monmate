@@ -1,0 +1,32 @@
+{
+  "loadFailed": "설문을 불러오지 못했습니다",
+  "saved": "저장되었습니다",
+  "saveFailed": "저장하지 못했습니다",
+  "sendFailed": "발송하지 못했습니다",
+  "sentTo": "체크인한 참가자 {count}명에게 설문을 보냈습니다",
+  "eyebrow": "행사 설문",
+  "title": "설문 관리",
+  "chooseEvent": "행사 선택",
+  "pleaseChoose": "— 선택해 주세요 —",
+  "emptyHint": "먼저 행사를 선택해 주세요. 설문이 자동으로 불러와지거나 생성됩니다",
+  "surveyTitle": "설문 제목",
+  "questionN": "질문 {n}",
+  "type": {
+    "text": "주관식",
+    "rating": "1~5점 평가",
+    "choice": "단일 선택"
+  },
+  "addQuestion": "질문 추가",
+  "saving": "저장 중",
+  "save": "설문 저장",
+  "sendManual": "설문 지금 발송",
+  "autoSend": "행사 종료 3시간 후 자동 발송됩니다 (약 {hours}시간 후)",
+  "lastSent": "마지막 발송: {date}",
+  "confirm": {
+    "title": "설문을 발송하시겠습니까?",
+    "body": "체크인한 모든 참가자에게 발송됩니다. 이 작업은 되돌릴 수 없습니다.",
+    "cancel": "취소",
+    "sending": "발송 중",
+    "send": "발송 확인"
+  }
+}

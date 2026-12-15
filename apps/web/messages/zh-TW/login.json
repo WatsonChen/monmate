@@ -1,0 +1,15 @@
+{
+  "failed": "登入失敗",
+  "backHome": "回首頁",
+  "homeAria": "回到 MonMate 首頁",
+  "account": "帳號",
+  "accountPlaceholder": "你的 Email，或主辦方給你的帳號",
+  "password": "密碼",
+  "passwordPlaceholder": "請輸入密碼",
+  "loggingIn": "登入中",
+  "submit": "登入",
+  "or": "或",
+  "googleFailed": "Google 登入失敗",
+  "googleFailedRetry": "Google 登入失敗，請再試",
+  "firstTime": "第一次使用？不用另外註冊，用 Google 登入會自動幫你建立帳號。"
+}

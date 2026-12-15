@@ -1,0 +1,8 @@
+{
+  "prompt": "Try it: how many plus-ones does 1 registrant bring?",
+  "registrant": "Reg.",
+  "total": "<strong>{count}</strong> people in total, <strong>{count}</strong> credits charged",
+  "remove": "Remove one plus-one",
+  "add": "Add one plus-one",
+  "companions": "+{count}"
+}

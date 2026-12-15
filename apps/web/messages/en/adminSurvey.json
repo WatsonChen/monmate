@@ -1,0 +1,32 @@
+{
+  "loadFailed": "Failed to load the survey",
+  "saved": "Saved",
+  "saveFailed": "Failed to save",
+  "sendFailed": "Failed to send",
+  "sentTo": "Survey sent to {count} attendees who checked in",
+  "eyebrow": "Event survey",
+  "title": "Manage survey",
+  "chooseEvent": "Choose an event",
+  "pleaseChoose": "— Please choose —",
+  "emptyHint": "Choose an event first — the survey will be loaded or created automatically",
+  "surveyTitle": "Survey title",
+  "questionN": "Question {n}",
+  "type": {
+    "text": "Open text",
+    "rating": "Rating (1–5)",
+    "choice": "Single choice"
+  },
+  "addQuestion": "Add question",
+  "saving": "Saving",
+  "save": "Save survey",
+  "sendManual": "Send survey now",
+  "autoSend": "Sent automatically 3 hours after the event ends (in about {hours} hours)",
+  "lastSent": "Last sent: {date}",
+  "confirm": {
+    "title": "Send the survey?",
+    "body": "It will be sent to all attendees who checked in. This can't be undone.",
+    "cancel": "Cancel",
+    "sending": "Sending",
+    "send": "Confirm and send"
+  }
+}

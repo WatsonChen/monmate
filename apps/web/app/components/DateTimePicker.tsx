@@ -1,6 +1,8 @@
 "use client";
 
+import { enUS, ja, ko, zhTW } from "date-fns/locale";
 import { Calendar, ChevronLeft, ChevronRight } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { DayPicker } from "react-day-picker";
 
@@ -28,16 +30,22 @@ function buildValue(date: Date, hour: number, minute: number) {
   return `${y}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(hour)}:${pad(minute)}`;
 }
 
-function formatDisplay(date: Date, hour: number, minute: number) {
+// 日曆（月份、星期）的語言
+const DAY_PICKER_LOCALES = { "zh-TW": zhTW, en: enUS, ja, ko } as const;
+
+function formatDisplay(date: Date, hour: number, minute: number, ampmLabel: string | null) {
   const y = date.getFullYear();
   const m = pad(date.getMonth() + 1);
   const d = pad(date.getDate());
-  const ampm = hour < 12 ? "上午" : "下午";
+  if (ampmLabel === null) return `${y}/${m}/${d} ${pad(hour)}:${pad(minute)}`; // 24 小時制（日文）
   const h12 = hour % 12 === 0 ? 12 : hour % 12;
-  return `${y}/${m}/${d} ${ampm} ${pad(h12)}:${pad(minute)}`;
+  return `${y}/${m}/${d} ${ampmLabel} ${pad(h12)}:${pad(minute)}`;
 }
 
 export function DateTimePicker({ value, onChange, placeholder }: Props) {
+  const t = useTranslations("dateTimePicker");
+  const locale = useLocale() as keyof typeof DAY_PICKER_LOCALES;
+  const ampmLabel = (hour: number) => (locale === "ja" ? null : t(hour < 12 ? "am" : "pm"));
   const parsed = parseValue(value);
   const [open, setOpen] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(parsed?.date);
@@ -83,9 +91,9 @@ export function DateTimePicker({ value, onChange, placeholder }: Props) {
       >
         <Calendar size={15} className="shrink-0 text-charcoal/35" />
         {selectedDate ? (
-          <span>{formatDisplay(selectedDate, hour, minute)}</span>
+          <span>{formatDisplay(selectedDate, hour, minute, ampmLabel(hour))}</span>
         ) : (
-          <span className="text-charcoal/35">{placeholder ?? "選擇日期與時間"}</span>
+          <span className="text-charcoal/35">{placeholder ?? t("placeholder")}</span>
         )}
       </button>
 
@@ -93,6 +101,7 @@ export function DateTimePicker({ value, onChange, placeholder }: Props) {
         <div className="absolute left-0 top-[calc(100%+6px)] z-50 w-[300px] rounded-xl border border-charcoal/10 bg-white p-4 shadow-soft">
           <DayPicker
             mode="single"
+            locale={DAY_PICKER_LOCALES[locale]}
             selected={selectedDate}
             onSelect={handleDaySelect}
             showOutsideDays
@@ -127,7 +136,7 @@ export function DateTimePicker({ value, onChange, placeholder }: Props) {
           />
 
           <div className="mt-3 flex items-center gap-2 border-t border-charcoal/10 pt-3">
-            <span className="text-xs font-semibold text-charcoal/50">時間</span>
+            <span className="text-xs font-semibold text-charcoal/50">{t("time")}</span>
 
             <select
               value={hour}
@@ -156,7 +165,7 @@ export function DateTimePicker({ value, onChange, placeholder }: Props) {
               onClick={(e) => { e.stopPropagation(); setOpen(false); }}
               className="ml-auto rounded-lg bg-orange px-3 py-1.5 text-xs font-bold text-white hover:bg-orange/90 transition-colors"
             >
-              確定
+              {t("done")}
             </button>
           </div>
         </div>

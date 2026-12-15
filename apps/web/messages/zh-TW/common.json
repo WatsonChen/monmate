@@ -1,0 +1,71 @@
+{
+  "language": "語言",
+  "shareToLine": "分享到 LINE",
+  "siteName": "MonMate 活動報到系統",
+  "people": "{count} 人",
+  "credits": "{count} 點",
+  "close": "關閉",
+  "cancel": "取消",
+  "confirm": "確認",
+  "save": "儲存",
+  "delete": "刪除",
+  "edit": "編輯",
+  "back": "返回",
+  "loading": "載入中…",
+  "copy": "複製",
+  "copied": "已複製",
+  "networkError": "無法連線，請稍後再試",
+  "nav": {
+    "pricing": "價格說明",
+    "guides": "使用指南",
+    "cases": "客戶案例",
+    "login": "登入",
+    "createEvent": "建立活動"
+  },
+  "footer": {
+    "home": "首頁",
+    "pricing": "價格說明",
+    "cases": "客戶案例",
+    "school": "學校活動",
+    "seminar": "講座、課程簽到",
+    "excelList": "Excel 名單報到",
+    "brandEvent": "品牌活動、展會",
+    "community": "社群聚會",
+    "guides": "使用指南",
+    "about": "關於 MonMate",
+    "privacy": "隱私權條款",
+    "refund": "退款條款"
+  },
+  "breadcrumb": "麵包屑",
+  "lastUpdated": "最後更新：<time>{date}</time>",
+  "cta": {
+    "freeTest": "免費建立測試活動"
+  },
+  "plan": {
+    "item": "{credits} 點 × {count}",
+    "join": "、"
+  },
+  "tierFit": {
+    "c199": "小型講座首選",
+    "c599": "品牌活動熱門",
+    "c999": "大型展覽適用"
+  },
+  "signupBonus": {
+    "headline": "註冊送{credits}點，第一場{credits}人內免費",
+    "rules": "註冊贈點每個帳號一次，與購買的點數通用，可跨活動使用、不設到期；每位報名者 1 點（攜伴另計）。",
+    "exampleNote": "以上以帳戶沒有餘額計算；新帳號的 {credits} 點贈點可先抵用，不足的部分再購買方案。"
+  },
+  "refund": {
+    "summaryTitle": "購買前請確認以下重點",
+    "summary": [
+      "付款成功後 7 日內，且帳戶沒有任何扣點紀錄，可申請全額退款。",
+      "點數一經用於報名、匯入名單或解鎖功能，即視為服務已提供，不予退回，也不適用 7 日解除權。",
+      "報名者未到場、取消報名、減少攜伴人數，或刪除名單、活動，都不會退回已扣的點數。"
+    ],
+    "agreePrefix": "我已閱讀並同意",
+    "agreeLink": "《退款條款》",
+    "agreeSuffix": "，並了解以上說明。",
+    "zhOnlyNote": "退款條款以繁體中文版本為準，上述重點僅供參考。"
+  },
+  "legalZhOnly": "本頁目前僅提供繁體中文版本，內容以繁體中文為準。"
+}

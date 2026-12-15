@@ -1,0 +1,114 @@
+{
+  "errorCsv": {
+    "headers": [
+      "Row",
+      "Field",
+      "Reason to fix"
+    ],
+    "fileName": "import-errors-{name}.csv"
+  },
+  "sessionExpired": "The import data has expired or no longer exists. Please upload the file again.",
+  "loadSessionFailed": "Failed to load the import data",
+  "payment": {
+    "checking": "Checking the payment result… payment is confirmed by the payment provider's notification, which can take a few seconds.",
+    "paid": "Payment received and credits added. Please check the updated cost and balance below, then press \"Confirm import\" — the import will not run automatically.",
+    "failed": "The payment failed or was canceled — you weren't charged and no credits were added. Your import data is kept, and you can pay again.",
+    "pending": "No payment result yet. If you've already paid, your credits will be added automatically once the provider's notification arrives — press \"Check again\" in a moment. If you haven't paid, you can pay again."
+  },
+  "readFileFailed": "Failed to read the file",
+  "saveDecisionFailed": "Failed to save your choice",
+  "importFailed": "Import failed",
+  "changedNotice": "The list or your credits changed after the preview, so the cost was recalculated. Please check the new cost and press \"Confirm import\" again.",
+  "title": "Import guest list",
+  "intro": "Supports Excel (.xlsx / .xls) and CSV, with \"Name\" and \"Phone\" columns. After uploading you'll see a preview of the changes and cost first; nothing is saved until you confirm.",
+  "closeAria": "Close import",
+  "recheck": "Check again",
+  "payAgain": "Pay again",
+  "dropzone": "Click to choose, or drag a file here",
+  "analyzing": "Analyzing",
+  "uploadPreview": "Upload and preview",
+  "file": "File: <strong>{name}</strong>",
+  "previouslyImported": "This file was imported before",
+  "compare": {
+    "title": "List comparison (rows)",
+    "totalRows": "Total rows in file",
+    "toCreate": "To be added",
+    "rowsUnit": "rows",
+    "toUpdate": "To be updated",
+    "existingRecords": "existing records",
+    "duplicates": "Exact duplicates · skipped",
+    "duplicatesInFile": "includes {count} duplicates within the file",
+    "sameAsExisting": "same as existing list",
+    "suspect": "Possible duplicates",
+    "suspectPending": "{count} rows to review",
+    "suspectDone": "all reviewed",
+    "errorRows": "Format errors",
+    "errorHint": "rows (won't be imported)",
+    "skippedByUser": "Skipped by you"
+  },
+  "cost": {
+    "title": "Cost (in credits, counting plus-ones)",
+    "billable": "Net new billable people",
+    "billableValue": "{count} people",
+    "billableHint": "new + added plus-ones",
+    "charge": "Credits to be charged",
+    "chargeValue": "{count} credits",
+    "notFinal": "Not final yet",
+    "pendingSuspects": "pending possible duplicates",
+    "balance": "Current balance",
+    "balanceAfter": "Estimated balance after",
+    "tempAllowance": "uses temporary allowance (minimum {floor})",
+    "estimateNote": "Some possible duplicates are still unresolved, so the cost above is only an estimate until you've handled them."
+  },
+  "suspects": {
+    "title": "Possible duplicates ({count} rows)",
+    "allNew": "Treat all unselected as different people",
+    "allSkip": "Skip all unselected",
+    "note": "Same phone number but different names — this could be a parent and child sharing a phone. We never merge automatically, so please choose for each row.",
+    "row": "Row {n}",
+    "people": "({count} people)",
+    "existing": "Existing: {list}",
+    "listSeparator": ", ",
+    "updateOne": "Update \"{name}\"",
+    "asNew": "Different person (add)",
+    "skip": "Skip"
+  },
+  "errors": {
+    "summary": "{count} rows with format errors (not imported — fix them and import separately)",
+    "item": "Row {n} · {field}: {reason}",
+    "truncated": "Only the first 500 are shown.",
+    "download": "Download error list"
+  },
+  "actions": {
+    "topUpContinue": "Not enough credits — top up to continue",
+    "importing": "Importing",
+    "confirmAndCharge": "Confirm import and charge {count} credits",
+    "confirm": "Confirm import",
+    "cancel": "Cancel",
+    "nothingToDo": "Nothing to add or update.",
+    "cancelNote": "Cancelling saves nothing and charges no credits, and the temporary preview data is deleted right away. If you don't cancel, it's cleared automatically after 24 hours."
+  },
+  "result": {
+    "title": "Import complete",
+    "summary": "{created} added, {updated} updated, {skipped} skipped",
+    "errors": ", {count} rows with errors",
+    "charged": "; {billed} credits charged, current balance {balance}.",
+    "lowBalance": "Your credit balance is <strong>{balance}</strong> (temporary allowance in use, down to a minimum of -3). Top up so your next add or import isn't blocked.",
+    "goTopUp": "Go to top up",
+    "dismissAria": "Dismiss reminder",
+    "importAnother": "Import another",
+    "done": "Done"
+  },
+  "history": {
+    "title": "Import history",
+    "loading": "Loading…",
+    "empty": "No imports yet.",
+    "line": "{created} added, {updated} updated, {skipped} skipped; {billed} credits charged, balance {balance}"
+  },
+  "page": {
+    "eyebrow": "Import list",
+    "title": "Upload a registration list",
+    "event": "Event",
+    "loadFailed": "Failed to load events"
+  }
+}

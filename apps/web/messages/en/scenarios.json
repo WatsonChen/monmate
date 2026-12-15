@@ -1,0 +1,452 @@
+{
+  "school": {
+    "metaTitle": "School Parent Meeting Check-in | QR Code Self Check-in & Excel Import | MonMate",
+    "description": "MonMate suits parent meetings, parent-teacher conferences, school festivals and in-school training. Import an Excel list, generate a QR check-in link, let parents check themselves in on site, and have staff handle only exceptions and guidance.",
+    "eyebrow": "Use case · School parent meetings and in-school events",
+    "h1": "School parent meeting check-in: QR code self check-in, less manual checking on site",
+    "intro": "Check-in for parent meetings, in-school training and seminars tends to bunch up in the last ten or so minutes before the start. With MonMate, attendees scan a QR code posted on site and check themselves in, so organizers no longer check a paper list one name at a time.",
+    "crumbName": "School events",
+    "pains": [
+      {
+        "title": "Everyone arrives at once",
+        "text": "When the crowd arrives together, a paper sign-in desk easily turns into a long queue."
+      },
+      {
+        "title": "Checking the list is tedious",
+        "text": "You have to find each name on a paper list and confirm plus-ones, then re-type everything into a spreadsheet afterwards."
+      },
+      {
+        "title": "Wrapping up afterwards is a chore",
+        "text": "Attendance data is scattered across sign-in sheets, so reporting or following up means typing it all in again."
+      }
+    ],
+    "before": [
+      "Create the event: set the name, time and place",
+      "Open online registration so parents fill it in themselves, or import an existing Excel list (at least name and phone)",
+      "Plus-ones are supported, so parents who bring a companion can register them together",
+      "Print the on-site check-in QR code, or email a check-in notice that includes the QR code"
+    ],
+    "during": [
+      "Post the QR code at the entrance; attendees scan it with their phone and enter the phone number they registered with to check in",
+      "If scanning doesn't work or is inconvenient, staff can check people in by entering a code or looking up a phone number",
+      "Attendees need no app and no login"
+    ],
+    "after": [
+      "See the check-in rate and time distribution in real time",
+      "Export a CSV/Excel report for checking and record-keeping",
+      "After check-in, send a survey to collect feedback from parents or teachers"
+    ],
+    "staffing": [
+      "Attendees check themselves in, so the desk doesn't need everyone to queue for a staff member.",
+      "Staff handle exceptions (for example a name that isn't on the list, or a forgotten phone number) and guide the flow.",
+      "How many staff you need depends on the venue and headcount; several colleagues can each sign in and help on their own phones."
+    ],
+    "exampleIntro": "Typical school event sizes and what they cost (calculated automatically from the current pricing rules):",
+    "secondaryCtaLabel": "See costs for 50 / 100 / 300 people",
+    "suitable": {
+      "title": "Which school events is it for?",
+      "items": [
+        "Parent meetings, class parent gatherings, parent-teacher conferences",
+        "School anniversaries, fairs, sports days",
+        "Parent days and new-student orientations",
+        "In-school training and teacher seminars",
+        "Volunteer training and club activities"
+      ]
+    },
+    "compare": {
+      "title": "Why not check in with Excel on site?",
+      "leftLabel": "Checking an Excel or paper list on site",
+      "left": [
+        "Great for preparing the list beforehand — you don't need to give that up",
+        "Several people updating at once overwrite each other, and it's hard to see the check-in rate live",
+        "Afterwards you still have to merge and tally by hand before you can report attendance"
+      ],
+      "right": [
+        "Import the list first and see on-site check-in status update live",
+        "Parents scan the on-site QR code to check themselves in while staff handle exceptions",
+        "Export a CSV/Excel report afterwards for checking and record-keeping"
+      ]
+    },
+    "related": [
+      {
+        "label": "Pricing",
+        "desc": "How credits work and what 50 / 100 / 300 people cost."
+      },
+      {
+        "label": "Elementary school parent meeting case",
+        "desc": "How one elementary school moved from manual checking to self check-in."
+      },
+      {
+        "label": "Already have an Excel list",
+        "desc": "The list is settled — import it and just check people in on site."
+      }
+    ],
+    "faq": [
+      [
+        "If a parent brings a child or companion, how are people counted?",
+        "You can register the number of plus-ones when signing up. Credits are charged on the total registered headcount including plus-ones, 1 credit per person — not on how many actually show up."
+      ],
+      [
+        "What if a parent shows up without registering?",
+        "The organizer can add a single registrant by hand in the dashboard and check them in right away; each added registrant also costs 1 credit."
+      ],
+      [
+        "Do attendees need to download an app or log in?",
+        "No. Attendees simply open the on-site QR code link — no install, no login."
+      ],
+      [
+        "How much does a school event usually cost?",
+        "For 100 registrants (including plus-ones), 100 credits are used. Buying the 199-credit plan costs NT$590, and the leftover credits stay in your account for the next event. Creating the event itself is free."
+      ]
+    ]
+  },
+  "seminar": {
+    "metaTitle": "Check-in System for Conferences, Seminars and Courses | QR Sign-in & Attendance Reports | MonMate",
+    "description": "MonMate suits conferences, seminars, courses and corporate training. Attendees check in with a QR code, a code or a phone number, and organizers see attendance live and export reports.",
+    "eyebrow": "Use case · Conferences, seminars, courses and training",
+    "h1": "QR code check-in for conferences, seminars and courses",
+    "intro": "For conferences, seminars, courses and internal training, sign-in needs to be fast on site and easy to reconcile afterwards. MonMate lets attendees check in with a QR code, a code or a phone number, and turns check-in data into an exportable list right away.",
+    "crumbName": "Seminars, courses and training",
+    "pains": [
+      {
+        "title": "Queues delay the start",
+        "text": "When attendees arrive together, paper sign-in or checking names one by one slows down entry."
+      },
+      {
+        "title": "Attendance data is scattered across sessions",
+        "text": "Every session has its own sign-in sheet, and you have to merge them by hand later."
+      },
+      {
+        "title": "Reconciliation and feedback come afterwards",
+        "text": "The attendance list has to be typed in separately, and surveys need yet another tool."
+      }
+    ],
+    "before": [
+      "Create one event per seminar or course and set the name, time and place",
+      "Open online registration, or import an Excel list (at least name and phone)",
+      "Email check-in notices that include the QR code, or copy the check-in link and print the QR code",
+      "Invite colleagues as staff and assign them to the events they handle"
+    ],
+    "during": [
+      "Staff scan attendees' QR codes with their phones, or check them in by entering a code or looking up a phone number",
+      "Several phones can be online at the desk at once without scan conflicts",
+      "You can set a registration cap and also allow over-capacity registration, so the door never gets stuck"
+    ],
+    "after": [
+      "See the check-in rate and a heat map by time slot",
+      "Export a CSV/Excel report to reconcile with HR or your department",
+      "Automatically send a survey after check-in to collect course feedback"
+    ],
+    "staffing": [
+      "Put as many staff on the desk as the headcount needs, each checking people in on their own phone.",
+      "For multi-session courses, assign different staff to different events; they only see the events assigned to them.",
+      "Staff mainly handle exceptions (such as an attendee who forgot their QR code) and guide the flow."
+    ],
+    "exampleIntro": "Typical seminar and course sizes and what they cost (calculated automatically from the current pricing rules):",
+    "suitable": {
+      "title": "Which events is it for?",
+      "items": [
+        "Academic conferences, forums and industry meetups",
+        "Corporate training, workshops and education programs",
+        "Talks, courses and book clubs",
+        "Community gatherings and member events"
+      ]
+    },
+    "compare": {
+      "title": "Why not paper sign-in?",
+      "leftLabel": "Paper sign-in",
+      "left": [
+        "Names are checked by hand one at a time, so queues form when people arrive together",
+        "Afterwards you have to re-type and tally, and attendance for multiple sessions sits on separate sheets",
+        "It's hard to know the current attendance while the event is running"
+      ],
+      "right": [
+        "Attendees check themselves in with a QR code, a code or a phone number",
+        "Organizers see registered and checked-in counts live in the dashboard",
+        "Export CSV/Excel reports and automatically send a survey after check-in"
+      ]
+    },
+    "related": [
+      {
+        "label": "Conferences with an Excel list",
+        "desc": "The list is settled — import it and just check people in on site."
+      },
+      {
+        "label": "Pricing",
+        "desc": "How credits work and what 50 / 100 / 300 / 500 people cost."
+      },
+      {
+        "label": "Export attendance reports",
+        "desc": "How to put together the attendee list and check-in times after the event."
+      },
+      {
+        "label": "Full feature overview",
+        "desc": "The whole flow from creating an event and registration to check-in and surveys."
+      }
+    ],
+    "faq": [
+      [
+        "How is the cost calculated for multi-session courses?",
+        "Creating events is free. Each event is charged on the registrations actually added or imported (1 credit per person including plus-ones). Credits work across events, so you don't buy again for each one."
+      ],
+      [
+        "What if an attendee forgot their QR code?",
+        "Staff can check them in by entering their code or looking up their phone number."
+      ],
+      [
+        "Do attendees need to log in or download an app?",
+        "No — they just open the check-in link."
+      ],
+      [
+        "Can I send a survey after the course?",
+        "Yes. Once you create questions in the dashboard, attendees who have checked in automatically receive the survey."
+      ],
+      [
+        "Do conferences have to open online registration?",
+        "Not necessarily. You can open online registration for attendees to fill in, or import an Excel or CSV list yourself and only do check-in on site."
+      ],
+      [
+        "Can I export check-in data after the event?",
+        "Yes. The dashboard offers CSV and Excel export, and the report includes check-in status and check-in time."
+      ]
+    ]
+  },
+  "excel_list": {
+    "metaTitle": "Import an Excel List for Event Check-in | No Public Registration, QR Sign-in | MonMate",
+    "description": "For invite-only events, internal training or parent meetings that already have an Excel list, import the list into MonMate, check people in on site with a QR code, a code or a phone number, and export attendance data.",
+    "eyebrow": "Use case · You already have an Excel list",
+    "h1": "Already have an Excel list? Import it and check in with QR codes",
+    "intro": "For invite-only events, internal events or any occasion where the list is already fixed, you don't need public registration. Import your Excel list into MonMate and check people in on site straight from a phone.",
+    "crumbName": "Already have an Excel list",
+    "pains": [
+      {
+        "title": "Excel is awkward on site",
+        "text": "Searching and marking people as arrived is clumsy on a phone, and several people sharing one file overwrite each other."
+      },
+      {
+        "title": "Duplicate or missed check-ins go unnoticed",
+        "text": "Ticking by hand gives no live overview, and it's hard to spot the same person entering twice."
+      },
+      {
+        "title": "You rework it all afterwards",
+        "text": "The on-site record is separate from the original list, so you merge and reconcile after the event."
+      }
+    ],
+    "before": [
+      "Create the event and choose to import a list later, with public registration off",
+      "Upload an Excel or CSV list (.xlsx / .xls / .csv, at least name and phone); plus-one counts are supported",
+      "Email check-in notices that include the QR code, or copy the check-in link"
+    ],
+    "during": [
+      "Staff check people in on their phones by scanning a QR code, entering a code or looking up a phone number",
+      "The list updates live, and several phones can check in at once without conflicts",
+      "For walk-ins who aren't on the list, the organizer can add a single registrant by hand in the dashboard"
+    ],
+    "after": [
+      "See the check-in rate and time distribution live",
+      "Export a CSV/Excel report and reconcile it with your original list",
+      "Optionally send a survey to collect feedback"
+    ],
+    "staffing": [
+      "The desk needs only a few staff with phones — nobody has to babysit an Excel file.",
+      "Staff mainly handle exceptions (not on the list, forgotten phone number) and guide the flow.",
+      "Several colleagues can each sign in and check people in on their own phones at the same time."
+    ],
+    "exampleIntro": "Imports are charged by the number of people imported (including plus-ones). Typical sizes and costs (calculated automatically from the current pricing rules):",
+    "suitable": {
+      "title": "When does it fit?",
+      "items": [
+        "Invite-only events with a confirmed list",
+        "Internal training, employee events and supplier briefings",
+        "Parent meetings or school events that already have an Excel list",
+        "You don't want attendees filling in a registration form"
+      ]
+    },
+    "compare": {
+      "title": "Why not check in with Excel on site?",
+      "leftLabel": "Checking against Excel or a local file on site",
+      "left": [
+        "Great for preparing the list beforehand — you don't need to give that up",
+        "A local file is hard to manage when you need live updates and several people working together",
+        "The check-in record is separate from the original list, so you still reconcile afterwards"
+      ],
+      "right": [
+        "After importing, check in on site from phones with a QR code, a code or a phone number",
+        "Check-in status lives in one list, and several phones can check in at once without conflicts",
+        "Export CSV/Excel afterwards and reconcile with your original list"
+      ]
+    },
+    "related": [
+      {
+        "label": "Pricing",
+        "desc": "How importing a list is charged, and what 50 to 1,000 people cost."
+      },
+      {
+        "label": "School parent meeting check-in",
+        "desc": "School events with an existing list, where parents scan to check themselves in."
+      },
+      {
+        "label": "What if the venue network is unreliable?",
+        "desc": "Backup approaches and MonMate's network requirements."
+      }
+    ],
+    "faq": [
+      [
+        "What list formats can I import?",
+        "Excel (.xlsx, .xls) and CSV are supported, and Numbers and ODS files are accepted too. The file needs \"Name\" and \"Phone\" columns."
+      ],
+      [
+        "What happens to duplicates when importing?",
+        "People who already exist aren't added again or charged again; only an increase in headcount (including plus-ones) is charged for the difference."
+      ],
+      [
+        "Which columns does the Excel list need?",
+        "At least name and phone; you can include the plus-one count too."
+      ],
+      [
+        "Does importing a list use credits?",
+        "Yes. Importing is charged by the number of people in the list (including plus-ones), 1 credit each. When you re-import an existing list, only the increase in headcount is charged."
+      ],
+      [
+        "If public registration is off, do attendees still fill in a form?",
+        "No. The organizer imports the list, and attendees only need to check in on site."
+      ],
+      [
+        "What if someone is added last minute?",
+        "The organizer can add a single registrant by hand in the dashboard and check them in right away, at 1 credit each as well."
+      ],
+      [
+        "Can I edit the list after importing?",
+        "Yes. Organizers can edit registrants in the dashboard, and can also import an updated list again."
+      ],
+      [
+        "Can I export check-in data after the event?",
+        "Yes. The dashboard offers CSV and Excel export, and the report includes check-in status and time, making it easy to reconcile with your original list."
+      ]
+    ]
+  },
+  "brand_event": {
+    "metaTitle": "Brand Events and Expos Check-in | QR Self Check-in & Branding | MonMate",
+    "description": "How do you run check-in for brand events, expos and launches? MonMate offers QR self check-in for guests and optional branding (logo, header image, hiding MonMate marks), with cost examples including branding.",
+    "eyebrow": "Use case · Brand events and expos",
+    "h1": "How to run check-in for brand events and expos",
+    "intro": "Brand events and expos draw many guests at once, and the check-in experience is part of your brand image. MonMate lets guests scan an on-site QR code to check themselves in, with optional branding so the check-in page and notices match your event identity.",
+    "crumbName": "Brand events and expos",
+    "pains": [
+      {
+        "title": "Crowds and queues slow entry",
+        "text": "Guests arrive together before the opening, and a single sign-in desk easily turns into a long queue."
+      },
+      {
+        "title": "Guest data is hard to check live",
+        "text": "Last-minute additions and repeat entries are hard to notice, and you re-tidy the list afterwards."
+      },
+      {
+        "title": "Check-in doesn't match the brand",
+        "text": "The check-in page and notices look like a third-party tool and don't match the event's identity."
+      }
+    ],
+    "before": [
+      "Create the event and set the name, time and place",
+      "Import the invitation list (at least name and phone), or open online registration",
+      "Optional branding: upload your own logo, replace the header image, hide the MonMate marks ({credits} credits per event)",
+      "Email check-in notices that include the QR code, or print the QR code and post it on site"
+    ],
+    "during": [
+      "Guests scan the on-site QR code to check themselves in, or show their personal QR code for staff to scan",
+      "If a QR code can't be found, staff can look people up by code or phone number",
+      "Several phones can check in at once without scan conflicts",
+      "You can set a registration cap and also allow over-capacity registration, so the door never gets stuck"
+    ],
+    "after": [
+      "See the check-in rate and a time-slot heat map to understand your peaks",
+      "Export a CSV/Excel report to reconcile with organizers or sponsors",
+      "Automatically send a survey after check-in to collect guest feedback"
+    ],
+    "staffing": [
+      "Put several staff on the flow, each checking people in on their own phone.",
+      "You can assign staff to different events; they only see the events assigned to them.",
+      "With self check-in, staff mainly handle exceptions and guide the flow."
+    ],
+    "exampleIntro": "Typical brand event and expo sizes, and the cost with branding added (calculated automatically from the current pricing rules):",
+    "faq": [
+      [
+        "What can branding customization change?",
+        "You can upload your own logo, replace the header image, and hide the MonMate marks in the footer and on the QR code."
+      ],
+      [
+        "How is branding customization charged?",
+        "It's unlocked per event for {credits} credits, deducted from your account balance. All check-in features work normally without it."
+      ],
+      [
+        "Do guests need to log in or download an app?",
+        "No — they just open the check-in link or scan the on-site QR code."
+      ],
+      [
+        "The list is already settled — can I skip online registration?",
+        "Yes. Import an Excel or CSV list directly and only do check-in on site."
+      ]
+    ]
+  },
+  "community": {
+    "metaTitle": "Check-in for Community Meetups and Small Events | Register with Just a Name and Phone | MonMate",
+    "description": "How do you run check-in for community meetups and small events? MonMate lets guests register with just a name and phone, check in on site by scanning a QR code or looking up a phone number, and export the list afterwards, with small-event cost examples.",
+    "eyebrow": "Use case · Community meetups",
+    "h1": "How to run check-in for community meetups and small events",
+    "intro": "A community meetup doesn't always need a full registration flow. MonMate lets guests register with just a name and phone, or lets the host import a list, check people in simply from a phone on the day, and keep an attendance record afterwards.",
+    "crumbName": "Community meetups",
+    "pains": [
+      {
+        "title": "Lists are scattered",
+        "text": "Sign-up forms and group chat messages each hold a copy, and you tidy them by hand before the event."
+      },
+      {
+        "title": "Lots of last-minute changes",
+        "text": "With late additions and no-shows, it's hard to know the headcount on site."
+      },
+      {
+        "title": "No record afterwards",
+        "text": "Without attendance data to look at, you prepare the next event from memory."
+      }
+    ],
+    "before": [
+      "Create the event (free) and set the name, time and place",
+      "Open public registration so guests only fill in a name and phone, and share the link in your community group",
+      "Or have the host import a list (at least name and phone) and then send the check-in link"
+    ],
+    "during": [
+      "Guests scan the on-site QR code to check themselves in",
+      "The host can also scan a guest's QR code, enter a code or look up a phone number to check them in",
+      "Last-minute additions: the organizer can add a single registrant by hand in the dashboard and check them in right away"
+    ],
+    "after": [
+      "See the check-in rate and attendee list",
+      "Export CSV/Excel to keep an attendance record of this meetup",
+      "If needed, send a survey after the event to collect everyone's opinions"
+    ],
+    "staffing": [
+      "A small meetup usually needs only the host checking people in on their own phone.",
+      "If you need help, invite friends as staff; they only see the events assigned to them.",
+      "Guests who can't find their QR code can be looked up by code or phone number."
+    ],
+    "exampleIntro": "Typical community meetup sizes and what they cost (calculated automatically from the current pricing rules):",
+    "faq": [
+      [
+        "Do I have to buy 199 credits even for a 20-person meetup?",
+        "The smallest credit plan is currently 199 credits. Credits you don't use stay in your account and work across events, so your next meetup keeps drawing from them."
+      ],
+      [
+        "Must guests register first?",
+        "Not necessarily. You can open public registration so guests fill in a name and phone, or the host can import a list directly."
+      ],
+      [
+        "What if one more friend turns up?",
+        "The organizer can add a single registrant by hand in the dashboard and check them in right away, at 1 credit each as well."
+      ],
+      [
+        "Do guests need to log in or download an app?",
+        "No — they just open the check-in link or scan the on-site QR code."
+      ]
+    ]
+  }
+}

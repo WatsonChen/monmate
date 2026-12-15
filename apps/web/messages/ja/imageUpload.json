@@ -1,0 +1,17 @@
+{
+  "failed": "アップロードに失敗しました",
+  "unlockAfterCreate": "イベント作成後に解放できます",
+  "uploading": "アップロード中…",
+  "replace": "画像を変更",
+  "upload": "画像をアップロード",
+  "needBranding": "ブランドカスタマイズを解放するとアップロードできます",
+  "logoTitle": "イベントロゴ（任意）",
+  "logoHelp": "イベントページに、既定の MonMate ロゴの代わりに表示されます。PNG / JPG / WebP、ファイルサイズは 2MB まで",
+  "logoAlt": "イベントロゴ",
+  "logoRemove": "ロゴを削除",
+  "coverTitle": "イベントのカバー画像（任意）",
+  "coverHelp": "イベントページの最上部に、既定のイラストの代わりに表示されます。PNG / JPG / WebP、2MB まで。横長の画像（例：1600×600）を推奨",
+  "coverAlt": "イベントのカバー画像",
+  "coverRemove": "画像を削除",
+  "fileTooLarge": "画像のサイズは2MB以下にしてください"
+}

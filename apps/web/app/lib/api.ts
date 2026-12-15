@@ -45,7 +45,7 @@ export async function uploadImage(file: File, token: string): Promise<ApiRespons
   if (file.size > IMAGE_UPLOAD_MAX_SIZE) {
     return {
       success: false,
-      error: { code: "FILE_TOO_LARGE", message: "圖片大小不能超過 2MB" }
+      error: { code: "FILE_TOO_LARGE", message: "Image must be 2MB or smaller" }
     };
   }
   const form = new FormData();

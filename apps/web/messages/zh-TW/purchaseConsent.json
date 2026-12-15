@@ -1,0 +1,8 @@
+{
+  "title": "確認購買",
+  "summary": "{plan}，{price}",
+  "close": "關閉",
+  "cancel": "取消",
+  "goingToPay": "前往付款",
+  "agreeAndPay": "同意並前往付款"
+}

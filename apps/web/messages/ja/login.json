@@ -1,0 +1,15 @@
+{
+  "failed": "ログインに失敗しました",
+  "backHome": "ホームに戻る",
+  "homeAria": "MonMate のホームに戻る",
+  "account": "アカウント",
+  "accountPlaceholder": "あなたのメールアドレス、または主催者から渡されたアカウント",
+  "password": "パスワード",
+  "passwordPlaceholder": "パスワードを入力",
+  "loggingIn": "ログイン中",
+  "submit": "ログイン",
+  "or": "または",
+  "googleFailed": "Google ログインに失敗しました",
+  "googleFailedRetry": "Google ログインに失敗しました。もう一度お試しください。",
+  "firstTime": "初めてのご利用ですか？別途登録は不要で、Google でログインすると自動的にアカウントが作成されます。"
+}

@@ -1,0 +1,8 @@
+{
+  "title": "購入の確認",
+  "summary": "{plan}、{price}",
+  "close": "閉じる",
+  "cancel": "キャンセル",
+  "goingToPay": "お支払いへ移動中",
+  "agreeAndPay": "同意してお支払いへ"
+}

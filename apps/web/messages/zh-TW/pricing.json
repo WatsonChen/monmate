@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "title": "MonMate 費用｜活動報到系統點數方案與費用試算",
+    "description": "MonMate 採點數制，每人 1 點（報名者與攜伴分別計算），建立活動免費、人數上限不扣點。查看 50、100、300、500、1000 人活動所需點數與費用試算。"
+  },
+  "crumbs": {
+    "home": "首頁",
+    "pricing": "價格說明"
+  },
+  "hero": {
+    "eyebrow": "價格說明",
+    "title": "活動報到系統費用：依實際報名人數扣點",
+    "body": "建立活動免費。先儲值點數，之後新增或匯入報名者時依人數扣點，點數可以跨活動使用，用不完會保留在帳號中。"
+  },
+  "playground": {
+    "title": "先算一下：這場活動要買多少點？"
+  },
+  "rules": {
+    "title": "計價規則",
+    "perPerson": "<strong>每人 1 點，報名者與攜伴分別計算。</strong>例如 1 位報名者帶 2 位同伴，共 3 人，扣 3 點。",
+    "free": "<strong>建立活動免費。</strong>",
+    "limit": "<strong>人數上限只是容量設定，不扣點。</strong>計費人數＝新增或匯入的報名人數（含攜伴），不是當天實際到場人數。",
+    "branding": "<strong>品牌客製化每場 {credits} 點，選用。</strong>",
+    "crossEvent": "<strong>點數可跨活動使用。</strong>不用每辦一場活動就重新開通。"
+  },
+  "tiers": {
+    "title": "點數方案"
+  },
+  "table": {
+    "title": "各人數級距的費用",
+    "intro": "以下依上方方案與計價規則自動計算，列出湊足所需點數、總價最低的購買方式（方案可重複購買）。",
+    "colPeople": "報名／匯入人數（含攜伴）",
+    "colCredits": "本場扣點",
+    "colPlan": "零餘額時的購買方式",
+    "colCost": "本次需購買金額",
+    "colLeft": "活動後剩餘點數",
+    "colBranded": "加購品牌客製化後需購買金額",
+    "people": "{count} 人",
+    "credits": "{count} 點",
+    "brandedTotal": "（共 {count} 點）",
+    "note": "「本次需購買金額」是帳戶沒有餘額時，湊足本場所需點數的最低購買金額，不是每場都要重新付費；剩下的點數會保留在帳號，下一場活動可以繼續使用。實際金額以購買當下的方案價格為準。{bonus}"
+  },
+  "brandingSection": {
+    "title": "品牌客製化怎麼扣點",
+    "body": "品牌客製化以「單場活動」為單位解鎖，每場 {credits} 點，從帳號點數中扣除。解鎖後可上傳專屬 Logo、置換頂部大圖，並隱藏頁尾與 QR Code 上的 MonMate 標示；不解鎖也能正常使用所有報到功能。"
+  },
+  "refund": {
+    "title": "退款",
+    "body": "付款與退款規則請見<link>退款條款</link>。"
+  },
+  "scenarios": {
+    "title": "想先看實際案例或情境？"
+  },
+  "faq": {
+    "title": "價格常見問題",
+    "signupQ": "註冊有送點數嗎？",
+    "signupA": "有。{headline}。{rules}",
+    "createQ": "建立活動要收費嗎？",
+    "createA": "不用。建立活動免費，只有新增或匯入報名者、以及解鎖品牌客製化時才會扣點。",
+    "hundredQ": "100 人活動要多少錢？",
+    "hundredA": "100 人（含攜伴）需要 {needed} 點。{headline}，新帳號的第一場 100 人活動不用另外付費。帳戶沒有餘額時，最少購買 {plan}，約 {total}，活動後剩下 {left} 點，可留到下一場使用。",
+    "limitQ": "活動設定的人數上限會扣點嗎？",
+    "limitA": "不會。人數上限只是容量設定，實際扣點依新增或匯入的報名人數（含攜伴）計算。",
+    "actualQ": "是依實際到場人數扣點嗎？",
+    "actualA": "不是。計費人數是新增或匯入的報名人數（含攜伴），每人 1 點，報名者與攜伴分別計算。",
+    "keepQ": "點數可以留到下一場活動嗎？用不完怎麼辦？",
+    "keepA": "可以。點數保留在帳號中，可以跨活動使用，下一場活動繼續扣。",
+    "brandingQ": "品牌客製化要多少點？",
+    "brandingA": "每場活動 {credits} 點，可上傳專屬 Logo、置換頂部大圖，並隱藏頁尾與 QR Code 上的 MonMate 標示。不解鎖也能正常使用。",
+    "refundQ": "可以退款嗎？",
+    "refundA": "退款規則請見退款條款頁面。"
+  },
+  "bottomCta": "建立活動免費，先試試看",
+  "estimator": {
+    "toggle": "預算試算：一場活動要多少點？",
+    "intro": "每人 1 點，報名者與攜伴分別計算（1 位報名者帶 2 位同伴 = 3 點）；依新增或匯入的報名人數計算，不是當天實際到場人數。建立活動免費，人數上限只是容量設定、不會扣點。{bonus}",
+    "headcount": "預計報名／匯入人數（含攜伴）",
+    "branding": "解鎖品牌客製化（每場 {credits} 點，選用）",
+    "breakdown": "報名扣點 <b>{people}</b> 點 ＋ 品牌客製化 <b>{branding}</b> 點 ＝ ",
+    "needed": "共需 <b>{count}</b> 點",
+    "best": "最划算的購買方式：{plan}，約 <b>{total}</b>",
+    "keep": "點數可跨活動使用，用不完會保留在帳號中。",
+    "empty": "輸入預計人數，即可看到需要多少點與預估費用。"
+  },
+  "pg": {
+    "headcount": "預計報名人數（含攜伴）",
+    "peopleUnit": "人",
+    "sliderAria": "拖動調整報名人數",
+    "quickPick": "{count} 人",
+    "branding": "加購品牌客製化（每場 {credits} 點，選用）",
+    "zeroBalance": "帳戶沒有餘額時，這場需要購買",
+    "barAria": "購買 {bought} 點，本場使用 {needed} 點，剩餘 {left} 點",
+    "used": "本場使用 <b>{count}</b> 點",
+    "left": "剩餘 <b>{count}</b> 點，留到下一場",
+    "srSummary": "{people} 人需要 {needed} 點，購買 {plan}，共 {total}，活動後剩餘 {left} 點。",
+    "empty": "輸入或拖動人數，就能看到這場需要多少點與金額。"
+  },
+  "tier": {
+    "credits": "{count} 點",
+    "perPoint": "每點約 NT$ {price}"
+  }
+}

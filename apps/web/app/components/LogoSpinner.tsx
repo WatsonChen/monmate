@@ -1,11 +1,14 @@
+import { useTranslations } from "next-intl";
+
 export function LogoSpinner({ size = 52 }: { size?: number }) {
+  const t = useTranslations("common");
   return (
     <svg
       viewBox="0 0 512 512"
       width={size}
       height={size}
       className="logo-spinner-svg"
-      aria-label="載入中"
+      aria-label={t("loading")}
     >
       <defs>
         <linearGradient id="logoSpinnerGradient" x1="0" y1="0" x2="1" y2="1">

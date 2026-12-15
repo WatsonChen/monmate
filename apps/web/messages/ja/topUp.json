@@ -1,0 +1,17 @@
+{
+  "loadFailed": "プランを読み込めませんでした",
+  "checkoutFailed": "お支払いリンクを作成できませんでした",
+  "defaultTitle": "ポイントが不足しています。先にチャージしてください",
+  "defaultDescription": "お支払い完了後、この操作に自動で戻ります。ファイルを選び直す必要はありません。",
+  "billedPeople": "今回新たに課金対象となる人数",
+  "neededCredits": "今回必要なポイント",
+  "balance": "現在の残高",
+  "balanceAfter": "操作後の予定残高",
+  "floorNote": "アカウントでは最大 {allowance} ポイントの臨時枠を先に使えますが、操作後の残高は {floor} ポイント以上である必要があります。少なくとも <strong>{min}</strong> ポイントの追加購入が必要です。",
+  "notEnough": "・今回の必要分にはまだ足りません",
+  "afterPurchase": "購入後、今回の操作を完了したときの予定残高：<strong>{credits}</strong>",
+  "stillBelowFloor": "（まだ下限を下回っています。より大きいプランを選ぶか、複数回に分けて購入してください）",
+  "later": "あとで",
+  "goingToPay": "お支払いへ移動中",
+  "goToPay": "お支払いへ"
+}

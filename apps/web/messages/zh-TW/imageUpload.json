@@ -1,0 +1,17 @@
+{
+  "failed": "上傳失敗",
+  "unlockAfterCreate": "建立活動後可解鎖",
+  "uploading": "上傳中…",
+  "replace": "更換圖片",
+  "upload": "上傳圖片",
+  "needBranding": "解鎖品牌客製化後才能上傳",
+  "logoTitle": "活動 Logo（選填）",
+  "logoHelp": "會顯示在活動頁面上，取代預設的 MonMate 標示；PNG / JPG / WebP，檔案大小上限 2MB",
+  "logoAlt": "活動 Logo",
+  "logoRemove": "移除 Logo",
+  "coverTitle": "活動頂部大圖（選填）",
+  "coverHelp": "會顯示在活動頁面最上方，取代預設的示意圖；PNG / JPG / WebP，檔案大小上限 2MB，建議寬圖（例如 1600×600）",
+  "coverAlt": "活動頂部大圖",
+  "coverRemove": "移除圖片",
+  "fileTooLarge": "圖片大小不能超過 2MB"
+}

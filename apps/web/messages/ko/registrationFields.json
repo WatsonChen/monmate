@@ -1,0 +1,18 @@
+{
+  "genderMale": "남성",
+  "genderFemale": "여성",
+  "genderOther": "기타",
+  "errEmail": "이메일을 입력해 주세요",
+  "errAge": "나이를 입력해 주세요",
+  "errGender": "성별을 선택해 주세요",
+  "errCapacity": "등록 인원을 입력해 주세요",
+  "errCapacityMin": "등록 인원은 1명 이상이어야 합니다",
+  "errCustom": "\"{label}\"을(를) 입력해 주세요",
+  "email": "이메일",
+  "age": "나이",
+  "agePlaceholder": "나이를 입력하세요",
+  "gender": "성별",
+  "capacity": "등록 인원",
+  "capacityPlaceholder": "등록 인원을 입력하세요",
+  "customPlaceholder": "{label} 입력"
+}

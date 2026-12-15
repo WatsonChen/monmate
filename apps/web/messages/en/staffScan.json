@@ -1,0 +1,63 @@
+{
+  "result": {
+    "SUCCESS": "Checked in!",
+    "ALREADY_CHECKED_IN": "Everyone already checked in",
+    "NOT_FOUND": "Code not found",
+    "INVALID": "Invalid code",
+    "NOT_STARTED": "Check-in isn't open yet",
+    "nameWithSuffix": "{name} · ends in …{suffix}"
+  },
+  "lookupFailed": "Lookup failed",
+  "checkInFailed": "Check-in failed",
+  "noteSaveFailed": "Failed to save the note",
+  "capacity": {
+    "title": "Headcount",
+    "total": "Total <b>{count}</b>",
+    "arrived": "Arrived <b>{count}</b>",
+    "thisTime": "This time <b>+{count}</b>",
+    "remaining": "Can check in <b>{count}</b>"
+  },
+  "header": {
+    "title": "Staff check-in",
+    "logout": "Log out"
+  },
+  "event": {
+    "title": "Event",
+    "loading": "Loading",
+    "staffNote": "Your account can only see the events assigned to you.",
+    "choose": "— Choose an event —",
+    "ownerNote": "This lists the events you created and the events where you've been assigned as staff."
+  },
+  "scanner": {
+    "title": "QR scan",
+    "close": "Turn off",
+    "open": "Start scanning"
+  },
+  "manual": {
+    "title": "Manual entry / barcode scanner",
+    "placeholder": "Enter or scan a check-in code",
+    "lookup": "Look up",
+    "hint": "Scanning with a barcode scanner triggers it automatically"
+  },
+  "preview": {
+    "found": "Registrant found",
+    "phoneSuffix": "Ends in …{suffix}",
+    "howMany": "How many are checking in now?",
+    "countPeople": "{count}"
+  },
+  "note": {
+    "label": "Note",
+    "staffLabel": "Staff note",
+    "placeholder": "Add a note — visible to all staff…",
+    "saving": "Saving",
+    "saved": "✓ Saved",
+    "save": "Save note"
+  },
+  "actions": {
+    "cancel": "Cancel",
+    "processing": "Processing",
+    "confirm": "Check in {count}"
+  },
+  "fieldSeparator": ": ",
+  "backToDashboard": "Back to dashboard"
+}

@@ -1,13 +1,16 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Calendar, Check, Clock, MapPin } from "lucide-react";
 import type { RegistrationField } from "@monmate/types";
+import type { Locale } from "../../i18n/config";
 import { apiFetch } from "../lib/api";
 import { formatEventDate, formatEventTime } from "../lib/eventDate";
 import { BrandLogo } from "./BrandLogo";
 import { DotsLoading } from "./DotsLoading";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 import { SuccessCracker } from "./SuccessCracker";
 import {
   buildRegistrationFieldsPayload,
@@ -41,6 +44,9 @@ type Props = {
 
 export function EventRegisterClient({ event, attendee, token }: Props) {
   const router = useRouter();
+  const locale = useLocale() as Locale;
+  const t = useTranslations("event");
+  const tf = useTranslations("registrationFields");
   const [name, setName] = useState(attendee?.name ?? "");
   const [fieldValues, setFieldValues] = useState(emptyRegistrationFieldValues());
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -50,8 +56,8 @@ export function EventRegisterClient({ event, attendee, token }: Props) {
   const fields = event.registrationFields ?? [];
 
   async function submit() {
-    if (!name.trim()) { setError("請填寫姓名"); return; }
-    const fieldError = validateRegistrationFields(fields, fieldValues);
+    if (!name.trim()) { setError(t("errName")); return; }
+    const fieldError = validateRegistrationFields(fields, fieldValues, tf);
     if (fieldError) { setError(fieldError); return; }
 
     setIsSubmitting(true);
@@ -68,11 +74,11 @@ export function EventRegisterClient({ event, attendee, token }: Props) {
           })
         }
       );
-      if (!res.success) { setError(res.error?.message ?? "報名失敗，請稍後再試"); return; }
+      if (!res.success) { setError(res.error?.message ?? t("errRegisterFailed")); return; }
       setDone(true);
       setTimeout(() => router.push(`/event/${event.slug}/ticket?token=${token}`), 1800);
     } catch {
-      setError("無法連線，請稍後再試");
+      setError(t("errNetwork"));
     } finally {
       setIsSubmitting(false);
     }
@@ -90,8 +96,8 @@ export function EventRegisterClient({ event, attendee, token }: Props) {
             <div className="mx-auto mt-8 flex h-28 w-28 items-center justify-center rounded-full bg-mint shadow-soft">
               <Check className="text-white" size={68} strokeWidth={2.6} />
             </div>
-            <h2 className="mt-6 text-3xl font-bold">報名完成！</h2>
-            <p className="mt-2 text-sm font-semibold text-charcoal/60">正在前往您的入場票券…</p>
+            <h2 className="mt-6 text-3xl font-bold">{t("registerDone")}</h2>
+            <p className="mt-2 text-sm font-semibold text-charcoal/60">{t("goingToTicket")}</p>
           </div>
         </div>
       </main>
@@ -103,6 +109,9 @@ export function EventRegisterClient({ event, attendee, token }: Props) {
       {/* 活動資訊 */}
       <div className="border-b border-charcoal/10 bg-white px-4 py-6">
         <div className="mx-auto max-w-lg">
+          <div className="mb-3 flex justify-end">
+            <LanguageSwitcher className="h-9" />
+          </div>
           {event.logoUrl && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={event.logoUrl} alt="" className="mb-3 h-12 max-w-[160px] object-contain object-left" />
@@ -111,12 +120,12 @@ export function EventRegisterClient({ event, attendee, token }: Props) {
           <div className="mt-2 flex flex-col gap-1.5 text-sm text-charcoal/60">
             <span className="flex items-center gap-1.5">
               <Calendar size={14} className="shrink-0" />
-              {formatEventDate(startDate)}
+              {formatEventDate(startDate, locale)}
             </span>
             {event.endAt && (
               <span className="flex items-center gap-1.5">
                 <Clock size={14} className="shrink-0" />
-                結束 {formatEventTime(new Date(event.endAt))}
+                {t("endsAt", { time: formatEventTime(new Date(event.endAt), locale) })}
               </span>
             )}
             {event.location && (
@@ -144,18 +153,18 @@ export function EventRegisterClient({ event, attendee, token }: Props) {
       {/* 報名表單 */}
       <div className="mx-auto mt-4 max-w-lg px-4">
         <div className="rounded-xl border border-charcoal/10 bg-white p-5 shadow-soft">
-          <h2 className="text-lg font-bold">填寫報名資料</h2>
-          <p className="mt-0.5 text-xs text-charcoal/50">填寫完成後即可取得入場 QR Code</p>
+          <h2 className="text-lg font-bold">{t("formTitle")}</h2>
+          <p className="mt-0.5 text-xs text-charcoal/50">{t("formSubtitle")}</p>
 
           <div className="mt-5 space-y-4">
             {/* 姓名（永遠必填） */}
             <label className="block text-sm font-semibold">
-              姓名 <span className="text-orange">*</span>
+              {t("name")} <span className="text-orange">*</span>
               <input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="mt-2 h-11 w-full rounded-lg border border-charcoal/15 bg-paper px-3 outline-none focus:border-mint"
-                placeholder="請輸入姓名"
+                placeholder={t("namePlaceholderLong")}
               />
             </label>
 
@@ -172,7 +181,7 @@ export function EventRegisterClient({ event, attendee, token }: Props) {
             onClick={() => void submit()}
             className="mt-6 flex h-14 w-full items-center justify-center gap-2 rounded-lg bg-orange text-base font-bold text-white shadow-soft disabled:opacity-50"
           >
-            {isSubmitting ? <>送出中<DotsLoading /></> : "完成報名，取得入場票券"}
+            {isSubmitting ? <>{t("sending")}<DotsLoading /></> : t("completeRegister")}
           </button>
         </div>
 
@@ -183,7 +192,7 @@ export function EventRegisterClient({ event, attendee, token }: Props) {
             rel="noopener noreferrer"
             className="block py-6 text-center text-xs text-charcoal/40 hover:text-charcoal/60 transition-colors"
           >
-            Powered by MonMate
+            {t("poweredBy")}
           </a>
         )}
       </div>

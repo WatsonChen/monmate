@@ -1,0 +1,18 @@
+{
+  "genderMale": "Male",
+  "genderFemale": "Female",
+  "genderOther": "Other",
+  "errEmail": "Please enter your email",
+  "errAge": "Please enter your age",
+  "errGender": "Please select your gender",
+  "errCapacity": "Please enter the number of attendees",
+  "errCapacityMin": "At least 1 attendee is required",
+  "errCustom": "Please fill in \"{label}\"",
+  "email": "Email",
+  "age": "Age",
+  "agePlaceholder": "Enter your age",
+  "gender": "Gender",
+  "capacity": "Number of attendees",
+  "capacityPlaceholder": "Enter the number of attendees",
+  "customPlaceholder": "Enter {label}"
+}

@@ -1,0 +1,16 @@
+{
+  "notFound": "チケットが見つかりません",
+  "notFoundHint": "リンクが正しいかご確認ください",
+  "title": "入場チケット",
+  "checkedIn": "受付済み",
+  "codeLabel": "受付コード",
+  "showQr": "QR コードを表示",
+  "showCodeOnly": "コードのみ表示",
+  "saveTitle": "このチケットを保存してください",
+  "saveBody": "このページの URL が入場の証明になります。閉じると電話番号では再取得できません。スクリーンショットを撮るか、LINE で自分にリンクを送って保存してください。",
+  "shareText": "{name} 入場チケット（他の人に転送しないでください）",
+  "saveToLine": "LINE で自分に送って保存",
+  "noStaffTitle": "会場にスタッフがいない場合は？",
+  "noStaffBody": "会場に掲示されている QR コードをスキャンすると、セルフ受付ができます",
+  "poweredBy": "Powered by MonMate"
+}

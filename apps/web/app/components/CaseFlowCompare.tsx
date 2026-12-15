@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState } from "react";
 import { ArrowLeftRight, Check, ClipboardList, DoorOpen, LogIn, QrCode, Smartphone, UserRound } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 // 入口流程對照：只呈現案例中「已知」的差別，不放任何時間或人數數字。
 // 改用前：工作人員在入口逐一核對名單；改用後：與會者自行掃現場 QR Code，工作人員處理例外並引導動線。
@@ -10,19 +11,10 @@ import type { LucideIcon } from "lucide-react";
 
 type Step = { icon: LucideIcon; title: string; note: string };
 
-const before: Step[] = [
-  { icon: DoorOpen, title: "到入口", note: "與會者來到活動入口" },
-  { icon: ClipboardList, title: "逐一核對名單", note: "承辦人與工作人員在入口人工核對" },
-  { icon: LogIn, title: "入場", note: "核對後入場" },
-];
+const BEFORE_ICONS: LucideIcon[] = [DoorOpen, ClipboardList, LogIn];
+const AFTER_ICONS: LucideIcon[] = [QrCode, Smartphone, Check];
 
-const after: Step[] = [
-  { icon: QrCode, title: "看到現場 QR Code", note: "張貼在活動現場" },
-  { icon: Smartphone, title: "用手機自行掃描", note: "與會者自助完成報到" },
-  { icon: Check, title: "直接入場", note: "報到完成即可進場" },
-];
-
-function Flow({ tone, steps, staff }: { tone: "muted" | "brand"; steps: Step[]; staff: string }) {
+function Flow({ tone, steps, staff, staffLabel }: { tone: "muted" | "brand"; steps: Step[]; staff: string; staffLabel: string }) {
   const brand = tone === "brand";
   return (
     <div className="mx-auto max-w-lg px-6 pb-8 pt-20 sm:px-8">
@@ -54,7 +46,7 @@ function Flow({ tone, steps, staff }: { tone: "muted" | "brand"; steps: Step[]; 
           <UserRound size={16} aria-hidden="true" />
         </span>
         <p className="text-sm leading-6 text-charcoal/80">
-          <span className="font-semibold">工作人員：</span>
+          <span className="font-semibold">{staffLabel}</span>
           {staff}
         </p>
       </div>
@@ -63,6 +55,11 @@ function Flow({ tone, steps, staff }: { tone: "muted" | "brand"; steps: Step[]; 
 }
 
 export function CaseFlowCompare() {
+  const t = useTranslations("aboutCase");
+  const toSteps = (key: string, icons: LucideIcon[]): Step[] =>
+    (t.raw(key) as { title: string; note: string }[]).map((s, i) => ({ icon: icons[i], ...s }));
+  const before = toSteps("flow.before", BEFORE_ICONS);
+  const after = toSteps("flow.after", AFTER_ICONS);
   const [pos, setPos] = useState(50);
   const [touched, setTouched] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -92,7 +89,7 @@ export function CaseFlowCompare() {
         onPointerCancel={() => (dragging.current = false)}
       >
         {/* 改用前（底層） */}
-        <Flow tone="muted" steps={before} staff="負責核對每一位與會者。" />
+        <Flow tone="muted" steps={before} staff={t("flow.staffBefore")} staffLabel={t("flow.staffLabel")} />
 
         {/* 改用後（上層，從拉桿位置往右顯示） */}
         <div
@@ -102,16 +99,16 @@ export function CaseFlowCompare() {
         >
           <div className="absolute inset-0 bg-mint/10" />
           <div className="relative">
-            <Flow tone="brand" steps={after} staff="只處理例外狀況，並引導動線。" />
+            <Flow tone="brand" steps={after} staff={t("flow.staffAfter")} staffLabel={t("flow.staffLabel")} />
           </div>
         </div>
 
         {/* 固定標籤 */}
         <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-cloud px-3 py-1 text-sm font-bold text-charcoal/70">
-          改用前
+          {t("flow.labelBefore")}
         </span>
         <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-orange px-3 py-1 text-sm font-bold text-white">
-          改用後
+          {t("flow.labelAfter")}
         </span>
 
         {/* 拉桿 */}
@@ -119,7 +116,7 @@ export function CaseFlowCompare() {
           <button
             type="button"
             role="slider"
-            aria-label="拖曳比較改用前與改用後"
+            aria-label={t("flow.sliderLabel")}
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={Math.round(pos)}
@@ -137,8 +134,8 @@ export function CaseFlowCompare() {
         </div>
       </div>
       <p className="mt-3 text-xs text-charcoal/50">
-        {touched ? "" : "左右拖曳中間的拉桿，比較改用前後的差別。"}
-        流程示意，非實際數據。
+        {touched ? "" : `${t("flow.hint")} `}
+        {t("flow.note")}
       </p>
     </div>
   );

@@ -1,0 +1,16 @@
+{
+  "notFound": "找不到票券",
+  "notFoundHint": "請確認連結是否正確",
+  "title": "入場票券",
+  "checkedIn": "已報到",
+  "codeLabel": "報到代碼",
+  "showQr": "顯示 QR Code",
+  "showCodeOnly": "只顯示代碼",
+  "saveTitle": "請保存這張票券",
+  "saveBody": "這個頁面的網址就是你的入場憑證，關掉後無法用電話找回。請截圖，或把連結傳到 LINE 給自己。",
+  "shareText": "{name} 入場票券（請勿轉給他人）",
+  "saveToLine": "傳到 LINE 給自己保存",
+  "noStaffTitle": "現場無工作人員？",
+  "noStaffBody": "掃描活動現場張貼的 QR Code 即可自助報到",
+  "poweredBy": "Powered by MonMate"
+}

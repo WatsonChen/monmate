@@ -1,0 +1,262 @@
+{
+  "nav": {
+    "features": "Features",
+    "flow": "How it works",
+    "pricing": "Pricing",
+    "faq": "FAQ"
+  },
+  "hero": {
+    "kicker": "MonMate · Event check-in · Online registration & sign-in",
+    "title": "Event check-in, from registration to the venue — all in one place",
+    "body": "Guests can scan the QR code at the venue to check themselves in, so nobody has to queue for verification. When they need help, staff can scan a personal QR code, enter a code or look up a phone number. From online registration or list import to on-site sign-in and post-event attendance stats, one event check-in platform covers it all.",
+    "ctaLogin": "Log in to create an event",
+    "demo": "Watch the demo",
+    "phoneTitle": "Guest check-in",
+    "phoneEvent": "2026 MonMate Annual Summit",
+    "phoneSuccess": "Checked in!",
+    "phoneAttendee": "Jane Doe, phone ending in 678",
+    "phoneNext": "Next guest",
+    "phoneRecords": "View records"
+  },
+  "highlights": [
+    {
+      "label": "Check in by QR, code or phone",
+      "desc": "Staff use their own phones — no extra devices needed"
+    },
+    {
+      "label": "Open registration or import a list",
+      "desc": "Guests fill in a form themselves, or import straight from Excel"
+    },
+    {
+      "label": "See the numbers afterwards",
+      "desc": "Check-in rate, time-slot heatmap, and surveys too"
+    }
+  ],
+  "pains": {
+    "kicker": "Pain points",
+    "title": "The 3 biggest headaches for organizers — solved by MonMate",
+    "items": [
+      {
+        "pain": "Guest lists scattered across Excel, LINE and sign-up forms — cross-checking everywhere",
+        "fix": "One unified list: open registration or import directly"
+      },
+      {
+        "pain": "Long queues at the door and QR codes that won't scan",
+        "fix": "QR, code or phone lookup as backups — check-in in seconds"
+      },
+      {
+        "pain": "Hours spent reconciling and preparing reports after the event",
+        "fix": "Live check-in data and one-click export for reconciliation"
+      }
+    ]
+  },
+  "features": {
+    "kicker": "Features",
+    "title": "From registration to check-in to follow-up, explained in one place",
+    "sub": "Every stage, from sign-up to check-in, saves you time.",
+    "stages": [
+      {
+        "stage": "Before the event",
+        "items": [
+          {
+            "title": "Registration page + guest list management",
+            "text": "Event info and the registration form in one go — or import an Excel list directly.",
+            "alt": "Registration form data organized into a guest list automatically"
+          },
+          {
+            "title": "Email check-in notifications",
+            "text": "Automatically send check-in emails with a QR code — no extra tool needed.",
+            "alt": "Check-in email with a QR code sent automatically"
+          }
+        ]
+      },
+      {
+        "stage": "Event day",
+        "items": [
+          {
+            "title": "Three ways to check in: QR, code or phone",
+            "text": "Guests can scan the QR code at the venue themselves; if that fails, look them up by code or phone number — all from a phone.",
+            "alt": "Three check-in methods: QR code, code and phone"
+          },
+          {
+            "title": "Flexible headcount control",
+            "text": "Set a registration cap, let a group check in in several batches, and don't get stuck when the count goes over.",
+            "alt": "Flexible registration capacity control"
+          }
+        ]
+      },
+      {
+        "stage": "After check-in",
+        "items": [
+          {
+            "title": "Live data + one-click export",
+            "text": "Watch the check-in rate and time-slot heatmap live, then export to Excel for easy reconciliation.",
+            "alt": "Live analytics dashboard with one-click export"
+          },
+          {
+            "title": "Post-event survey",
+            "text": "Surveys go out automatically after check-in — no separate tool for gathering feedback.",
+            "alt": "Post-event survey feedback"
+          }
+        ]
+      }
+    ]
+  },
+  "team": {
+    "kicker": "Team",
+    "title": "You don't have to run the check-in desk alone",
+    "body": "Invite staff to help on site. Each person logs in separately and only sees the events assigned to them, so check-in records stay clear and never get in each other's way.",
+    "items": [
+      {
+        "title": "Role-based permissions",
+        "text": "Organizers manage the events they created; staff only see the events assigned to them."
+      },
+      {
+        "title": "Multiple devices at once",
+        "text": "Put as many phones on the check-in desk as you like — scans never conflict."
+      },
+      {
+        "title": "Google sign-in",
+        "text": "No passwords to remember. Sign in to the dashboard in one click."
+      }
+    ]
+  },
+  "scenarios": {
+    "kicker": "Use cases",
+    "title": "MonMate works for all of these occasions",
+    "learnMore": "See how →",
+    "items": [
+      {
+        "title": "School events",
+        "text": "Parent meetings, in-school workshops and seminars, with self check-in on site."
+      },
+      {
+        "title": "Talks & launches",
+        "text": "Big crowds call for fast check-in and an accurate list."
+      },
+      {
+        "title": "Courses & internal training",
+        "text": "Multiple sessions, with attendance data that's easy to organize."
+      },
+      {
+        "title": "Brand events & expos",
+        "text": "Verify guest details accurately and protect your brand image."
+      },
+      {
+        "title": "Community meetups",
+        "text": "Keep things simple without formal registration."
+      },
+      {
+        "title": "Already have an Excel list",
+        "text": "The list is ready — you just need check-in on the day."
+      }
+    ]
+  },
+  "flow": {
+    "kicker": "How it works",
+    "title": "Once an organizer creates an event, a shareable check-in URL is generated",
+    "items": [
+      {
+        "title": "Create an event",
+        "text": "Set the name, time and place, and decide whether to open registration or import a list later."
+      },
+      {
+        "title": "Prepare the list",
+        "text": "Open public registration so guests fill it in themselves, or import Excel/CSV directly — plus-ones are supported."
+      },
+      {
+        "title": "Send check-in info",
+        "text": "Notify by email, copy the link or print the QR code for invitations or a sign at the venue."
+      },
+      {
+        "title": "Check in on site",
+        "text": "Staff scan a QR code, enter a code or look up a phone number on their phones."
+      },
+      {
+        "title": "Follow up afterwards",
+        "text": "See the check-in rate and data, export reports, and send a survey to gather feedback."
+      }
+    ]
+  },
+  "pricing": {
+    "kicker": "Pricing",
+    "title": "Top up credits and pay only for what you use",
+    "body": "Buy credits as you need them. Adding or importing registrants deducts credits by headcount, and credits can also unlock advanced event features. Credits work across events — no need to reactivate for every event — and creating an event itself costs nothing extra.",
+    "perUnit": "{credits} credits · about NT$ {perUnit} / credit",
+    "exampleLabel": "Cost examples: ",
+    "exampleItem": "an event of {count} people is about {amount}",
+    "exampleSep": " | ",
+    "exampleText": "{examples}. Each person uses 1 credit (registrants and plus-ones are counted separately), and creating an event is free. {note}",
+    "more": "See full pricing details →"
+  },
+  "faq": {
+    "kicker": "FAQ",
+    "title": "Frequently asked questions",
+    "i1": {
+      "q": "Do attendees need to log in?",
+      "a": "No — they just open the check-in link."
+    },
+    "i2": {
+      "q": "What kinds of events is it for?",
+      "a": "Talks, courses, brand events and expos all work well, as do school events such as parent meetings, in-school workshops and seminars."
+    },
+    "i3": {
+      "q": "How much does an event of 100 people cost?",
+      "a": "100 registrants (plus-ones included) use 100 credits in total. {headline} — a new account's first event of 100 people costs nothing extra. After that, or when your balance is empty, buy the 199-credit plan for NT${price}; the remaining credits stay in your account for your next event."
+    },
+    "i4": {
+      "q": "Do I get credits for signing up?",
+      "a": "Yes. {headline}. {rules}"
+    },
+    "i5": {
+      "q": "What if the QR code won't scan?",
+      "a": "If a QR code won't scan, staff can check the guest in by entering their code or looking up their phone number. Check-in requires an internet connection."
+    },
+    "i6": {
+      "q": "How do credits work? Can I use them across events?",
+      "a": "Top up your account and each person uses 1 credit (registrants and plus-ones are counted separately). Branding customization is 50 credits per event, creating an event is free, and credits work across events. {headline}. Use the estimator in the pricing section to budget a whole event."
+    },
+    "i7": {
+      "q": "Can my colleagues help run the check-in desk?",
+      "a": "Yes — multiple accounts and devices can be online at the same time."
+    },
+    "i8": {
+      "q": "Can I organize the data after the event?",
+      "a": "Yes. You can review check-in status and export a report for reconciliation."
+    },
+    "i9": {
+      "q": "Can I run a survey after the event?",
+      "a": "Yes — create the questions in the dashboard and they're sent automatically after check-in."
+    }
+  },
+  "cta": {
+    "title": "Ready to make check-in easier at your next event?",
+    "body": "Create an event in 3 minutes, open registration or import a list, and check people in with just a phone on site.",
+    "button": "Log in to create an event",
+    "note": "Creating events is free — credits are deducted only as you use them"
+  },
+  "footer": {
+    "about": "MonMate is dedicated to making event check-in simple, fast and easy to organize — a dependable teammate for organizers and on-site staff.",
+    "product": "Product",
+    "getStarted": "Get started",
+    "legal": "Terms & policies",
+    "loginAdmin": "Log in to dashboard",
+    "createEvent": "Create an event",
+    "viewDemo": "View demo",
+    "poweredBy": "Powered by 瑋慧數位 (Weihui Digital)"
+  },
+  "jsonld": {
+    "videoName": "MonMate event check-in demo",
+    "videoDescription": "A demo of the MonMate check-in flow: open registration or import a list, scan a QR code on site, and follow attendance in real time.",
+    "alternateNames": [
+      "MonMate",
+      "MonMate Event Check-in",
+      "MonMate Event Check-in Platform",
+      "MonMate Event Registration System"
+    ],
+    "appDescription": "Create events, open online registration or import a list, check people in on site by QR code, code or phone number, and get check-in data, report export and surveys.",
+    "audience": "Event organizers and coordinators: schools (parent meetings, in-school workshops, seminars), talk and course providers, corporate training, brand event and expo organizers, community meetup hosts",
+    "country": "Taiwan",
+    "offerName": "{credits} credits"
+  }
+}

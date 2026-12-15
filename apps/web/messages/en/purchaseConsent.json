@@ -1,0 +1,8 @@
+{
+  "title": "Confirm purchase",
+  "summary": "{plan}, {price}",
+  "close": "Close",
+  "cancel": "Cancel",
+  "goingToPay": "Going to payment",
+  "agreeAndPay": "Agree and go to payment"
+}

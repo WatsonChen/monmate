@@ -1,0 +1,15 @@
+{
+  "failed": "로그인에 실패했습니다",
+  "backHome": "홈으로",
+  "homeAria": "MonMate 홈으로 돌아가기",
+  "account": "계정",
+  "accountPlaceholder": "이메일 또는 주최자에게 받은 계정",
+  "password": "비밀번호",
+  "passwordPlaceholder": "비밀번호를 입력하세요",
+  "loggingIn": "로그인 중",
+  "submit": "로그인",
+  "or": "또는",
+  "googleFailed": "Google 로그인에 실패했습니다",
+  "googleFailedRetry": "Google 로그인에 실패했습니다. 다시 시도해 주세요.",
+  "firstTime": "처음 사용하시나요? 따로 가입할 필요 없이 Google로 로그인하면 계정이 자동으로 만들어집니다."
+}

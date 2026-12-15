@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getLocale, getTranslations } from "next-intl/server";
 import { BrandLogo } from "../components/BrandLogo";
 
 export const metadata: Metadata = {
@@ -7,7 +8,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const locale = await getLocale();
+  const tc = await getTranslations("common");
   return (
     <main className="min-h-dvh bg-paper text-charcoal">
       <header className="border-b border-charcoal/10 bg-paper/95">
@@ -24,6 +27,11 @@ export default function PrivacyPage() {
       <div className="mx-auto max-w-3xl px-5 py-12">
         <p className="text-sm font-bold text-orange">法律文件</p>
         <h1 className="mt-2 text-3xl font-bold">隱私權條款</h1>
+        {locale !== "zh-TW" ? (
+          <p className="mt-4 rounded-lg border border-orange/30 bg-orange/10 px-4 py-3 text-sm font-semibold text-charcoal">
+            {tc("legalZhOnly")}
+          </p>
+        ) : null}
         <p className="mt-3 text-sm text-charcoal/50">最後更新日期：2026 年 10 月 29 日</p>
 
         <div className="mt-10 grid gap-8 text-sm leading-7 text-charcoal/80">

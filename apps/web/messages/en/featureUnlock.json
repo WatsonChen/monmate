@@ -1,0 +1,9 @@
+{
+  "brandingTitle": "Branding customization",
+  "brandingDescription": "Upload your own logo, replace the cover image, and hide the MonMate marks in the footer and on the QR code. Everything works without unlocking; unlocking makes this event look entirely like your own brand.",
+  "failed": "Unlock failed. Please try again later.",
+  "locked": "Locked",
+  "unlocking": "Unlocking…",
+  "unlock": "Unlock ({cost} credits)",
+  "cancel": "Cancel"
+}

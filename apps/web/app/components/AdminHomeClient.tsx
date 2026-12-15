@@ -2,6 +2,7 @@
 
 import type { BillingStatusDTO, EventDTO } from "@monmate/types";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { CalendarPlus, ClipboardCheck, CreditCard, QrCode } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
@@ -11,6 +12,7 @@ import { LogoSpinner } from "./LogoSpinner";
 const FALLBACK_DEMO_HREF = "/event/monmate-demo/checkin";
 
 export function AdminHomeClient() {
+  const t = useTranslations("adminHome");
   const [token, setToken] = useState("");
   const [events, setEvents] = useState<EventDTO[]>([]);
   const [billing, setBilling] = useState<BillingStatusDTO | null>(null);
@@ -64,11 +66,11 @@ export function AdminHomeClient() {
           setMessage(
             eventsResponse.error?.message ??
               billingResponse.error?.message ??
-              "讀取後台資料失敗"
+              t("loadFailed")
           );
         }
       } catch {
-        setMessage("無法連線到伺服器，請稍後再試");
+        setMessage(t("networkError"));
       } finally {
         setIsLoading(false);
       }
@@ -92,7 +94,7 @@ export function AdminHomeClient() {
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <p className="text-sm font-bold text-orange">MonMate Admin</p>
-          <h1 className="text-2xl font-bold">活動報到總覽</h1>
+          <h1 className="text-2xl font-bold">{t("title")}</h1>
         </div>
         <div className="flex flex-wrap gap-2">
           <Link
@@ -100,7 +102,7 @@ export function AdminHomeClient() {
             className="flex h-11 items-center justify-center gap-2 rounded-lg bg-orange px-4 text-sm font-bold text-white"
           >
             <CalendarPlus size={18} />
-            新增活動
+            {t("addEvent")}
           </Link>
           <Link
             href={demoHref}
@@ -108,19 +110,19 @@ export function AdminHomeClient() {
             className="flex h-11 items-center justify-center gap-2 rounded-lg bg-mint px-4 text-sm font-bold text-charcoal"
           >
             <QrCode size={18} />
-            Demo 報到頁
+            {t("demoPage")}
           </Link>
         </div>
       </div>
 
       {!token ? (
         <section className="mt-5 rounded-lg border border-charcoal/10 bg-white p-5">
-          <p className="text-sm font-semibold text-charcoal/70">請先登入後台。</p>
+          <p className="text-sm font-semibold text-charcoal/70">{t("pleaseLogin")}</p>
           <Link
             href="/admin/login"
             className="mt-4 inline-flex h-11 items-center rounded-lg bg-orange px-4 text-sm font-bold text-white"
           >
-            前往登入
+            {t("goLogin")}
           </Link>
         </section>
       ) : null}
@@ -139,10 +141,10 @@ export function AdminHomeClient() {
         <>
           <div className="mt-5 grid gap-3 sm:grid-cols-4">
             {[
-              ["活動數", String(events.length), ClipboardCheck],
-              ["總報名", String(totals.attendees), QrCode],
-              ["報到紀錄", String(totals.checkIns), ClipboardCheck],
-              ["點數", String(billing?.attendeeCredits ?? 0), CreditCard]
+              [t("statEvents"), String(events.length), ClipboardCheck],
+              [t("statRegistrations"), String(totals.attendees), QrCode],
+              [t("statCheckIns"), String(totals.checkIns), ClipboardCheck],
+              [t("statCredits"), String(billing?.attendeeCredits ?? 0), CreditCard]
             ].map(([label, value, Icon]) => (
               <div key={label as string} className="rounded-lg border border-charcoal/10 bg-white p-4">
                 <div className="flex items-center justify-between gap-3">
@@ -158,7 +160,7 @@ export function AdminHomeClient() {
             <div className="grid gap-6 lg:grid-cols-[1fr_220px] lg:items-center">
               <div>
                 <h2 className="text-xl font-bold">
-                  {events[0] ? "最近活動" : "尚未建立活動"}
+                  {events[0] ? t("recentEvent") : t("noEventsYet")}
                 </h2>
                 {events[0] ? (
                   <Link
@@ -167,12 +169,12 @@ export function AdminHomeClient() {
                   >
                     <p className="text-lg font-bold">{events[0].name}</p>
                     <p className="mt-1 text-sm font-semibold text-charcoal/60">
-                      {events[0].slug} · 報名 {events[0].attendeeCount ?? 0}
+                      {events[0].slug} · {t("registrations", { count: events[0].attendeeCount ?? 0 })}
                     </p>
                   </Link>
                 ) : (
                   <p className="mt-2 max-w-2xl text-sm leading-6 text-charcoal/65">
-                    建立活動後即可匯入名單、產生報到序號與 QR Token，並在這裡查看報到狀態。
+                    {t("noEventsHint")}
                   </p>
                 )}
                 <div className="mt-5 flex flex-wrap gap-3">
@@ -181,14 +183,14 @@ export function AdminHomeClient() {
                     className="flex h-11 items-center gap-2 rounded-lg bg-mint px-4 text-sm font-bold"
                   >
                     <CalendarPlus size={18} />
-                    建立活動
+                    {t("createEvent")}
                   </Link>
                   <Link
                     href="/admin/events"
                     className="flex h-11 items-center gap-2 rounded-lg border border-charcoal/15 px-4 text-sm font-bold"
                   >
                     <ClipboardCheck size={18} />
-                    查看活動
+                    {t("viewEvents")}
                   </Link>
                 </div>
               </div>

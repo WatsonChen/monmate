@@ -1,0 +1,63 @@
+{
+  "result": {
+    "SUCCESS": "受付完了！",
+    "ALREADY_CHECKED_IN": "全員受付済みです",
+    "NOT_FOUND": "このコードは見つかりません",
+    "INVALID": "無効なコードです",
+    "NOT_STARTED": "受付はまだ開始されていません",
+    "nameWithSuffix": "{name}・末尾 …{suffix}"
+  },
+  "lookupFailed": "照会に失敗しました",
+  "checkInFailed": "受付に失敗しました",
+  "noteSaveFailed": "メモを保存できませんでした",
+  "capacity": {
+    "title": "人数枠",
+    "total": "計 <b>{count}</b> 名",
+    "arrived": "受付済み <b>{count}</b> 名",
+    "thisTime": "今回 <b>+{count}</b>",
+    "remaining": "受付可能 <b>{count}</b> 名"
+  },
+  "header": {
+    "title": "スタッフ受付",
+    "logout": "ログアウト"
+  },
+  "event": {
+    "title": "イベント",
+    "loading": "読み込み中",
+    "staffNote": "このアカウントでは、割り当てられたイベントのみ表示されます。",
+    "choose": "— イベントを選択 —",
+    "ownerNote": "ここには、あなたが作成したイベントと、スタッフとして割り当てられたイベントが表示されます。"
+  },
+  "scanner": {
+    "title": "QRスキャン",
+    "close": "オフ",
+    "open": "スキャン開始"
+  },
+  "manual": {
+    "title": "手入力／バーコードリーダー",
+    "placeholder": "受付コードを入力またはスキャン",
+    "lookup": "検索",
+    "hint": "バーコードリーダーで読み取ると自動で検索されます"
+  },
+  "preview": {
+    "found": "登録者が見つかりました",
+    "phoneSuffix": "末尾 …{suffix}",
+    "howMany": "今回は何名受付しますか？",
+    "countPeople": "{count} 名"
+  },
+  "note": {
+    "label": "メモ",
+    "staffLabel": "スタッフメモ",
+    "placeholder": "メモを入力（全スタッフに表示されます）…",
+    "saving": "保存中",
+    "saved": "✓ 保存済み",
+    "save": "メモを保存"
+  },
+  "actions": {
+    "cancel": "キャンセル",
+    "processing": "処理中",
+    "confirm": "{count} 名を受付する"
+  },
+  "fieldSeparator": "：",
+  "backToDashboard": "管理画面に戻る"
+}

@@ -1,0 +1,23 @@
+{
+  "loadFailed": "Failed to load events",
+  "chooseFirst": "Please choose an event first",
+  "created": "Notification task created",
+  "createFailed": "Failed to create the notification task",
+  "eyebrow": "Send information",
+  "title": "Pre-event info and check-in links",
+  "task": {
+    "title": "Notification task",
+    "desc": "Send pre-event information to every registrant who has an email"
+  },
+  "event": "Event",
+  "placeholder": "Enter the pre-event information",
+  "creating": "Creating...",
+  "create": "Create send task",
+  "confirm": {
+    "title": "Create the send task?",
+    "body": "It will be sent to everyone registered for \"{name}\" who has an email. This can't be undone.",
+    "thisEvent": "this event",
+    "cancel": "Cancel",
+    "send": "Confirm and send"
+  }
+}

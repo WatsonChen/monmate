@@ -1,0 +1,22 @@
+{
+  "statusSuccess": "체크인 완료!",
+  "statusAlready": "이미 체크인하셨습니다",
+  "statusNotFound": "등록 정보를 찾을 수 없습니다",
+  "statusInvalid": "유효하지 않은 번호입니다",
+  "statusNotStarted": "아직 체크인이 시작되지 않았습니다",
+  "errFailed": "체크인에 실패했습니다",
+  "errNetwork": "체크인 서비스에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.",
+  "badge": "셀프 체크인",
+  "defaultEventName": "MonMate 행사",
+  "welcome": "{name}님, 환영합니다 🎉",
+  "checkInCountDone": "{count}번째 체크인 완료",
+  "continue": "계속 체크인",
+  "back": "돌아가기",
+  "eventLabel": "행사",
+  "phoneLabel": "휴대전화 번호 입력",
+  "phoneHint": "등록할 때 입력한 휴대전화 번호를 입력하면 체크인이 완료됩니다",
+  "processing": "처리 중",
+  "confirm": "체크인",
+  "overCapacity": "체크인 인원을 초과했습니다",
+  "opensAt": "체크인은 {time}에 시작됩니다. 그때 다시 시도해 주세요."
+}

@@ -1,6 +1,9 @@
+import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { htmlLang, type Locale } from "../../i18n/config";
 import { BrandLogo } from "./BrandLogo";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.monmate.tw").replace(
   /\/$/,
@@ -41,12 +44,16 @@ export function faqJsonLd(items: [string, string][]) {
 import { contentDate, contentDates, formatContentDate } from "../lib/content-dates";
 
 export function pageJsonLd({
+  locale,
+  siteName,
   path,
   name,
   description,
   crumbs,
   faq,
 }: {
+  locale: Locale;
+  siteName: string;
   path: string;
   name: string;
   description: string;
@@ -62,9 +69,9 @@ export function pageJsonLd({
         url: `${siteUrl}${path}`,
         name,
         description,
-        inLanguage: "zh-Hant-TW",
+        inLanguage: locale === "zh-TW" ? "zh-Hant-TW" : htmlLang[locale],
         ...(contentDate(path) ? { dateModified: contentDate(path) } : {}),
-        isPartOf: { "@type": "WebSite", url: siteUrl, name: "MonMate 活動報到系統" },
+        isPartOf: { "@type": "WebSite", url: siteUrl, name: siteName },
         breadcrumb: { "@id": `${siteUrl}${path}#breadcrumb` },
       },
       { ...breadcrumbJsonLd(crumbs), "@id": `${siteUrl}${path}#breadcrumb` },
@@ -73,11 +80,12 @@ export function pageJsonLd({
   };
 }
 
-export function Breadcrumb({ crumbs }: { crumbs: Crumb[] }) {
+export async function Breadcrumb({ crumbs }: { crumbs: Crumb[] }) {
+  const t = await getTranslations("common");
   const updated = contentDates[crumbs[crumbs.length - 1]?.href ?? ""];
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-    <nav aria-label="麵包屑" className="text-xs font-semibold text-charcoal/55">
+    <nav aria-label={t("breadcrumb")} className="text-xs font-semibold text-charcoal/55">
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
         {crumbs.map((c, i) => (
           <li key={c.href} className="flex items-center gap-2">
@@ -99,20 +107,23 @@ export function Breadcrumb({ crumbs }: { crumbs: Crumb[] }) {
     </nav>
     {updated ? (
       <p className="text-xs text-charcoal/50">
-        最後更新：<time dateTime={updated}>{formatContentDate(updated)}</time>
+        {t.rich("lastUpdated", {
+          date: formatContentDate(updated),
+          time: (chunks) => <time dateTime={updated}>{chunks}</time>,
+        })}
       </p>
     ) : null}
     </div>
   );
 }
 
-const headerLinks = [
-  { label: "價格說明", href: "/pricing" },
-  { label: "使用指南", href: "/guides" },
-  { label: "客戶案例", href: "/cases/elementary-school" },
-];
-
-export function SiteHeader() {
+export async function SiteHeader() {
+  const t = await getTranslations("common");
+  const headerLinks = [
+    { label: t("nav.pricing"), href: "/pricing" },
+    { label: t("nav.guides"), href: "/guides" },
+    { label: t("nav.cases"), href: "/cases/elementary-school" },
+  ];
   return (
     <header className="sticky top-0 z-20 border-b border-charcoal/10 bg-paper/95 backdrop-blur">
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
@@ -131,17 +142,18 @@ export function SiteHeader() {
           ))}
         </div>
         <div className="flex items-center gap-2">
+          <LanguageSwitcher className="hidden sm:inline-flex" />
           <Link
             href="/admin/login"
             className="hidden h-10 items-center rounded-full border border-charcoal/15 px-4 text-sm font-semibold sm:flex"
           >
-            登入
+            {t("nav.login")}
           </Link>
           <Link
             href="/admin/login"
             className="flex h-10 items-center rounded-full bg-orange px-4 text-sm font-semibold text-white"
           >
-            建立活動
+            {t("nav.createEvent")}
           </Link>
         </div>
       </nav>
@@ -149,20 +161,21 @@ export function SiteHeader() {
   );
 }
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const t = await getTranslations("common");
   const links = [
-    { label: "首頁", href: "/" },
-    { label: "價格說明", href: "/pricing" },
-    { label: "客戶案例", href: "/cases/elementary-school" },
-    { label: "學校活動", href: "/scenarios/school" },
-    { label: "講座、課程簽到", href: "/scenarios/seminar" },
-    { label: "Excel 名單報到", href: "/scenarios/excel-list" },
-    { label: "品牌活動、展會", href: "/scenarios/brand-event" },
-    { label: "社群聚會", href: "/scenarios/community" },
-    { label: "使用指南", href: "/guides" },
-    { label: "關於 MonMate", href: "/about" },
-    { label: "隱私權條款", href: "/privacy" },
-    { label: "退款條款", href: "/refund" },
+    { label: t("footer.home"), href: "/" },
+    { label: t("footer.pricing"), href: "/pricing" },
+    { label: t("footer.cases"), href: "/cases/elementary-school" },
+    { label: t("footer.school"), href: "/scenarios/school" },
+    { label: t("footer.seminar"), href: "/scenarios/seminar" },
+    { label: t("footer.excelList"), href: "/scenarios/excel-list" },
+    { label: t("footer.brandEvent"), href: "/scenarios/brand-event" },
+    { label: t("footer.community"), href: "/scenarios/community" },
+    { label: t("footer.guides"), href: "/guides" },
+    { label: t("footer.about"), href: "/about" },
+    { label: t("footer.privacy"), href: "/privacy" },
+    { label: t("footer.refund"), href: "/refund" },
   ];
   return (
     <footer className="border-t border-charcoal/10 bg-white">
@@ -174,19 +187,23 @@ export function SiteFooter() {
             </Link>
           ))}
         </div>
-        <p className="mt-5 text-xs font-semibold text-charcoal/50">© 2026 MonMate. All rights reserved.</p>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xs font-semibold text-charcoal/50">© 2026 MonMate. All rights reserved.</p>
+          <LanguageSwitcher />
+        </div>
       </div>
     </footer>
   );
 }
 
-export function CtaButton({ children = "免費建立測試活動" }: { children?: ReactNode }) {
+export async function CtaButton({ children }: { children?: ReactNode }) {
+  const t = await getTranslations("common");
   return (
     <Link
       href="/admin/login"
       className="inline-flex h-12 items-center rounded-full bg-orange px-6 text-sm font-semibold text-white shadow-soft"
     >
-      {children}
+      {children ?? t("cta.freeTest")}
     </Link>
   );
 }

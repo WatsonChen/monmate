@@ -1,0 +1,21 @@
+{
+  "statusEnded": "已結束",
+  "statusOngoing": "進行中",
+  "statusOpen": "報名中",
+  "statusNotOpen": "尚未開放",
+  "loadFailed": "讀取活動失敗",
+  "networkError": "無法連線到伺服器，請稍後再試",
+  "kicker": "活動列表",
+  "title": "管理活動與報到連結",
+  "addEvent": "新增活動",
+  "pleaseLogin": "請先登入後台。",
+  "goLogin": "前往登入",
+  "tableTitle": "活動資料",
+  "searchPlaceholder": "搜尋活動名稱 / slug",
+  "colEvent": "活動",
+  "colStart": "開始",
+  "colRegistrations": "報名",
+  "colCheckIns": "報到紀錄",
+  "colStatus": "狀態",
+  "empty": "目前沒有活動資料"
+}

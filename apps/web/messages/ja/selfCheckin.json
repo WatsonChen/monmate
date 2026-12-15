@@ -1,0 +1,22 @@
+{
+  "statusSuccess": "受付が完了しました！",
+  "statusAlready": "すでに受付済みです",
+  "statusNotFound": "登録情報が見つかりません",
+  "statusInvalid": "番号が無効です",
+  "statusNotStarted": "まだ受付が始まっていません",
+  "errFailed": "受付に失敗しました",
+  "errNetwork": "受付サービスに接続できません。しばらくしてからもう一度お試しください。",
+  "badge": "セルフ受付",
+  "defaultEventName": "MonMate イベント",
+  "welcome": "{name} さん、ようこそ 🎉",
+  "checkInCountDone": "{count} 回目の受付が完了しました",
+  "continue": "続けて受付する",
+  "back": "戻る",
+  "eventLabel": "イベント",
+  "phoneLabel": "携帯電話番号を入力",
+  "phoneHint": "登録時に入力した携帯電話番号を入力すると受付が完了します",
+  "processing": "処理中",
+  "confirm": "受付する",
+  "overCapacity": "受付可能人数を超えています",
+  "opensAt": "受付は {time} に開始します。その時間になってからお試しください。"
+}

@@ -2,12 +2,17 @@
 
 import { ChevronDown, Calculator } from "lucide-react";
 import { useState } from "react";
-import { BRANDING_CREDITS, cheapestPlan, describePlan, type PricingTier } from "../lib/pricing";
-import { SIGNUP_BONUS_EXAMPLE_NOTE } from "../lib/signup-bonus";
+import { useLocale, useTranslations } from "next-intl";
+import { BRANDING_CREDITS, cheapestPlan, describePlan, formatTwd, type PricingTier } from "../lib/pricing";
+import { signupBonusCopy } from "../lib/signup-bonus";
 
 const MAX_HEADCOUNT = 100000;
 
 export function CreditEstimator({ tiers }: { tiers: PricingTier[] }) {
+  const t = useTranslations("pricing");
+  const tc = useTranslations("common");
+  const locale = useLocale();
+  const bold = (c: React.ReactNode) => <span className="font-bold">{c}</span>;
   const [isOpen, setIsOpen] = useState(false);
   const [headcount, setHeadcount] = useState("100");
   const [branding, setBranding] = useState(false);
@@ -28,7 +33,7 @@ export function CreditEstimator({ tiers }: { tiers: PricingTier[] }) {
       >
         <span className="flex items-center gap-2">
           <Calculator size={18} className="shrink-0 text-orange" />
-          <span className="text-base font-bold">預算試算：一場活動要多少點？</span>
+          <span className="text-base font-bold">{t("estimator.toggle")}</span>
         </span>
         <ChevronDown
           size={18}
@@ -44,11 +49,11 @@ export function CreditEstimator({ tiers }: { tiers: PricingTier[] }) {
         <div className="overflow-hidden">
           <div className="px-5 pb-5">
             <p className="text-xs leading-5 text-charcoal/60">
-              每人 1 點，報名者與攜伴分別計算（1 位報名者帶 2 位同伴 = 3 點）；依新增或匯入的報名人數計算，不是當天實際到場人數。建立活動免費，人數上限只是容量設定、不會扣點。{SIGNUP_BONUS_EXAMPLE_NOTE}
+              {t("estimator.intro", { bonus: signupBonusCopy(tc).exampleNote })}
             </p>
             <div className="mt-4 flex flex-wrap items-end gap-4">
               <label className="block">
-                <span className="text-sm font-semibold">預計報名／匯入人數（含攜伴）</span>
+                <span className="text-sm font-semibold">{t("estimator.headcount")}</span>
                 <input
                   type="number"
                   inputMode="numeric"
@@ -66,7 +71,7 @@ export function CreditEstimator({ tiers }: { tiers: PricingTier[] }) {
                   onChange={(e) => setBranding(e.target.checked)}
                   className="h-4 w-4 accent-orange"
                 />
-                解鎖品牌客製化（每場 {BRANDING_CREDITS} 點，選用）
+                {t("estimator.branding", { credits: BRANDING_CREDITS })}
               </label>
             </div>
 
@@ -75,25 +80,23 @@ export function CreditEstimator({ tiers }: { tiers: PricingTier[] }) {
                 <>
                   <p>
                     {branding ? (
-                      <>
-                        報名扣點 <span className="font-bold">{people}</span> 點 ＋ 品牌客製化{" "}
-                        <span className="font-bold">{brandingCost}</span> 點 ＝{" "}
-                      </>
+                      <>{t.rich("estimator.breakdown", { people, branding: brandingCost, b: bold })}</>
                     ) : null}
-                    共需 <span className="font-bold text-orange">{needed}</span> 點
+                    {t.rich("estimator.needed", { count: needed, b: (c) => <span className="font-bold text-orange">{c}</span> })}
                   </p>
                   <p className="mt-2 text-charcoal/70">
-                    最划算的購買方式：{describePlan(plan.counts, tiers)}，約{" "}
-                    <span className="font-bold text-charcoal">
-                      NT$ {plan.total.toLocaleString()}
-                    </span>
+                    {t.rich("estimator.best", {
+                      plan: describePlan(plan.counts, tc, tiers),
+                      total: formatTwd(plan.total, locale),
+                      b: (c) => <span className="font-bold text-charcoal">{c}</span>,
+                    })}
                   </p>
                   <p className="mt-1 text-xs text-charcoal/50">
-                    點數可跨活動使用，用不完會保留在帳號中。
+                    {t("estimator.keep")}
                   </p>
                 </>
               ) : (
-                <p className="text-charcoal/60">輸入預計人數，即可看到需要多少點與預估費用。</p>
+                <p className="text-charcoal/60">{t("estimator.empty")}</p>
               )}
             </div>
           </div>

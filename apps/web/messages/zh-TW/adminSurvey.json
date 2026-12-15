@@ -1,0 +1,32 @@
+{
+  "loadFailed": "載入問卷失敗",
+  "saved": "已儲存",
+  "saveFailed": "儲存失敗",
+  "sendFailed": "發送失敗",
+  "sentTo": "問卷已發送給 {count} 位已報到的參與者",
+  "eyebrow": "活動問卷",
+  "title": "問卷管理",
+  "chooseEvent": "選擇活動",
+  "pleaseChoose": "— 請選擇 —",
+  "emptyHint": "請先選擇活動，系統將自動載入或建立問卷",
+  "surveyTitle": "問卷標題",
+  "questionN": "問題 {n}",
+  "type": {
+    "text": "開放式文字",
+    "rating": "1-5 分評分",
+    "choice": "單選題"
+  },
+  "addQuestion": "新增問題",
+  "saving": "儲存中",
+  "save": "儲存問卷",
+  "sendManual": "手動發送問卷",
+  "autoSend": "活動結束後 3 小時自動發送（約 {hours} 小時後）",
+  "lastSent": "最後發送：{date}",
+  "confirm": {
+    "title": "確認發送問卷？",
+    "body": "將發送給所有已報到的參與者，此操作無法撤銷。",
+    "cancel": "取消",
+    "sending": "發送中",
+    "send": "確認發送"
+  }
+}

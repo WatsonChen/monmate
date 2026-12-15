@@ -1,0 +1,16 @@
+{
+  "siteName": "MonMate 活動報到系統",
+  "title": "MonMate 活動報到系統｜QR Code 報到、線上報名、名單管理",
+  "titleTemplate": "%s｜MonMate 活動報到系統",
+  "description": "MonMate 活動報到系統是結合線上報名與 QR Code 簽到的活動報到平台：建立活動、開放線上報名或匯入名單，現場用手機掃 QR Code、輸入序號或查電話即可報到，並提供報到率數據、報表匯出與問卷。講座、課程、品牌活動、展會都適用。",
+  "keywords": [
+    "MonMate",
+    "活動報到系統",
+    "QR Code 報到",
+    "線上報名系統",
+    "活動報名",
+    "報到名單管理",
+    "講座報到",
+    "展會報到"
+  ]
+}

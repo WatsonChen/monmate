@@ -1,6 +1,7 @@
 "use client";
 
 import { Send } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 type Props = {
   /** 要分享的完整網址 */
@@ -17,7 +18,9 @@ const defaultClass =
   "inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#06C755] px-4 text-sm font-bold text-white hover:brightness-95";
 
 /** 開啟 LINE 的分享畫面：手機直接叫出 LINE App，電腦開 LINE 官方分享頁。 */
-export function ShareToLine({ url, text, label = "分享到 LINE", className, iconOnly }: Props) {
+export function ShareToLine({ url, text, label, className, iconOnly }: Props) {
+  const t = useTranslations("common");
+  label ??= t("shareToLine");
   function share() {
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     const target = isMobile

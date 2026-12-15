@@ -2,10 +2,12 @@
 
 import type { EventDTO } from "@monmate/types";
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { apiFetch } from "../lib/api";
 import { ImportWizard } from "./ImportWizard";
 
 export function AdminImportClient() {
+  const t = useTranslations("importWizard");
   const [token, setToken] = useState("");
   const [events, setEvents] = useState<EventDTO[]>([]);
   const [eventId, setEventId] = useState("");
@@ -20,7 +22,7 @@ export function AdminImportClient() {
     async function loadEvents() {
       const response = await apiFetch<EventDTO[]>("/events", { token });
       if (!response.success || !response.data) {
-        setMessage(response.error?.message ?? "讀取活動失敗");
+        setMessage(response.error?.message ?? t("page.loadFailed"));
         return;
       }
       setEvents(response.data);
@@ -32,8 +34,8 @@ export function AdminImportClient() {
   return (
     <>
       <div>
-        <p className="text-sm font-bold text-orange">匯入名單</p>
-        <h1 className="text-2xl font-bold">上傳報名名單</h1>
+        <p className="text-sm font-bold text-orange">{t("page.eyebrow")}</p>
+        <h1 className="text-2xl font-bold">{t("page.title")}</h1>
       </div>
 
       {message ? (
@@ -44,7 +46,7 @@ export function AdminImportClient() {
 
       <section className="mt-5 rounded-lg border border-charcoal/10 bg-white p-5">
         <label className="block text-sm font-semibold sm:max-w-sm">
-          活動
+          {t("page.event")}
           <select
             value={eventId}
             onChange={(event) => setEventId(event.target.value)}

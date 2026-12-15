@@ -1,0 +1,19 @@
+{
+  "navOverview": "Overview",
+  "navEvents": "Events",
+  "navSurvey": "Surveys",
+  "navAnalytics": "Analytics",
+  "navExport": "Export reports",
+  "credits": "Credits",
+  "creditsHint": "Each registrant uses 1 credit",
+  "topUp": "Top up / buy credits",
+  "logout": "Log out",
+  "logoutAll": "Log out of all devices",
+  "logoutAllConfirm": "Log out of all devices? Every signed-in device, including this one, will need to log in again.",
+  "logoutAllFailed": "Couldn't log out of all devices. Please try again later.",
+  "lowBalance": "Your credit balance is <strong>{credits}</strong>. You're using a temporary allowance (it can go as low as {floor}).",
+  "lowBalanceUsedUp": "The temporary allowance is used up. Top up to add more registrants.",
+  "lowBalanceAdvice": "We recommend topping up so your next add or import isn't blocked.",
+  "goTopUp": "Go to top-up",
+  "dismissReminder": "Dismiss reminder"
+}

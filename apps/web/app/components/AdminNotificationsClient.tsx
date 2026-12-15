@@ -4,8 +4,10 @@ import type { EventDTO } from "@monmate/types";
 import { Send } from "lucide-react";
 import { useEffect, useState } from "react";
 import { apiFetch } from "../lib/api";
+import { useTranslations } from "next-intl";
 
 export function AdminNotificationsClient() {
+  const t = useTranslations("adminNotifications");
   const [token, setToken] = useState("");
   const [events, setEvents] = useState<EventDTO[]>([]);
   const [eventId, setEventId] = useState("");
@@ -27,7 +29,7 @@ export function AdminNotificationsClient() {
       const response = await apiFetch<EventDTO[]>("/events", { token });
 
       if (!response.success || !response.data) {
-        setMessage(response.error?.message ?? "讀取活動失敗");
+        setMessage(response.error?.message ?? t("loadFailed"));
         return;
       }
 
@@ -36,11 +38,11 @@ export function AdminNotificationsClient() {
     }
 
     void loadEvents();
-  }, [token]);
+  }, [token, t]);
 
   async function submit() {
     if (!eventId) {
-      setMessage("請先選擇活動");
+      setMessage(t("chooseFirst"));
       return;
     }
 
@@ -60,8 +62,8 @@ export function AdminNotificationsClient() {
     setConfirmSubmit(false);
     setMessage(
       response.success
-        ? response.data?.message ?? "已建立通知任務"
-        : response.error?.message ?? "建立通知任務失敗"
+        ? response.data?.message ?? t("created")
+        : response.error?.message ?? t("createFailed")
     );
   }
 
@@ -70,8 +72,8 @@ export function AdminNotificationsClient() {
   return (
     <>
       <div>
-        <p className="text-sm font-bold text-orange">寄送資訊</p>
-        <h1 className="text-2xl font-bold">行前說明與報到連結</h1>
+        <p className="text-sm font-bold text-orange">{t("eyebrow")}</p>
+        <h1 className="text-2xl font-bold">{t("title")}</h1>
       </div>
 
       {message ? (
@@ -86,13 +88,13 @@ export function AdminNotificationsClient() {
             <Send size={20} />
           </span>
           <div>
-            <h2 className="text-lg font-bold">通知任務</h2>
-            <p className="text-sm text-charcoal/60">寄送行前說明至所有有 Email 的報名者</p>
+            <h2 className="text-lg font-bold">{t("task.title")}</h2>
+            <p className="text-sm text-charcoal/60">{t("task.desc")}</p>
           </div>
         </div>
 
         <label className="mt-5 block text-sm font-semibold">
-          活動
+          {t("event")}
           <select
             value={eventId}
             onChange={(event) => setEventId(event.target.value)}
@@ -109,7 +111,7 @@ export function AdminNotificationsClient() {
           value={content}
           onChange={(event) => setContent(event.target.value)}
           className="mt-5 min-h-40 w-full rounded-lg border border-charcoal/15 bg-paper p-3 text-sm outline-none focus:border-mint"
-          placeholder="輸入行前說明內容"
+          placeholder={t("placeholder")}
         />
         <button
           type="button"
@@ -118,23 +120,23 @@ export function AdminNotificationsClient() {
           className="mt-4 flex h-11 items-center gap-2 rounded-lg bg-orange px-4 text-sm font-bold text-white disabled:cursor-not-allowed disabled:bg-charcoal/25"
         >
           <Send size={18} />
-          {isSubmitting ? "建立中..." : "建立寄送任務"}
+          {isSubmitting ? t("creating") : t("create")}
         </button>
       </section>
 
       {confirmSubmit && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-charcoal/30 p-6">
           <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
-            <h2 className="text-lg font-bold">確認建立寄送任務？</h2>
+            <h2 className="text-lg font-bold">{t("confirm.title")}</h2>
             <p className="mt-2 text-sm text-charcoal/70">
-              將寄送給「{selectedEvent?.name ?? "此活動"}」所有有 Email 的報名者，此操作無法撤銷。
+              {t("confirm.body", { name: selectedEvent?.name ?? t("confirm.thisEvent") })}
             </p>
             <div className="mt-5 flex gap-2">
               <button type="button" onClick={() => setConfirmSubmit(false)}
-                className="flex-1 rounded-lg border border-charcoal/15 py-2.5 text-sm font-semibold">取消</button>
+                className="flex-1 rounded-lg border border-charcoal/15 py-2.5 text-sm font-semibold">{t("confirm.cancel")}</button>
               <button type="button" disabled={isSubmitting} onClick={submit}
                 className="flex-1 rounded-lg bg-orange py-2.5 text-sm font-bold text-white disabled:opacity-40">
-                {isSubmitting ? "建立中..." : "確認寄送"}
+                {isSubmitting ? t("creating") : t("confirm.send")}
               </button>
             </div>
           </div>

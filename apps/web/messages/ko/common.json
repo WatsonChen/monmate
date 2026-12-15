@@ -1,0 +1,71 @@
+{
+  "language": "언어",
+  "shareToLine": "LINE으로 공유",
+  "siteName": "MonMate 행사 체크인 시스템",
+  "people": "{count}명",
+  "credits": "{count} 포인트",
+  "close": "닫기",
+  "cancel": "취소",
+  "confirm": "확인",
+  "save": "저장",
+  "delete": "삭제",
+  "edit": "편집",
+  "back": "뒤로",
+  "loading": "불러오는 중…",
+  "copy": "복사",
+  "copied": "복사됨",
+  "networkError": "연결할 수 없습니다. 잠시 후 다시 시도해 주세요.",
+  "nav": {
+    "pricing": "요금 안내",
+    "guides": "이용 가이드",
+    "cases": "고객 사례",
+    "login": "로그인",
+    "createEvent": "행사 만들기"
+  },
+  "footer": {
+    "home": "홈",
+    "pricing": "요금 안내",
+    "cases": "고객 사례",
+    "school": "학교 행사",
+    "seminar": "강연·강좌 체크인",
+    "excelList": "Excel 명단 체크인",
+    "brandEvent": "브랜드 행사·박람회",
+    "community": "커뮤니티 모임",
+    "guides": "이용 가이드",
+    "about": "MonMate 소개",
+    "privacy": "개인정보 처리방침",
+    "refund": "환불 약관"
+  },
+  "breadcrumb": "탐색 경로",
+  "lastUpdated": "최종 업데이트: <time>{date}</time>",
+  "cta": {
+    "freeTest": "무료로 테스트 행사 만들기"
+  },
+  "plan": {
+    "item": "{credits} 포인트 × {count}",
+    "join": ", "
+  },
+  "tierFit": {
+    "c199": "소규모 강연에 추천",
+    "c599": "브랜드 행사에서 인기",
+    "c999": "대규모 박람회에 적합"
+  },
+  "signupBonus": {
+    "headline": "가입하면 {credits}포인트 증정, 첫 행사는 {credits}명까지 무료",
+    "rules": "가입 보너스는 계정당 한 번 지급됩니다. 구매한 포인트와 동일하게 여러 행사에서 사용할 수 있고 만료 기한이 없습니다. 등록자 1명당 1포인트이며, 동반 인원은 별도로 계산됩니다.",
+    "exampleNote": "위 금액은 계정 잔액이 없는 경우 기준입니다. 신규 계정의 {credits}포인트를 먼저 사용하고, 부족한 만큼만 요금제를 구매하면 됩니다."
+  },
+  "refund": {
+    "summaryTitle": "구매 전에 아래 내용을 확인해 주세요",
+    "summary": [
+      "결제가 완료된 후 7일 이내이고 계정에 포인트 차감 내역이 없는 경우 전액 환불을 신청할 수 있습니다.",
+      "포인트를 등록, 명단 가져오기, 기능 잠금 해제에 사용하면 서비스가 제공된 것으로 간주되어 환불되지 않으며 7일 청약철회권도 적용되지 않습니다.",
+      "참석자가 불참하거나 등록을 취소하거나 동반 인원을 줄이거나, 명단이나 행사를 삭제하더라도 이미 차감된 포인트는 환불되지 않습니다."
+    ],
+    "agreePrefix": "저는",
+    "agreeLink": "「환불 약관」",
+    "agreeSuffix": "을 읽었으며 위 설명을 이해하고 동의합니다.",
+    "zhOnlyNote": "환불 약관은 번체 중국어 버전이 기준이며, 위 요약은 참고용입니다."
+  },
+  "legalZhOnly": "이 페이지는 현재 번체 중국어로만 제공되며, 내용은 번체 중국어 버전을 기준으로 합니다."
+}

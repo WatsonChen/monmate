@@ -1,3 +1,5 @@
+import { useLocale, useTranslations } from "next-intl";
+
 export type Analytics = {
   eventId: string;
   eventName: string;
@@ -14,14 +16,8 @@ export type Analytics = {
   customFieldBreakdown: Record<string, { label: string; counts: Record<string, number> }>;
 };
 
-const GENDER_LABELS: Record<string, string> = { M: "男", F: "女", OTHER: "其他" };
 const GENDER_COLORS: Record<string, string> = { M: "#8EE6C1", F: "#FF7231", OTHER: "#9CA39E" };
 
-const CHECK_IN_METHOD_LABELS: Record<string, string> = {
-  QR_CODE: "QR Code",
-  MANUAL_CODE: "序號",
-  PHONE: "電話"
-};
 const CHECK_IN_METHOD_COLORS: Record<string, string> = {
   QR_CODE: "#8EE6C1",
   MANUAL_CODE: "#FF7231",
@@ -93,22 +89,33 @@ function DonutChart({
   );
 }
 
+// The API returns the two open-ended age buckets as Traditional Chinese strings.
+const AGE_UNDER_18 = "18歲以下";
+const AGE_OVER_50 = "50歲以上";
+
 export function AnalyticsReport({ analytics }: { analytics: Analytics }) {
+  const t = useTranslations("adminAnalytics");
+  const locale = useLocale();
+  const ageLabel = (group: string) =>
+    group === AGE_UNDER_18 ? t("age.under18") : group === AGE_OVER_50 ? t("age.over50") : group;
+  const genderLabel = (g: string) => (g === "M" || g === "F" || g === "OTHER" ? t(`gender.${g}`) : g);
+  const methodLabel = (m: string) =>
+    m === "QR_CODE" || m === "MANUAL_CODE" || m === "PHONE" ? t(`method.${m}`) : m;
   return (
     <div className="space-y-5">
       <div className="mb-2 hidden print:block">
         <h2 className="text-xl font-bold">{analytics.eventName}</h2>
         <p className="text-xs text-charcoal/60">
-          活動數據摘要報告 · 產生於 {new Date().toLocaleString("zh-TW")}
+          {t("report.title", { date: new Date().toLocaleString(locale) })}
         </p>
       </div>
 
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         {[
-          { label: "報名（組）", value: analytics.total },
-          { label: "報名總人數", value: analytics.totalRegistered },
-          { label: "實際報到人數", value: analytics.totalCheckedInCount },
-          { label: "報到率", value: `${analytics.checkInRate}%` }
+          { label: t("report.registeredGroups"), value: analytics.total },
+          { label: t("report.registeredPeople"), value: analytics.totalRegistered },
+          { label: t("report.checkedInPeople"), value: analytics.totalCheckedInCount },
+          { label: t("report.rate"), value: `${analytics.checkInRate}%` }
         ].map((item) => (
           <div key={item.label} className="rounded-lg border border-charcoal/10 bg-white p-4 text-center print:break-inside-avoid">
             <p className="text-2xl font-bold">{item.value}</p>
@@ -123,7 +130,7 @@ export function AnalyticsReport({ analytics }: { analytics: Analytics }) {
           const genderTotal = genderEntries.reduce((sum, [, c]) => sum + c, 0);
           return (
             <div className="rounded-lg border border-charcoal/10 bg-white p-5 print:break-inside-avoid">
-              <h2 className="mb-3 text-sm font-bold">性別分佈</h2>
+              <h2 className="mb-3 text-sm font-bold">{t("report.gender")}</h2>
               <div className="mx-auto flex max-w-xs items-center gap-6">
                 <DonutChart
                   data={genderEntries.map(([g, count]) => ({
@@ -139,7 +146,7 @@ export function AnalyticsReport({ analytics }: { analytics: Analytics }) {
                         className="h-2.5 w-2.5 shrink-0 rounded-full"
                         style={{ backgroundColor: GENDER_COLORS[g] ?? "#9CA39E" }}
                       />
-                      <span className="flex-1 font-semibold">{GENDER_LABELS[g] ?? g}</span>
+                      <span className="flex-1 font-semibold">{genderLabel(g)}</span>
                       <span className="text-charcoal/60">{count}</span>
                       <span className="w-10 text-right text-xs text-charcoal/40">
                         {genderTotal > 0 ? Math.round((count / genderTotal) * 100) : 0}%
@@ -157,7 +164,7 @@ export function AnalyticsReport({ analytics }: { analytics: Analytics }) {
           const methodTotal = methodEntries.reduce((sum, [, c]) => sum + c, 0);
           return (
             <div className="rounded-lg border border-charcoal/10 bg-white p-5 print:break-inside-avoid">
-              <h2 className="mb-3 text-sm font-bold">報到方式分佈</h2>
+              <h2 className="mb-3 text-sm font-bold">{t("report.method")}</h2>
               <div className="mx-auto flex max-w-xs items-center gap-6">
                 <DonutChart
                   data={methodEntries.map(([m, count]) => ({
@@ -173,7 +180,7 @@ export function AnalyticsReport({ analytics }: { analytics: Analytics }) {
                         className="h-2.5 w-2.5 shrink-0 rounded-full"
                         style={{ backgroundColor: CHECK_IN_METHOD_COLORS[m] ?? "#9CA39E" }}
                       />
-                      <span className="flex-1 font-semibold">{CHECK_IN_METHOD_LABELS[m] ?? m}</span>
+                      <span className="flex-1 font-semibold">{methodLabel(m)}</span>
                       <span className="text-charcoal/60">{count}</span>
                       <span className="w-10 text-right text-xs text-charcoal/40">
                         {methodTotal > 0 ? Math.round((count / methodTotal) * 100) : 0}%
@@ -189,11 +196,11 @@ export function AnalyticsReport({ analytics }: { analytics: Analytics }) {
 
       {Object.keys(analytics.ageGroups).length > 0 && (
         <div className="rounded-lg border border-charcoal/10 bg-white p-5 print:break-inside-avoid">
-          <h2 className="mb-3 text-sm font-bold">年齡分佈</h2>
+          <h2 className="mb-3 text-sm font-bold">{t("report.age")}</h2>
           <div className="space-y-2">
             {sortAgeGroupEntries(Object.entries(analytics.ageGroups)).map(([group, count]) => (
               <div key={group} className="flex items-center gap-3">
-                <span className="w-20 text-xs text-charcoal/60">{group}</span>
+                <span className="w-20 text-xs text-charcoal/60">{ageLabel(group)}</span>
                 <div className="flex-1 rounded-full bg-charcoal/10 h-5">
                   <div
                     className="h-5 rounded-full bg-orange"
@@ -274,7 +281,7 @@ export function AnalyticsReport({ analytics }: { analytics: Analytics }) {
 
         return (
           <div className="rounded-lg border border-charcoal/10 bg-white p-5 print:break-inside-avoid">
-            <h2 className="mb-3 text-sm font-bold">報到時間分佈</h2>
+            <h2 className="mb-3 text-sm font-bold">{t("report.time")}</h2>
             <div className="space-y-2">
               {hoursInRange.map((h) => {
                 const count = analytics.checkInByHour[h] ?? 0;
