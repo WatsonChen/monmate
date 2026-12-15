@@ -22,6 +22,7 @@ import {
   Users,
 } from "lucide-react";
 import { BrandLogo } from "./components/BrandLogo";
+import { ContactLine } from "./components/SiteChrome";
 import { CreditEstimator } from "./components/CreditEstimator";
 import { DemoVideoTrigger } from "./components/DemoVideoTrigger";
 import { FaqAccordion } from "./components/FaqAccordion";
@@ -883,7 +884,10 @@ export default function HomePage() {
         </div>
         <div className="border-t border-charcoal/10 px-5 py-4">
           <div className="mx-auto flex max-w-6xl flex-col gap-2 text-xs font-semibold text-charcoal/50 sm:flex-row sm:items-center sm:justify-between">
-            <p>© 2026 MonMate. All rights reserved.</p>
+            <div className="flex flex-col gap-1">
+              <ContactLine />
+              <p>© 2026 MonMate. All rights reserved.</p>
+            </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <Link href="/privacy" className="hover:text-charcoal">
                 隱私權條款

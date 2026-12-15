@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { CONTACT_EMAIL } from "../lib/site-content";
 import { BrandLogo } from "./BrandLogo";
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.monmate.tw").replace(
@@ -149,6 +150,18 @@ export function SiteHeader() {
   );
 }
 
+/** 頁尾的聯絡信箱，首頁與其他公開頁共用 */
+export function ContactLine({ className = "" }: { className?: string }) {
+  return (
+    <p className={className}>
+      聯絡我們：
+      <a href={`mailto:${CONTACT_EMAIL}`} className="underline-offset-2 hover:text-charcoal hover:underline">
+        {CONTACT_EMAIL}
+      </a>
+    </p>
+  );
+}
+
 export function SiteFooter() {
   const links = [
     { label: "首頁", href: "/" },
@@ -174,7 +187,8 @@ export function SiteFooter() {
             </Link>
           ))}
         </div>
-        <p className="mt-5 text-xs font-semibold text-charcoal/50">© 2026 MonMate. All rights reserved.</p>
+        <ContactLine className="mt-5 text-xs font-semibold text-charcoal/50" />
+        <p className="mt-2 text-xs font-semibold text-charcoal/50">© 2026 MonMate. All rights reserved.</p>
       </div>
     </footer>
   );
