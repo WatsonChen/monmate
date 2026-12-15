@@ -3,7 +3,7 @@
 import { ChevronDown, Calculator } from "lucide-react";
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { BRANDING_CREDITS, cheapestPlan, describePlan, formatTwd, type PricingTier } from "../lib/pricing";
+import { BRANDING_CREDITS, cheapestPlan, describePlan, formatTwdRef, type PricingTier } from "../lib/pricing";
 import { signupBonusCopy } from "../lib/signup-bonus";
 
 const MAX_HEADCOUNT = 100000;
@@ -87,7 +87,7 @@ export function CreditEstimator({ tiers }: { tiers: PricingTier[] }) {
                   <p className="mt-2 text-charcoal/70">
                     {t.rich("estimator.best", {
                       plan: describePlan(plan.counts, tc, tiers),
-                      total: formatTwd(plan.total, locale),
+                      total: formatTwdRef(plan.total, locale),
                       b: (c) => <span className="font-bold text-charcoal">{c}</span>,
                     })}
                   </p>

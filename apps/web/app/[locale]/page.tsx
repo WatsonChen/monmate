@@ -39,7 +39,7 @@ import {
 import { ContactLine } from "../components/SiteChrome";
 import { FlowTimeline } from "../components/FlowTimeline";
 import { Reveal } from "../components/Reveal";
-import { PRICING_TIERS, estimateCost, formatNumber, formatTwd, perPointPrice, tierFit } from "../lib/pricing";
+import { PRICING_TIERS, estimateCost, foreignRef, formatNumber, formatTwdRef, perPointPrice, tierFit } from "../lib/pricing";
 import { StageStack } from "../components/StageStack";
 import { SuccessCracker } from "../components/SuccessCracker";
 
@@ -133,7 +133,7 @@ export default async function HomePage() {
   // 價格範例由共用的試算邏輯算出（伺服器端渲染），與試算器結果一致
   const priceExampleText = [50, 300, 1000]
     .map((n) =>
-      t("pricing.exampleItem", { count: formatNumber(n, locale), amount: formatTwd(estimateCost(n).total, locale) }),
+      t("pricing.exampleItem", { count: formatNumber(n, locale), amount: formatTwdRef(estimateCost(n).total, locale) }),
     )
     .join(t("pricing.exampleSep"));
 
@@ -552,6 +552,7 @@ export default async function HomePage() {
             <p className="mt-3 text-sm leading-6 text-charcoal/65">
               {t("pricing.body")}
             </p>
+            <p className="mt-2 text-xs leading-5 text-charcoal/55">{tc("currencyNote")}</p>
           </div>
           <div className="grid gap-3 sm:grid-cols-3">
             {pricingTiers.map((tier, index) => (
@@ -559,6 +560,9 @@ export default async function HomePage() {
                 <div className="h-full rounded-lg border border-charcoal/10 bg-paper p-5">
                   <CreditCard className="text-orange" size={22} />
                   <p className="mt-4 text-2xl font-bold">NT$ {tier.price}</p>
+                  {foreignRef(Number(tier.price), locale) ? (
+                    <p className="text-sm text-charcoal/55">{foreignRef(Number(tier.price), locale)}</p>
+                  ) : null}
                   <p className="mt-1 text-sm font-semibold text-charcoal/60">
                     {t("pricing.perUnit", { credits: tier.credits, perUnit: tier.perUnit })}
                   </p>

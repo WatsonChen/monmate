@@ -28,6 +28,8 @@ import {
   tierFit,
   estimateCost,
   formatTwd,
+  formatTwdRef,
+  foreignRef,
   perPointPrice,
 } from "../../lib/pricing";
 
@@ -79,7 +81,7 @@ export default async function PricingPage() {
         needed: hundred.needed,
         headline: bonus.headline,
         plan: describePlan(hundred.counts, tc),
-        total: formatTwd(hundred.total, locale),
+        total: formatTwdRef(hundred.total, locale),
         left: hundred.credits - hundred.needed,
       }),
     ],
@@ -149,10 +151,12 @@ export default async function PricingPage() {
       </Section>
 
       <Section title={t("tiers.title")}>
+        <p className="mb-4 max-w-2xl text-sm text-charcoal/60">{tc("currencyNote")}</p>
         <TierCards
           tiers={PRICING_TIERS.map((tier) => ({
             credits: tier.credits,
             price: formatTwd(tier.price, locale),
+            priceRef: foreignRef(tier.price, locale),
             perPoint: perPointPrice(tier),
             fit: tierFit(tc, tier),
           }))}
@@ -179,10 +183,10 @@ export default async function PricingPage() {
                   <td className="px-4 py-3 font-semibold">{t("table.people", { count: r.n.toLocaleString("en-US") })}</td>
                   <td className="px-4 py-3">{t("table.credits", { count: r.plain.needed })}</td>
                   <td className="px-4 py-3">{describePlan(r.plain.counts, tc)}</td>
-                  <td className="px-4 py-3 font-bold">{formatTwd(r.plain.total, locale)}</td>
+                  <td className="px-4 py-3 font-bold">{formatTwdRef(r.plain.total, locale)}</td>
                   <td className="px-4 py-3">{t("table.credits", { count: r.plain.credits - r.plain.needed })}</td>
                   <td className="px-4 py-3">
-                    {formatTwd(r.branded.total, locale)}
+                    {formatTwdRef(r.branded.total, locale)}
                     <span className="ml-1 text-xs text-charcoal/50">{t("table.brandedTotal", { count: r.branded.needed })}</span>
                   </td>
                 </tr>

@@ -109,6 +109,8 @@ export function TopUpDialog({ open, token, onClose, needed, balance, returnTo, t
           {t.rich("floorNote", { allowance: Math.abs(CREDIT_FLOOR), floor: CREDIT_FLOOR, min: minTopUp, strong: (c) => <strong>{c}</strong> })}
         </p>
 
+        <p className="mt-2 text-xs text-charcoal/50">{tc("currencyNote")}</p>
+
         <div className="mt-4 space-y-2">
           {tiers.map((tier) => {
             const enough = tier.attendeeCredits >= minTopUp;

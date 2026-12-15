@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 
-type Tier = { credits: number; price: string; perPoint: string; fit: string };
+type Tier = { credits: number; price: string; priceRef?: string; perPoint: string; fit: string };
 
 // 每點單價以長條呈現：進入畫面時長條由左長出（只播一次）。
 // 沒有 JS 或使用者要求減少動態時，長條直接以最終長度顯示。
@@ -44,6 +44,7 @@ export function TierCards({ tiers }: { tiers: Tier[] }) {
             className="rounded-2xl border border-charcoal/10 bg-white p-5"
           >
             <p className="text-3xl font-bold tabular-nums text-charcoal">{tier.price}</p>
+            {tier.priceRef ? <p className="text-sm tabular-nums text-charcoal/55">{tier.priceRef}</p> : null}
             <p className="mt-1 text-sm font-semibold text-charcoal/60">{t("tier.credits", { count: tier.credits })}</p>
             <p className="mt-3 text-sm">{tier.fit}</p>
 

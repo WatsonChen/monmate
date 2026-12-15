@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { BRANDING_CREDITS, cheapestPlan, describePlan, formatTwd } from "../lib/pricing";
+import { BRANDING_CREDITS, cheapestPlan, describePlan, foreignRef, formatTwd, formatTwdRef } from "../lib/pricing";
 
 const QUICK_PICKS = [50, 100, 300, 500, 1000];
 const SLIDER_MAX = 1000;
@@ -126,6 +126,9 @@ export function PricingPlayground() {
               >
                 {formatTwd(plan.total, locale)}
               </p>
+              {foreignRef(plan.total, locale) ? (
+                <p className="text-sm tabular-nums text-charcoal/55">{foreignRef(plan.total, locale)}</p>
+              ) : null}
               <p className="mt-1 text-sm text-charcoal/60">{describePlan(plan.counts, tc)}</p>
 
               <div
@@ -150,7 +153,7 @@ export function PricingPlayground() {
                 </span>
               </div>
               <p className="sr-only" aria-live="polite">
-                {t("pg.srSummary", { people, needed, plan: describePlan(plan.counts, tc), total: formatTwd(plan.total, locale), left: leftover })}
+                {t("pg.srSummary", { people, needed, plan: describePlan(plan.counts, tc), total: formatTwdRef(plan.total, locale), left: leftover })}
               </p>
             </>
           ) : (

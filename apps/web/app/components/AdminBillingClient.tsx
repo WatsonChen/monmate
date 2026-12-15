@@ -186,6 +186,7 @@ export function AdminBillingClient() {
         <section className="rounded-lg border border-charcoal/10 bg-white p-5">
           <h2 className="text-lg font-bold">{t("buyCredits")}</h2>
           <p className="mt-1 text-sm text-charcoal/60">{t("buyHint")}</p>
+          <p className="mt-1 text-xs text-charcoal/50">{tc("currencyNote")}</p>
 
           <div className="mt-4 space-y-2">
             {pricingTiers.map((tier) => (

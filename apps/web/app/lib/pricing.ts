@@ -80,3 +80,22 @@ export function formatNumber(value: number, locale = "zh-TW") {
 export function formatTwd(amount: number, locale = "zh-TW") {
   return `NT$${formatNumber(amount, locale)}`;
 }
+
+// 外幣「參考」換算：實際付款一律是新台幣，這只是讓海外使用者有個概念。
+// 匯率是約略值（2026 年 11 月前後 1 TWD ≈ 0.031 USD／4.8 JPY／44 KRW），不即時更新；
+// 匯率明顯變動時請調整這裡，並在頁面上維持「僅供參考」的說明（messages common.currencyNote）。
+const REF_RATES = { en: 0.031, ja: 4.8, ko: 44 } as const;
+
+/** 參考換算字串，如 "≈ US$19"、"約 ¥2,800"、"약 ₩26,000"；繁中沒有（回傳空字串） */
+export function foreignRef(amount: number, locale = "zh-TW") {
+  if (locale === "en") return `≈ US$${formatNumber(Math.round(amount * REF_RATES.en), locale)}`;
+  if (locale === "ja") return `約 ¥${formatNumber(Math.round((amount * REF_RATES.ja) / 10) * 10, locale)}`;
+  if (locale === "ko") return `약 ₩${formatNumber(Math.round((amount * REF_RATES.ko) / 100) * 100, locale)}`;
+  return "";
+}
+
+/** 新台幣加外幣參考：用在表格與句子裡，如 "NT$590 (≈ US$18)"；繁中與 formatTwd 相同 */
+export function formatTwdRef(amount: number, locale = "zh-TW") {
+  const ref = foreignRef(amount, locale);
+  return ref ? `${formatTwd(amount, locale)} (${ref})` : formatTwd(amount, locale);
+}

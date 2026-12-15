@@ -16,7 +16,7 @@ import { FaqAccordion } from "./FaqAccordion";
 import { ScenarioLinks } from "./ScenarioLinks";
 import { GUIDES } from "../lib/site-content";
 import { SCENARIOS, scenarioMessageKey, type ScenarioId } from "../lib/scenarios";
-import { BRANDING_CREDITS, describePlan, estimateCost, formatTwd } from "../lib/pricing";
+import { BRANDING_CREDITS, describePlan, estimateCost, formatTwdRef } from "../lib/pricing";
 import { ogLocale, type Locale } from "../../i18n/config";
 import { localePath, localizedAlternates } from "../../i18n/seo";
 
@@ -260,10 +260,10 @@ export async function ScenarioPage({ id }: { id: ScenarioId }) {
                   <td className="px-4 py-3 font-semibold">{ts("scenarioPage.people", { count: e.n.toLocaleString("en-US") })}</td>
                   <td className="px-4 py-3">{ts("scenarioPage.credits", { count: e.needed })}</td>
                   <td className="px-4 py-3">{describePlan(e.counts, tc)}</td>
-                  <td className="px-4 py-3 font-bold">{formatTwd(e.total, locale)}</td>
+                  <td className="px-4 py-3 font-bold">{formatTwdRef(e.total, locale)}</td>
                   {e.branded ? (
                     <td className="px-4 py-3">
-                      {formatTwd(e.branded.total, locale)}
+                      {formatTwdRef(e.branded.total, locale)}
                       <span className="ml-1 text-xs text-charcoal/50">{ts("scenarioPage.brandedTotal", { count: e.branded.needed })}</span>
                     </td>
                   ) : null}
@@ -278,6 +278,7 @@ export async function ScenarioPage({ id }: { id: ScenarioId }) {
             {ts("scenarioPage.fullPricing")}
           </Link>
         </p>
+        <p className="mt-1 max-w-2xl text-xs leading-6 text-charcoal/60">{tc("currencyNote")}</p>
       </Section>
 
       <Section id="faq" title={ts("scenarioPage.faqTitle")} tone={nextTone()}>
