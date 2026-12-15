@@ -22,14 +22,12 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     applicationName: "MonMate",
     keywords: t.raw("keywords") as string[],
-    alternates: { canonical: "/" },
     openGraph: {
       type: "website",
       locale: ogLocale[locale],
       siteName,
       title,
       description,
-      url: "/",
       images: [{ url: "/brand/og-image.png", width: 1200, height: 630, alt: siteName }]
     },
     twitter: {

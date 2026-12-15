@@ -1,7 +1,9 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import Link from "next/link";
+import NextLink from "next/link";
+import { Link } from "../../i18n/navigation";
 import type { ReactNode } from "react";
 import { htmlLang, type Locale } from "../../i18n/config";
+import { localeUrl } from "../../i18n/seo";
 import { BrandLogo } from "./BrandLogo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
@@ -18,14 +20,14 @@ export function JsonLd({ data }: { data: unknown }) {
   );
 }
 
-export function breadcrumbJsonLd(crumbs: Crumb[]) {
+export function breadcrumbJsonLd(crumbs: Crumb[], locale: Locale) {
   return {
     "@type": "BreadcrumbList",
     itemListElement: crumbs.map((c, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: c.name,
-      item: `${siteUrl}${c.href}`,
+      item: localeUrl(locale, c.href),
     })),
   };
 }
@@ -60,21 +62,22 @@ export function pageJsonLd({
   crumbs: Crumb[];
   faq?: [string, string][];
 }) {
+  const pageUrl = localeUrl(locale, path);
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": `${siteUrl}${path}`,
-        url: `${siteUrl}${path}`,
+        "@id": pageUrl,
+        url: pageUrl,
         name,
         description,
         inLanguage: locale === "zh-TW" ? "zh-Hant-TW" : htmlLang[locale],
         ...(contentDate(path) ? { dateModified: contentDate(path) } : {}),
         isPartOf: { "@type": "WebSite", url: siteUrl, name: siteName },
-        breadcrumb: { "@id": `${siteUrl}${path}#breadcrumb` },
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
       },
-      { ...breadcrumbJsonLd(crumbs), "@id": `${siteUrl}${path}#breadcrumb` },
+      { ...breadcrumbJsonLd(crumbs, locale), "@id": `${pageUrl}#breadcrumb` },
       ...(faq ? [faqJsonLd(faq)] : []),
     ],
   };
@@ -143,18 +146,18 @@ export async function SiteHeader() {
         </div>
         <div className="flex items-center gap-2">
           <LanguageSwitcher className="hidden sm:inline-flex" />
-          <Link
+          <NextLink
             href="/admin/login"
             className="hidden h-10 items-center rounded-full border border-charcoal/15 px-4 text-sm font-semibold sm:flex"
           >
             {t("nav.login")}
-          </Link>
-          <Link
+          </NextLink>
+          <NextLink
             href="/admin/login"
             className="flex h-10 items-center rounded-full bg-orange px-4 text-sm font-semibold text-white"
           >
             {t("nav.createEvent")}
-          </Link>
+          </NextLink>
         </div>
       </nav>
     </header>
@@ -199,12 +202,12 @@ export async function SiteFooter() {
 export async function CtaButton({ children }: { children?: ReactNode }) {
   const t = await getTranslations("common");
   return (
-    <Link
+    <NextLink
       href="/admin/login"
       className="inline-flex h-12 items-center rounded-full bg-orange px-6 text-sm font-semibold text-white shadow-soft"
     >
       {children ?? t("cta.freeTest")}
-    </Link>
+    </NextLink>
   );
 }
 

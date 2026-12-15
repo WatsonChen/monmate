@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import Link from "next/link";
+import { Link } from "../../i18n/navigation";
 
 // 購買前的退款條款重點與同意勾選。彈窗與儲值對話框共用，確保兩個購買入口說法一致。
 export function RefundConsent({ checked, onChange }: { checked: boolean; onChange: (v: boolean) => void }) {

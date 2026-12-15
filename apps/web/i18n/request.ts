@@ -19,8 +19,10 @@ export async function loadMessages(locale: Locale) {
   return Object.fromEntries(parts);
 }
 
-export default getRequestConfig(async () => {
-  const locale = await resolveLocale();
+export default getRequestConfig(async ({ requestLocale }) => {
+  // 行銷頁：proxy 依網址前綴決定語言；其他頁面（後台、活動頁…）沒有前綴，改看 cookie／瀏覽器語言
+  const fromUrl = await requestLocale;
+  const locale = isLocale(fromUrl) ? fromUrl : await resolveLocale();
   return {
     locale,
     messages: await loadMessages(locale),

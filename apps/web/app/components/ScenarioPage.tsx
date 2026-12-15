@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "../../i18n/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { BarChart3, CalendarPlus, CheckCircle2, QrCode, Users, type LucideIcon } from "lucide-react";
 import {
@@ -18,6 +18,7 @@ import { GUIDES } from "../lib/site-content";
 import { SCENARIOS, scenarioMessageKey, type ScenarioId } from "../lib/scenarios";
 import { BRANDING_CREDITS, describePlan, estimateCost, formatTwd } from "../lib/pricing";
 import { ogLocale, type Locale } from "../../i18n/config";
+import { localePath, localizedAlternates } from "../../i18n/seo";
 
 type Pain = { title: string; text: string };
 
@@ -32,8 +33,8 @@ export async function scenarioMetadata(id: ScenarioId): Promise<Metadata> {
     // 標題已自帶品牌名，不再套用全站的「｜MonMate 活動報到系統」模板
     title: { absolute: title },
     description,
-    alternates: { canonical: path },
-    openGraph: { type: "website", locale: ogLocale[locale], title, description, url: path },
+    alternates: localizedAlternates(path, locale),
+    openGraph: { type: "website", locale: ogLocale[locale], title, description, url: localePath(locale, path) },
   };
 }
 

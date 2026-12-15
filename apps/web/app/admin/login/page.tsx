@@ -4,7 +4,7 @@ import type { UserDTO } from "@monmate/types";
 import { GoogleLogin } from "@react-oauth/google";
 import { ArrowLeft, LogIn } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import Link from "next/link";
+import { Link } from "../../../i18n/navigation";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { BrandLogo } from "../../components/BrandLogo";

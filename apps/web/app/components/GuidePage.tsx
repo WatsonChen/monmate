@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Link } from "../../i18n/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { CheckCircle2 } from "lucide-react";
 import {
@@ -13,6 +13,7 @@ import {
 } from "./SiteChrome";
 import { FaqAccordion } from "./FaqAccordion";
 import { ogLocale, type Locale } from "../../i18n/config";
+import { localePath, localizedAlternates } from "../../i18n/seo";
 
 export type GuideSection = {
   id: string;
@@ -48,8 +49,8 @@ export async function guideMetadata(id: GuideId): Promise<Metadata> {
     // 標題已自帶品牌名，不再套用全站的標題模板
     title: { absolute: title },
     description,
-    alternates: { canonical: path },
-    openGraph: { type: "website", locale: ogLocale[locale], title, description, url: path },
+    alternates: localizedAlternates(path, locale),
+    openGraph: { type: "website", locale: ogLocale[locale], title, description, url: localePath(locale, path) },
   };
 }
 

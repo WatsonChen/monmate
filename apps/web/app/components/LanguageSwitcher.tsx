@@ -2,7 +2,7 @@
 
 import { Globe } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
+import { useRouter as useNextRouter } from "next/navigation";
 import { useTransition } from "react";
 import {
   isLocale,
@@ -11,18 +11,29 @@ import {
   localeNames,
   locales
 } from "../../i18n/config";
+import { usePathname } from "../../i18n/navigation";
+import { isMarketingPath, localePath } from "../../i18n/seo";
 
 export function LanguageSwitcher({ className = "" }: { className?: string }) {
   const locale = useLocale();
   const t = useTranslations("common");
-  const router = useRouter();
+  const router = useNextRouter();
+  // 不含語言前綴的路徑（/ja/pricing → /pricing）
+  const pathname = usePathname();
   const [pending, startTransition] = useTransition();
 
   function change(next: string) {
     if (!isLocale(next) || next === locale) return;
-    // 記住選擇：cookie 由伺服器端 i18n/request.ts 讀取，所以換語言後 refresh 即可
+    // 記住選擇：後台、活動頁等沒有前綴的頁面由伺服器端 i18n/request.ts 讀這個 cookie
     document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=${LOCALE_COOKIE_MAX_AGE}; samesite=lax`;
-    startTransition(() => router.refresh());
+    if (isMarketingPath(pathname)) {
+      // 行銷頁：換到另一個語言的網址（繁中不帶前綴），保留查詢字串與錨點。
+      // 用整頁載入而不是 client 端導覽：根 layout 的語言（<html lang>、翻譯 provider）要跟著重新產生
+      const { search, hash } = window.location;
+      window.location.assign(`${localePath(next, pathname)}${search}${hash}`);
+    } else {
+      startTransition(() => router.refresh());
+    }
   }
 
   return (

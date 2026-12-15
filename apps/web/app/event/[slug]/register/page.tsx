@@ -1,6 +1,6 @@
 import type { ApiResponse } from "@monmate/types";
 import { getTranslations } from "next-intl/server";
-import Link from "next/link";
+import { Link } from "../../../../i18n/navigation";
 import { BrandLogo } from "../../../components/BrandLogo";
 import { EventRegisterClient } from "../../../components/EventRegisterClient";
 
