@@ -1,0 +1,8 @@
+{
+  "prompt": "試試看：1 位報名者帶幾位同伴？",
+  "registrant": "報名",
+  "total": "共 <strong>{count}</strong> 人，扣 <strong>{count}</strong> 點",
+  "remove": "減少一位同伴",
+  "add": "增加一位同伴",
+  "companions": "同伴 {count}"
+}

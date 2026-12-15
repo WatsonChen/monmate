@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BRANDING_CREDITS, cheapestPlan, describePlan, formatTwd } from "../lib/pricing";
+import { useLocale, useTranslations } from "next-intl";
+import { BRANDING_CREDITS, cheapestPlan, describePlan, foreignRef, formatTwd, formatTwdRef } from "../lib/pricing";
 
 const QUICK_PICKS = [50, 100, 300, 500, 1000];
 const SLIDER_MAX = 1000;
@@ -35,6 +36,10 @@ function useTween(target: number, ms = 450) {
 }
 
 export function PricingPlayground() {
+  const t = useTranslations("pricing");
+  const tc = useTranslations("common");
+  const locale = useLocale();
+  const b = (c: React.ReactNode) => <strong className="tabular-nums">{c}</strong>;
   const [headcount, setHeadcount] = useState(100);
   const [branding, setBranding] = useState(false);
 
@@ -51,7 +56,7 @@ export function PricingPlayground() {
       <div className="grid gap-6 md:grid-cols-[1.05fr_1fr] md:gap-10">
         <div>
           <label htmlFor="pricing-headcount" className="text-sm font-semibold">
-            預計報名人數（含攜伴）
+            {t("pg.headcount")}
           </label>
           <div className="mt-2 flex items-center gap-3">
             <input
@@ -64,12 +69,12 @@ export function PricingPlayground() {
               onChange={(e) => setHeadcount(Number(e.target.value))}
               className="h-12 w-32 rounded-lg border border-charcoal/15 bg-paper px-3 text-xl font-bold tabular-nums outline-none transition-colors focus:border-orange"
             />
-            <span className="text-sm text-charcoal/60">人</span>
+            <span className="text-sm text-charcoal/60">{t("pg.peopleUnit")}</span>
           </div>
 
           <input
             type="range"
-            aria-label="拖動調整報名人數"
+            aria-label={t("pg.sliderAria")}
             min={1}
             max={SLIDER_MAX}
             value={Math.min(Math.max(people, 1), SLIDER_MAX)}
@@ -95,7 +100,7 @@ export function PricingPlayground() {
                     : "border-charcoal/15 bg-white text-charcoal/70 hover:border-orange/50 hover:text-orange"
                 }`}
               >
-                {n.toLocaleString("en-US")} 人
+                {t("pg.quickPick", { count: n.toLocaleString("en-US") })}
               </button>
             ))}
           </div>
@@ -107,26 +112,29 @@ export function PricingPlayground() {
               onChange={(e) => setBranding(e.target.checked)}
               className="h-4 w-4 accent-orange"
             />
-            加購品牌客製化（每場 {BRANDING_CREDITS} 點，選用）
+            {t("pg.branding", { credits: BRANDING_CREDITS })}
           </label>
         </div>
 
         <div className="flex flex-col justify-center">
           {plan ? (
             <>
-              <p className="text-sm text-charcoal/60">帳戶沒有餘額時，這場需要購買</p>
+              <p className="text-sm text-charcoal/60">{t("pg.zeroBalance")}</p>
               <p
                 key={plan.total}
                 className="pricing-pop mt-1 text-5xl font-bold tabular-nums tracking-tight text-charcoal"
               >
-                {formatTwd(plan.total)}
+                {formatTwd(plan.total, locale)}
               </p>
-              <p className="mt-1 text-sm text-charcoal/60">{describePlan(plan.counts)}</p>
+              {foreignRef(plan.total, locale) ? (
+                <p className="text-sm tabular-nums text-charcoal/55">{foreignRef(plan.total, locale)}</p>
+              ) : null}
+              <p className="mt-1 text-sm text-charcoal/60">{describePlan(plan.counts, tc)}</p>
 
               <div
                 className="mt-6 flex h-4 overflow-hidden rounded-full bg-cloud"
                 role="img"
-                aria-label={`購買 ${plan.credits} 點，本場使用 ${needed} 點，剩餘 ${leftover} 點`}
+                aria-label={t("pg.barAria", { bought: plan.credits, needed, left: leftover })}
               >
                 <div
                   className="h-full bg-orange transition-[width] duration-500 ease-out motion-reduce:transition-none"
@@ -137,19 +145,19 @@ export function PricingPlayground() {
               <div className="mt-2 flex flex-col gap-1 text-sm sm:flex-row sm:justify-between sm:gap-4">
                 <span>
                   <span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-orange align-middle" />
-                  本場使用 <strong className="tabular-nums">{needed}</strong> 點
+                  {t.rich("pg.used", { count: needed, b })}
                 </span>
                 <span className="sm:text-right">
                   <span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-mint align-middle" />
-                  剩餘 <strong className="tabular-nums">{leftoverShown}</strong> 點，留到下一場
+                  {t.rich("pg.left", { count: leftoverShown, b })}
                 </span>
               </div>
               <p className="sr-only" aria-live="polite">
-                {`${people} 人需要 ${needed} 點，購買 ${describePlan(plan.counts)}，共 ${formatTwd(plan.total)}，活動後剩餘 ${leftover} 點。`}
+                {t("pg.srSummary", { people, needed, plan: describePlan(plan.counts, tc), total: formatTwdRef(plan.total, locale), left: leftover })}
               </p>
             </>
           ) : (
-            <p className="text-charcoal/60">輸入或拖動人數，就能看到這場需要多少點與金額。</p>
+            <p className="text-charcoal/60">{t("pg.empty")}</p>
           )}
         </div>
       </div>

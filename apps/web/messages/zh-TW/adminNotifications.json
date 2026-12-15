@@ -1,0 +1,23 @@
+{
+  "loadFailed": "讀取活動失敗",
+  "chooseFirst": "請先選擇活動",
+  "created": "已建立通知任務",
+  "createFailed": "建立通知任務失敗",
+  "eyebrow": "寄送資訊",
+  "title": "行前說明與報到連結",
+  "task": {
+    "title": "通知任務",
+    "desc": "寄送行前說明至所有有 Email 的報名者"
+  },
+  "event": "活動",
+  "placeholder": "輸入行前說明內容",
+  "creating": "建立中...",
+  "create": "建立寄送任務",
+  "confirm": {
+    "title": "確認建立寄送任務？",
+    "body": "將寄送給「{name}」所有有 Email 的報名者，此操作無法撤銷。",
+    "thisEvent": "此活動",
+    "cancel": "取消",
+    "send": "確認寄送"
+  }
+}

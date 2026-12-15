@@ -1,0 +1,10 @@
+{
+  "optionsPlaceholder": "選項（用逗號分隔）",
+  "presetTitle": "預設欄位（姓名、手機永遠必填）",
+  "required": "必填",
+  "fieldNamePlaceholder": "欄位名稱（例：公司名稱）",
+  "typeText": "文字",
+  "typeNumber": "數字",
+  "typeSelect": "單選",
+  "addCustom": "新增自訂欄位"
+}

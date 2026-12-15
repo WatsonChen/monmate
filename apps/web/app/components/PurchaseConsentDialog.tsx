@@ -1,6 +1,7 @@
 "use client";
 
 import { CreditCard, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { DotsLoading } from "./DotsLoading";
 import { RefundConsent } from "./RefundConsent";
@@ -21,6 +22,7 @@ export function PurchaseConsentDialog({
   onCancel: () => void;
   onConfirm: () => void;
 }) {
+  const t = useTranslations("purchaseConsent");
   const [checked, setChecked] = useState(false);
   useEffect(() => {
     if (open) setChecked(false);
@@ -28,16 +30,16 @@ export function PurchaseConsentDialog({
 
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-charcoal/40 p-0 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label="確認購買">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-charcoal/40 p-0 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label={t("title")}>
       <div className="max-h-[92dvh] w-full overflow-y-auto rounded-t-2xl bg-white p-5 shadow-xl sm:max-w-md sm:rounded-2xl">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-lg font-bold">確認購買</h2>
+            <h2 className="text-lg font-bold">{t("title")}</h2>
             <p className="mt-1 text-sm text-charcoal/60">
-              {planLabel}，{priceText}
+              {t("summary", { plan: planLabel, price: priceText })}
             </p>
           </div>
-          <button type="button" onClick={onCancel} aria-label="關閉" className="rounded-lg p-1.5 text-charcoal/50 hover:bg-paper">
+          <button type="button" onClick={onCancel} aria-label={t("close")} className="rounded-lg p-1.5 text-charcoal/50 hover:bg-paper">
             <X size={18} />
           </button>
         </div>
@@ -48,7 +50,7 @@ export function PurchaseConsentDialog({
 
         <div className="mt-5 flex gap-2">
           <button type="button" onClick={onCancel} className="h-11 flex-1 rounded-lg border border-charcoal/15 text-sm font-semibold hover:bg-paper">
-            取消
+            {t("cancel")}
           </button>
           <button
             type="button"
@@ -57,7 +59,7 @@ export function PurchaseConsentDialog({
             className="flex h-11 flex-[2] items-center justify-center gap-2 rounded-lg bg-orange text-sm font-bold text-white disabled:opacity-40"
           >
             <CreditCard size={16} />
-            {busy ? <>前往付款<DotsLoading /></> : "同意並前往付款"}
+            {busy ? <>{t("goingToPay")}<DotsLoading /></> : t("agreeAndPay")}
           </button>
         </div>
       </div>

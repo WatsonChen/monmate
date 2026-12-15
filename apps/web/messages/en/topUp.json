@@ -1,0 +1,17 @@
+{
+  "loadFailed": "Failed to load plans",
+  "checkoutFailed": "Failed to create the payment link",
+  "defaultTitle": "Not enough credits — please top up first",
+  "defaultDescription": "After payment you'll return to this action automatically — no need to pick your file again.",
+  "billedPeople": "People billed in this action",
+  "neededCredits": "Credits needed",
+  "balance": "Current balance",
+  "balanceAfter": "Estimated balance after",
+  "floorNote": "Your account can use up to {allowance} credits of temporary allowance, and the balance after this action must stay at {floor} or above; you need to buy at least <strong>{min}</strong> more credits.",
+  "notEnough": " · still not enough for this action",
+  "afterPurchase": "Estimated balance after purchasing and completing this action: <strong>{credits}</strong>",
+  "stillBelowFloor": " (still below the minimum — choose a larger plan or buy in several steps)",
+  "later": "Not now",
+  "goingToPay": "Going to payment",
+  "goToPay": "Go to payment"
+}

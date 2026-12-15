@@ -1,0 +1,33 @@
+{
+  "eyebrow": "Reports",
+  "title": "Event analytics",
+  "updatedAt": "Updated at {time}",
+  "refresh": "Refresh",
+  "chooseEvent": "Choose an event",
+  "pleaseChoose": "— Please choose —",
+  "report": {
+    "title": "Event summary report · generated {date}",
+    "registeredGroups": "Registrations",
+    "registeredPeople": "Total people registered",
+    "checkedInPeople": "People checked in",
+    "rate": "Check-in rate",
+    "gender": "Gender breakdown",
+    "method": "Check-in method breakdown",
+    "age": "Age breakdown",
+    "time": "Check-in time breakdown"
+  },
+  "gender": {
+    "M": "Male",
+    "F": "Female",
+    "OTHER": "Other"
+  },
+  "method": {
+    "QR_CODE": "QR code",
+    "MANUAL_CODE": "Code",
+    "PHONE": "Phone"
+  },
+  "age": {
+    "under18": "Under 18",
+    "over50": "50 and over"
+  }
+}

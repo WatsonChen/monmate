@@ -1,0 +1,63 @@
+{
+  "result": {
+    "SUCCESS": "報到成功！",
+    "ALREADY_CHECKED_IN": "已全員報到",
+    "NOT_FOUND": "找不到此代碼",
+    "INVALID": "代碼無效",
+    "NOT_STARTED": "活動尚未開放報到",
+    "nameWithSuffix": "{name}・尾碼 …{suffix}"
+  },
+  "lookupFailed": "查詢失敗",
+  "checkInFailed": "報到失敗",
+  "noteSaveFailed": "備註儲存失敗",
+  "capacity": {
+    "title": "人數名額",
+    "total": "共 <b>{count}</b> 人",
+    "arrived": "已到 <b>{count}</b> 人",
+    "thisTime": "本次 <b>+{count}</b>",
+    "remaining": "可報到 <b>{count}</b> 人"
+  },
+  "header": {
+    "title": "工作人員報到",
+    "logout": "登出"
+  },
+  "event": {
+    "title": "活動",
+    "loading": "載入中",
+    "staffNote": "你的帳號只能看到被指派的活動。",
+    "choose": "— 選擇活動 —",
+    "ownerNote": "這裡會列出你建立的活動，以及被指派你擔任工作人員的活動。"
+  },
+  "scanner": {
+    "title": "QR 掃描",
+    "close": "關閉",
+    "open": "開啟掃描"
+  },
+  "manual": {
+    "title": "手動輸入 / 掃碼槍",
+    "placeholder": "輸入或掃描報到碼",
+    "lookup": "查詢",
+    "hint": "掃碼槍掃描後會自動觸發"
+  },
+  "preview": {
+    "found": "找到報名者",
+    "phoneSuffix": "尾碼 …{suffix}",
+    "howMany": "本次報到幾人？",
+    "countPeople": "{count} 人"
+  },
+  "note": {
+    "label": "備註",
+    "staffLabel": "工作人員備註",
+    "placeholder": "輸入備註，所有工作人員可見…",
+    "saving": "儲存中",
+    "saved": "✓ 已儲存",
+    "save": "儲存備註"
+  },
+  "actions": {
+    "cancel": "取消",
+    "processing": "處理中",
+    "confirm": "確認報到 {count} 人"
+  },
+  "fieldSeparator": "：",
+  "backToDashboard": "返回後台"
+}

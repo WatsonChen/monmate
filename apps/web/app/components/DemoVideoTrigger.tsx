@@ -1,9 +1,10 @@
 "use client";
 
 import { X } from "lucide-react";
-import Link from "next/link";
+import { Link } from "../../i18n/navigation";
 import { type ReactNode, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { useTranslations } from "next-intl";
 
 export function DemoVideoTrigger({
   className,
@@ -12,6 +13,7 @@ export function DemoVideoTrigger({
   className?: string;
   children: ReactNode;
 }) {
+  const t = useTranslations("demoVideo");
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -51,7 +53,7 @@ export function DemoVideoTrigger({
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                aria-label="關閉"
+                aria-label={t("close")}
                 className="absolute -top-11 right-0 flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25 sm:-top-12"
               >
                 <X size={20} />
@@ -66,9 +68,9 @@ export function DemoVideoTrigger({
               />
               {/* 影片本身沒有提到計費，所以在影片下方補一行說明 */}
               <p className="mt-3 text-center text-sm leading-6 text-white/90">
-                此為示範活動。實際使用時，建立活動免費；報名或匯入名單時每人 1 點，點數可跨活動使用。
+                {t("note")}
                 <Link href="/pricing" onClick={() => setOpen(false)} className="ml-1 font-bold text-white underline">
-                  查看價格說明
+                  {t("pricingLink")}
                 </Link>
               </p>
             </div>

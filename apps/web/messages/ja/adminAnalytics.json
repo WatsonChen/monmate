@@ -1,0 +1,33 @@
+{
+  "eyebrow": "レポート分析",
+  "title": "イベントデータ",
+  "updatedAt": "{time} に更新",
+  "refresh": "更新",
+  "chooseEvent": "イベントを選択",
+  "pleaseChoose": "— 選択してください —",
+  "report": {
+    "title": "イベントデータ サマリーレポート · 作成日時 {date}",
+    "registeredGroups": "登録（組）",
+    "registeredPeople": "登録総人数",
+    "checkedInPeople": "実際の受付人数",
+    "rate": "受付率",
+    "gender": "性別の内訳",
+    "method": "受付方法の内訳",
+    "age": "年齢の内訳",
+    "time": "受付時間帯の内訳"
+  },
+  "gender": {
+    "M": "男性",
+    "F": "女性",
+    "OTHER": "その他"
+  },
+  "method": {
+    "QR_CODE": "QRコード",
+    "MANUAL_CODE": "コード",
+    "PHONE": "電話番号"
+  },
+  "age": {
+    "under18": "18歳以下",
+    "over50": "50歳以上"
+  }
+}

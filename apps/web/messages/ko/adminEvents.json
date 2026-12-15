@@ -1,0 +1,21 @@
+{
+  "statusEnded": "종료",
+  "statusOngoing": "진행 중",
+  "statusOpen": "등록 중",
+  "statusNotOpen": "오픈 전",
+  "loadFailed": "행사를 불러오지 못했습니다",
+  "networkError": "서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.",
+  "kicker": "행사 목록",
+  "title": "행사와 체크인 링크 관리",
+  "addEvent": "행사 추가",
+  "pleaseLogin": "먼저 관리자 페이지에 로그인해 주세요.",
+  "goLogin": "로그인하러 가기",
+  "tableTitle": "행사 정보",
+  "searchPlaceholder": "행사 이름 / 슬러그 검색",
+  "colEvent": "행사",
+  "colStart": "시작",
+  "colRegistrations": "등록",
+  "colCheckIns": "체크인 기록",
+  "colStatus": "상태",
+  "empty": "아직 행사 데이터가 없습니다"
+}

@@ -1,0 +1,22 @@
+{
+  "statusSuccess": "報到成功！",
+  "statusAlready": "您已完成報到",
+  "statusNotFound": "找不到報名資料",
+  "statusInvalid": "號碼無效",
+  "statusNotStarted": "活動尚未開放報到",
+  "errFailed": "報到失敗",
+  "errNetwork": "無法連線到報到服務，請稍後再試",
+  "badge": "自助報到",
+  "defaultEventName": "MonMate 活動",
+  "welcome": "{name}，歡迎入場 🎉",
+  "checkInCountDone": "已完成第 {count} 次報到",
+  "continue": "繼續報到",
+  "back": "返回",
+  "eventLabel": "活動",
+  "phoneLabel": "輸入手機號碼",
+  "phoneHint": "輸入您報名時填寫的手機號碼即可完成報到",
+  "processing": "處理中",
+  "confirm": "確認報到",
+  "overCapacity": "超過報到人數",
+  "opensAt": "報到將於 {time} 開放，請屆時再試"
+}

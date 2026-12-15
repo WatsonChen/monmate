@@ -1,0 +1,33 @@
+{
+  "eyebrow": "報表分析",
+  "title": "活動數據",
+  "updatedAt": "更新於 {time}",
+  "refresh": "重新整理",
+  "chooseEvent": "選擇活動",
+  "pleaseChoose": "— 請選擇 —",
+  "report": {
+    "title": "活動數據摘要報告 · 產生於 {date}",
+    "registeredGroups": "報名（組）",
+    "registeredPeople": "報名總人數",
+    "checkedInPeople": "實際報到人數",
+    "rate": "報到率",
+    "gender": "性別分佈",
+    "method": "報到方式分佈",
+    "age": "年齡分佈",
+    "time": "報到時間分佈"
+  },
+  "gender": {
+    "M": "男",
+    "F": "女",
+    "OTHER": "其他"
+  },
+  "method": {
+    "QR_CODE": "QR Code",
+    "MANUAL_CODE": "序號",
+    "PHONE": "電話"
+  },
+  "age": {
+    "under18": "18歲以下",
+    "over50": "50歲以上"
+  }
+}

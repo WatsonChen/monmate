@@ -1,0 +1,81 @@
+{
+  "links": {
+    "school": {
+      "label": "School events",
+      "note": "Parent meetings, in-school training, seminars"
+    },
+    "seminar": {
+      "label": "Seminars, courses and training",
+      "note": "Multi-session sign-in and reconciliation"
+    },
+    "brandEvent": {
+      "label": "Brand events and expos",
+      "note": "Branding and self check-in"
+    },
+    "community": {
+      "label": "Community meetups",
+      "note": "Guests only enter a name and phone"
+    },
+    "excelList": {
+      "label": "Already have an Excel list",
+      "note": "Import the list and only check in on site"
+    },
+    "caseElementary": {
+      "tag": "Customer story",
+      "label": "Elementary school parent meeting",
+      "note": "Switching to on-site QR self check-in"
+    }
+  },
+  "guides": {
+    "offlineCheckIn": {
+      "label": "What if the network is unreliable at the venue? Backup check-in options",
+      "desc": "Backup approaches such as a paper list, code check-in and phone lookup, plus MonMate's check-in methods and network requirements."
+    },
+    "exportReport": {
+      "label": "How to export an attendance report after the event",
+      "desc": "Covers check-in records and CSV/Excel export, for organizers of conferences, courses and school events."
+    }
+  },
+  "scenarioPage": {
+    "nav": {
+      "pains": "Common pain points",
+      "flow": "How it works",
+      "suitable": "Suitable events",
+      "compare": "Comparison",
+      "staffing": "Staffing",
+      "cost": "Cost examples",
+      "faq": "FAQ"
+    },
+    "navAria": "On this page",
+    "crumbScenarios": "Use cases",
+    "crumbHome": "Home",
+    "defaultSecondaryCta": "See cost estimates",
+    "painsTitle": "Common check-in pain points",
+    "flowTitle": "How it works with MonMate",
+    "valueProp": "Staff stop checking the list name by name and only handle exceptions and guide the flow.",
+    "step1": "STEP 1",
+    "step2": "STEP 2",
+    "step3": "STEP 3",
+    "before": "Before the event",
+    "during": "On the day",
+    "after": "After the event",
+    "withMonmate": "With MonMate",
+    "staffingTitle": "How to staff the event",
+    "costTitle": "Cost examples",
+    "colPeople": "Registered / imported people (incl. plus-ones)",
+    "colCredits": "Credits used",
+    "colPlan": "Best way to buy",
+    "colCost": "Minimum purchase from a zero balance",
+    "colBranded": "Amount to buy with branding",
+    "people": "{count} people",
+    "credits": "{count} credits",
+    "brandedTotal": "({count} credits total)",
+    "costNote": "1 credit per person, with registrants and plus-ones counted separately; based on registrations/imports, not on who actually attends; creating events is free; the capacity limit is just a setting and costs nothing; credits work across events and unused credits stay in your account.",
+    "fullPricing": "Full pricing details",
+    "faqTitle": "FAQ",
+    "relatedTitle": "Related pages",
+    "moreTitle": "More use cases and guides",
+    "ctaTitle": "Ready to give it a try?",
+    "ctaBody": "Creating events is free, and you only use as many credits as you need."
+  }
+}

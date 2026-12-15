@@ -1,11 +1,14 @@
 import type { RegistrationField } from "@monmate/types";
+import { useTranslations } from "next-intl";
+
+export type Translate = (key: string, values?: Record<string, string | number>) => string;
 
 const PRESET_KEYS = ["email", "age", "gender", "capacity"] as const;
 
 const genderOptions = [
-  { value: "M", label: "男" },
-  { value: "F", label: "女" },
-  { value: "OTHER", label: "其他" }
+  { value: "M", labelKey: "genderMale" },
+  { value: "F", labelKey: "genderFemale" },
+  { value: "OTHER", labelKey: "genderOther" }
 ];
 
 export type RegistrationFieldValues = {
@@ -28,15 +31,16 @@ function splitFields(fields: RegistrationField[]) {
   return { presetMap, customFields };
 }
 
-export function validateRegistrationFields(fields: RegistrationField[], values: RegistrationFieldValues) {
+// t：useTranslations("registrationFields") 的結果（呼叫端傳入，這個檔案的純函式才能跟著語言走）
+export function validateRegistrationFields(fields: RegistrationField[], values: RegistrationFieldValues, t: Translate) {
   const { presetMap, customFields } = splitFields(fields);
-  if (presetMap.email?.required && !values.email.trim()) return "請填寫電子郵件";
-  if (presetMap.age?.required && !values.age) return "請填寫年齡";
-  if (presetMap.gender?.required && !values.gender) return "請選擇性別";
-  if (presetMap.capacity?.required && !values.capacity) return "請填寫報名人數";
-  if (presetMap.capacity && values.capacity && Number(values.capacity) < 1) return "報名人數至少為 1 人";
+  if (presetMap.email?.required && !values.email.trim()) return t("errEmail");
+  if (presetMap.age?.required && !values.age) return t("errAge");
+  if (presetMap.gender?.required && !values.gender) return t("errGender");
+  if (presetMap.capacity?.required && !values.capacity) return t("errCapacity");
+  if (presetMap.capacity && values.capacity && Number(values.capacity) < 1) return t("errCapacityMin");
   for (const f of customFields) {
-    if (f.required && !values.custom[f.key]?.trim()) return `請填寫「${f.label ?? f.key}」`;
+    if (f.required && !values.custom[f.key]?.trim()) return t("errCustom", { label: f.label ?? f.key });
   }
   return null;
 }
@@ -67,13 +71,14 @@ export function RegistrationFieldsFieldset({
   values: RegistrationFieldValues;
   onChange: (values: RegistrationFieldValues) => void;
 }) {
+  const t = useTranslations("registrationFields");
   const { presetMap, customFields } = splitFields(fields);
 
   return (
     <>
       {presetMap.email && (
         <label className="block text-sm font-semibold">
-          電子郵件 {presetMap.email.required && <span className="text-orange">*</span>}
+          {t("email")} {presetMap.email.required && <span className="text-orange">*</span>}
           <input
             type="email"
             value={values.email}
@@ -86,7 +91,7 @@ export function RegistrationFieldsFieldset({
 
       {presetMap.age && (
         <label className="block text-sm font-semibold">
-          年齡 {presetMap.age.required && <span className="text-orange">*</span>}
+          {t("age")} {presetMap.age.required && <span className="text-orange">*</span>}
           <input
             type="number"
             min={1}
@@ -94,14 +99,14 @@ export function RegistrationFieldsFieldset({
             value={values.age}
             onChange={(e) => onChange({ ...values, age: e.target.value })}
             className="mt-2 h-11 w-full rounded-lg border border-charcoal/15 bg-paper px-3 outline-none focus:border-mint"
-            placeholder="請輸入年齡"
+            placeholder={t("agePlaceholder")}
           />
         </label>
       )}
 
       {presetMap.gender && (
         <div className="text-sm font-semibold">
-          性別 {presetMap.gender.required && <span className="text-orange">*</span>}
+          {t("gender")} {presetMap.gender.required && <span className="text-orange">*</span>}
           <div className="mt-2 flex gap-3">
             {genderOptions.map((opt) => (
               <label
@@ -118,7 +123,7 @@ export function RegistrationFieldsFieldset({
                   onChange={() => onChange({ ...values, gender: opt.value })}
                   className="sr-only"
                 />
-                {opt.label}
+                {t(opt.labelKey)}
               </label>
             ))}
           </div>
@@ -127,7 +132,7 @@ export function RegistrationFieldsFieldset({
 
       {presetMap.capacity && (
         <label className="block text-sm font-semibold">
-          報名人數 {presetMap.capacity.required && <span className="text-orange">*</span>}
+          {t("capacity")} {presetMap.capacity.required && <span className="text-orange">*</span>}
           <input
             type="number"
             min={1}
@@ -135,7 +140,7 @@ export function RegistrationFieldsFieldset({
             value={values.capacity}
             onChange={(e) => onChange({ ...values, capacity: e.target.value })}
             className="mt-2 h-11 w-full rounded-lg border border-charcoal/15 bg-paper px-3 outline-none focus:border-mint"
-            placeholder="請輸入報名人數"
+            placeholder={t("capacityPlaceholder")}
           />
         </label>
       )}
@@ -174,7 +179,7 @@ export function RegistrationFieldsFieldset({
               value={val}
               onChange={(e) => setVal(e.target.value)}
               className="mt-2 h-11 w-full rounded-lg border border-charcoal/15 bg-paper px-3 outline-none focus:border-mint"
-              placeholder={`請輸入${label}`}
+              placeholder={t("customPlaceholder", { label })}
             />
           </label>
         );

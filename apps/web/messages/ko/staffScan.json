@@ -1,0 +1,63 @@
+{
+  "result": {
+    "SUCCESS": "체크인 완료!",
+    "ALREADY_CHECKED_IN": "전원 체크인 완료",
+    "NOT_FOUND": "코드를 찾을 수 없습니다",
+    "INVALID": "유효하지 않은 코드",
+    "NOT_STARTED": "아직 체크인이 열리지 않았습니다",
+    "nameWithSuffix": "{name} · 끝자리 …{suffix}"
+  },
+  "lookupFailed": "조회에 실패했습니다",
+  "checkInFailed": "체크인에 실패했습니다",
+  "noteSaveFailed": "메모를 저장하지 못했습니다",
+  "capacity": {
+    "title": "인원 현황",
+    "total": "총 <b>{count}</b>명",
+    "arrived": "도착 <b>{count}</b>명",
+    "thisTime": "이번 <b>+{count}</b>",
+    "remaining": "체크인 가능 <b>{count}</b>명"
+  },
+  "header": {
+    "title": "스태프 체크인",
+    "logout": "로그아웃"
+  },
+  "event": {
+    "title": "행사",
+    "loading": "불러오는 중",
+    "staffNote": "이 계정에서는 배정된 행사만 볼 수 있습니다.",
+    "choose": "— 행사 선택 —",
+    "ownerNote": "직접 만든 행사와 스태프로 배정된 행사가 여기에 표시됩니다."
+  },
+  "scanner": {
+    "title": "QR 스캔",
+    "close": "끄기",
+    "open": "스캔 시작"
+  },
+  "manual": {
+    "title": "수동 입력 / 바코드 스캐너",
+    "placeholder": "체크인 코드를 입력하거나 스캔",
+    "lookup": "조회",
+    "hint": "바코드 스캐너로 스캔하면 자동으로 조회됩니다"
+  },
+  "preview": {
+    "found": "등록자를 찾았습니다",
+    "phoneSuffix": "끝자리 …{suffix}",
+    "howMany": "이번에 몇 명이 체크인하나요?",
+    "countPeople": "{count}명"
+  },
+  "note": {
+    "label": "메모",
+    "staffLabel": "스태프 메모",
+    "placeholder": "메모를 입력하세요. 모든 스태프에게 보입니다…",
+    "saving": "저장 중",
+    "saved": "✓ 저장됨",
+    "save": "메모 저장"
+  },
+  "actions": {
+    "cancel": "취소",
+    "processing": "처리 중",
+    "confirm": "{count}명 체크인 확인"
+  },
+  "fieldSeparator": ": ",
+  "backToDashboard": "관리자 페이지로 돌아가기"
+}

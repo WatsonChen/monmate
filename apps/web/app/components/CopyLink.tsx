@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, Clipboard } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 type CopyLinkProps = {
@@ -8,6 +9,7 @@ type CopyLinkProps = {
 };
 
 export function CopyLink({ value }: CopyLinkProps) {
+  const t = useTranslations("common");
   const [copied, setCopied] = useState(false);
 
   async function copy() {
@@ -27,7 +29,7 @@ export function CopyLink({ value }: CopyLinkProps) {
         className="flex h-10 items-center justify-center gap-2 rounded-lg bg-mint px-4 text-sm font-bold text-charcoal"
       >
         {copied ? <Check size={16} /> : <Clipboard size={16} />}
-        {copied ? "已複製" : "複製"}
+        {copied ? t("copied") : t("copy")}
       </button>
     </div>
   );

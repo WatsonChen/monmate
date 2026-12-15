@@ -1,0 +1,73 @@
+{
+  "language": "Language",
+  "shareToLine": "Share on LINE",
+  "siteName": "MonMate Event Check-in",
+  "people": "{count, plural, one {# person} other {# people}}",
+  "credits": "{count} credits",
+  "close": "Close",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "save": "Save",
+  "delete": "Delete",
+  "edit": "Edit",
+  "back": "Back",
+  "loading": "Loading…",
+  "copy": "Copy",
+  "copied": "Copied",
+  "networkError": "Unable to connect. Please try again later.",
+  "nav": {
+    "pricing": "Pricing",
+    "guides": "Guides",
+    "cases": "Case studies",
+    "login": "Log in",
+    "createEvent": "Create event"
+  },
+  "footer": {
+    "home": "Home",
+    "pricing": "Pricing",
+    "cases": "Case studies",
+    "school": "School events",
+    "seminar": "Seminars & courses",
+    "excelList": "Check-in from an Excel list",
+    "brandEvent": "Brand events & expos",
+    "community": "Community meetups",
+    "guides": "Guides",
+    "about": "About MonMate",
+    "privacy": "Privacy Policy",
+    "refund": "Refund Policy",
+    "contact": "Contact us: "
+  },
+  "breadcrumb": "Breadcrumb",
+  "lastUpdated": "Last updated: <time>{date}</time>",
+  "cta": {
+    "freeTest": "Create a free test event"
+  },
+  "plan": {
+    "item": "{credits} credits × {count}",
+    "join": ", "
+  },
+  "tierFit": {
+    "c199": "Great for small talks",
+    "c599": "Popular for brand events",
+    "c999": "Built for large expos"
+  },
+  "signupBonus": {
+    "headline": "Get {credits} free credits when you sign up — your first event is free for up to {credits} attendees",
+    "rules": "The sign-up bonus is granted once per account. It works just like purchased credits, can be used across events and never expires. Each registrant uses 1 credit (plus-ones are counted separately).",
+    "exampleNote": "The figures above assume an account with no balance. A new account's {credits} bonus credits are applied first, and you only buy a plan for the shortfall."
+  },
+  "refund": {
+    "summaryTitle": "Please confirm the following before you buy",
+    "summary": [
+      "You can request a full refund within 7 days of a successful payment, as long as no credits have been deducted from your account.",
+      "Once credits are used for registrations, list imports or unlocking features, the service is considered delivered. They are not refundable, and the 7-day cancellation right does not apply.",
+      "Credits already deducted are not returned if an attendee doesn't show up, cancels, reduces plus-ones, or if you delete the list or the event."
+    ],
+    "agreePrefix": "I have read and agree to the",
+    "agreeLink": "Refund Policy",
+    "agreeSuffix": " and understand the summary above.",
+    "zhOnlyNote": "The Traditional Chinese version of the Refund Policy is the binding version; the summary above is for reference only."
+  },
+  "legalZhOnly": "This page is currently available in Traditional Chinese only, and the Traditional Chinese text is the binding version.",
+  "currencyNote": "All prices are in New Taiwan dollars (NT$) and charged in NT$. Overseas credit cards are accepted. Amounts in other currencies are approximate references only; the actual amount depends on your card issuer's exchange rate."
+}

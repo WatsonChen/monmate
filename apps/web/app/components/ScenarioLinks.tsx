@@ -1,20 +1,22 @@
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "../../i18n/navigation";
 import { ArrowRight } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 
-type Item = { href: string; label: string; note: string; image: string; tag?: string };
+type Item = { href: string; key: string; image: string; hasTag?: boolean };
 
 // 全站共用的「案例與情境」入口，與首頁情境卡片、各情境頁一致
 const ITEMS: Item[] = [
-  { href: "/cases/elementary-school", label: "小學家長會案例", note: "改用現場 QR Code 自助報到", image: "/brand/scenario-school.png", tag: "客戶案例" },
-  { href: "/scenarios/school", label: "學校活動", note: "家長會、校內研習、研討會", image: "/brand/scenario-school.png" },
-  { href: "/scenarios/seminar", label: "講座、課程、教育訓練", note: "多場次簽到、事後對帳", image: "/brand/scenario-seminar.png" },
-  { href: "/scenarios/brand-event", label: "品牌活動、展會", note: "品牌客製化與自助報到", image: "/brand/scenario-expo.png" },
-  { href: "/scenarios/community", label: "社群聚會", note: "來賓只填姓名與電話", image: "/brand/scenario-community.png" },
-  { href: "/scenarios/excel-list", label: "已有 Excel 名單", note: "匯入名單，現場只做報到", image: "/brand/scenario-excel.png" },
+  { href: "/cases/elementary-school", key: "caseElementary", image: "/brand/scenario-school.png", hasTag: true },
+  { href: "/scenarios/school", key: "school", image: "/brand/scenario-school.png" },
+  { href: "/scenarios/seminar", key: "seminar", image: "/brand/scenario-seminar.png" },
+  { href: "/scenarios/brand-event", key: "brandEvent", image: "/brand/scenario-expo.png" },
+  { href: "/scenarios/community", key: "community", image: "/brand/scenario-community.png" },
+  { href: "/scenarios/excel-list", key: "excelList", image: "/brand/scenario-excel.png" },
 ];
 
-export function ScenarioLinks({ exclude }: { exclude?: string }) {
+export async function ScenarioLinks({ exclude }: { exclude?: string }) {
+  const t = await getTranslations("site");
   const items = ITEMS.filter((i) => i.href !== exclude);
   return (
     <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -32,9 +34,9 @@ export function ScenarioLinks({ exclude }: { exclude?: string }) {
               className="h-14 w-14 shrink-0 object-contain transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
             <span className="min-w-0 flex-1">
-              {item.tag ? <span className="block text-xs font-bold text-orange">{item.tag}</span> : null}
-              <span className="block text-base font-bold leading-snug text-charcoal">{item.label}</span>
-              <span className="mt-0.5 block text-sm leading-5 text-charcoal/60">{item.note}</span>
+              {item.hasTag ? <span className="block text-xs font-bold text-orange">{t(`links.${item.key}.tag`)}</span> : null}
+              <span className="block text-base font-bold leading-snug text-charcoal">{t(`links.${item.key}.label`)}</span>
+              <span className="mt-0.5 block text-sm leading-5 text-charcoal/60">{t(`links.${item.key}.note`)}</span>
             </span>
             <ArrowRight
               size={18}

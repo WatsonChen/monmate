@@ -1,0 +1,16 @@
+{
+  "notFound": "Ticket not found",
+  "notFoundHint": "Please check that the link is correct",
+  "title": "Entry ticket",
+  "checkedIn": "Checked in",
+  "codeLabel": "Check-in code",
+  "showQr": "Show QR code",
+  "showCodeOnly": "Show code only",
+  "saveTitle": "Please save this ticket",
+  "saveBody": "This page's URL is your entry pass and can't be recovered with your phone number once closed. Take a screenshot, or send the link to yourself on LINE.",
+  "shareText": "{name} entry ticket (do not share with others)",
+  "saveToLine": "Send to myself on LINE",
+  "noStaffTitle": "No staff on site?",
+  "noStaffBody": "Scan the QR code posted at the venue to check in yourself",
+  "poweredBy": "Powered by MonMate"
+}

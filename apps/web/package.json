@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "i18n:check": "node scripts/check-messages.mjs"
   },
   "dependencies": {
     "@monmate/config": "*",
@@ -21,6 +22,7 @@
     "html5-qrcode": "^2.3.8",
     "lucide-react": "^0.468.0",
     "next": "^16.4.6",
+    "next-intl": "^4",
     "qrcode": "1.5.4",
     "react": "^19.2.0",
     "react-day-picker": "^8.10.2",

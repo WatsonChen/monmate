@@ -1,0 +1,22 @@
+{
+  "loadFailed": "Failed to load events",
+  "connectFailed": "Can't reach the server. Please try again later.",
+  "notConfigured": "No API or event configured yet",
+  "exportFailed": "Export failed",
+  "dataFailed": "Failed to load the data",
+  "eyebrow": "Export reports",
+  "title": "Download check-in records",
+  "chooseEvent": "Choose an event",
+  "csv": {
+    "title": "CSV / Excel report",
+    "desc": "Includes name, phone, check-in status, check-in time and method",
+    "exporting": "Exporting...",
+    "button": "Export report"
+  },
+  "pdf": {
+    "title": "PDF event summary",
+    "desc": "Registration and check-in stats with charts, ready to print or save as PDF",
+    "generating": "Generating...",
+    "button": "Download PDF"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "loadFailed": "행사를 불러오지 못했습니다",
+  "connectFailed": "서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.",
+  "notConfigured": "API 또는 행사가 설정되지 않았습니다",
+  "exportFailed": "내보내기에 실패했습니다",
+  "dataFailed": "데이터를 불러오지 못했습니다",
+  "eyebrow": "보고서 내보내기",
+  "title": "체크인 기록 다운로드",
+  "chooseEvent": "행사 선택",
+  "csv": {
+    "title": "CSV / Excel 보고서",
+    "desc": "이름, 전화번호, 체크인 상태, 체크인 시간, 체크인 방식 포함",
+    "exporting": "내보내는 중...",
+    "button": "보고서 내보내기"
+  },
+  "pdf": {
+    "title": "PDF 행사 요약 보고서",
+    "desc": "등록·체크인 통계와 차트로, 인쇄하거나 PDF로 저장하기 좋습니다",
+    "generating": "생성 중...",
+    "button": "PDF 다운로드"
+  }
+}

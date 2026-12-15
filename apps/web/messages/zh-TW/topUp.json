@@ -1,0 +1,17 @@
+{
+  "loadFailed": "讀取方案失敗",
+  "checkoutFailed": "建立付款連結失敗",
+  "defaultTitle": "點數不足，請先儲值",
+  "defaultDescription": "付款完成後會自動回到這個操作，不需要重新選檔。",
+  "billedPeople": "本次實際新增的計費人數",
+  "neededCredits": "本次所需點數",
+  "balance": "目前餘額",
+  "balanceAfter": "操作後預計餘額",
+  "floorNote": "帳戶最多可先使用 {allowance} 點臨時額度，操作後餘額需在 {floor} 點以上；至少需再購買 <strong>{min}</strong> 點。",
+  "notEnough": "・仍不足本次所需",
+  "afterPurchase": "購買後、完成本次操作的預計餘額：<strong>{credits}</strong>",
+  "stillBelowFloor": "（仍低於下限，請改選較大的方案或分次購買）",
+  "later": "稍後再說",
+  "goingToPay": "前往付款",
+  "goToPay": "前往付款"
+}

@@ -1,0 +1,19 @@
+{
+  "navOverview": "概要",
+  "navEvents": "イベント一覧",
+  "navSurvey": "アンケート",
+  "navAnalytics": "データ分析",
+  "navExport": "レポート出力",
+  "credits": "ポイント",
+  "creditsHint": "登録者 1 名につき 1 ポイントを使用",
+  "topUp": "チャージ／ポイント購入",
+  "logout": "ログアウト",
+  "logoutAll": "すべての端末からログアウト",
+  "logoutAllConfirm": "すべての端末からログアウトしますか？この端末を含め、ログイン中のすべての端末で再ログインが必要になります。",
+  "logoutAllFailed": "すべての端末からのログアウトに失敗しました。しばらくしてからもう一度お試しください。",
+  "lowBalance": "ポイント残高は <strong>{credits}</strong> ポイントで、臨時枠を使用中です（最小 {floor} ポイントまで）。",
+  "lowBalanceUsedUp": "臨時枠を使い切りました。チャージしないと参加者を追加できません。",
+  "lowBalanceAdvice": "次回の追加やインポートが止まらないよう、チャージをおすすめします。",
+  "goTopUp": "チャージする",
+  "dismissReminder": "通知を閉じる"
+}

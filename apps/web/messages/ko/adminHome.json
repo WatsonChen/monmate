@@ -1,0 +1,19 @@
+{
+  "loadFailed": "관리자 페이지 데이터를 불러오지 못했습니다",
+  "networkError": "서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.",
+  "title": "체크인 개요",
+  "addEvent": "행사 추가",
+  "demoPage": "데모 체크인 페이지",
+  "pleaseLogin": "먼저 관리자 페이지에 로그인해 주세요.",
+  "goLogin": "로그인하러 가기",
+  "statEvents": "행사 수",
+  "statRegistrations": "총 등록",
+  "statCheckIns": "체크인 기록",
+  "statCredits": "포인트",
+  "recentEvent": "최근 행사",
+  "noEventsYet": "아직 만든 행사가 없습니다",
+  "registrations": "등록 {count}",
+  "noEventsHint": "행사를 만들면 명단 가져오기, 체크인 코드와 QR 토큰 생성이 가능하며 여기에서 체크인 현황을 확인할 수 있습니다.",
+  "createEvent": "행사 만들기",
+  "viewEvents": "행사 보기"
+}

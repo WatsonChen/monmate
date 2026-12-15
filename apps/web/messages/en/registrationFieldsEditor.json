@@ -1,0 +1,10 @@
+{
+  "optionsPlaceholder": "Options (comma-separated)",
+  "presetTitle": "Preset fields (name and phone are always required)",
+  "required": "Required",
+  "fieldNamePlaceholder": "Field name (e.g. Company name)",
+  "typeText": "Text",
+  "typeNumber": "Number",
+  "typeSelect": "Single choice",
+  "addCustom": "Add custom field"
+}

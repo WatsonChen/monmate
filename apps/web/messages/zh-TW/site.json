@@ -1,0 +1,81 @@
+{
+  "links": {
+    "school": {
+      "label": "學校活動",
+      "note": "家長會、校內研習、研討會"
+    },
+    "seminar": {
+      "label": "講座、課程、教育訓練",
+      "note": "多場次簽到、事後對帳"
+    },
+    "brandEvent": {
+      "label": "品牌活動、展會",
+      "note": "品牌客製化與自助報到"
+    },
+    "community": {
+      "label": "社群聚會",
+      "note": "來賓只填姓名與電話"
+    },
+    "excelList": {
+      "label": "已有 Excel 名單",
+      "note": "匯入名單，現場只做報到"
+    },
+    "caseElementary": {
+      "tag": "客戶案例",
+      "label": "小學家長會案例",
+      "note": "改用現場 QR Code 自助報到"
+    }
+  },
+  "guides": {
+    "offlineCheckIn": {
+      "label": "活動現場網路不穩時，報到怎麼備援？",
+      "desc": "整理紙本名單、序號報到、電話查詢等備援做法，並說明 MonMate 的報到方式與網路需求。"
+    },
+    "exportReport": {
+      "label": "活動結束後，怎麼匯出出席報表？",
+      "desc": "說明報到紀錄、CSV 與 Excel 匯出，適合研討會、課程與學校活動主辦方。"
+    }
+  },
+  "scenarioPage": {
+    "nav": {
+      "pains": "常見痛點",
+      "flow": "使用流程",
+      "suitable": "適用活動",
+      "compare": "做法比較",
+      "staffing": "現場人力",
+      "cost": "費用範例",
+      "faq": "常見問題"
+    },
+    "navAria": "本頁內容",
+    "crumbScenarios": "適用場景",
+    "crumbHome": "首頁",
+    "defaultSecondaryCta": "查看費用試算",
+    "painsTitle": "常見的報到痛點",
+    "flowTitle": "用 MonMate 的流程",
+    "valueProp": "讓工作人員從逐一核對名單，變成只處理例外與引導動線。",
+    "step1": "STEP 1",
+    "step2": "STEP 2",
+    "step3": "STEP 3",
+    "before": "活動前",
+    "during": "活動當天",
+    "after": "活動後",
+    "withMonmate": "用 MonMate",
+    "staffingTitle": "現場人力怎麼安排",
+    "costTitle": "費用範例",
+    "colPeople": "報名／匯入人數（含攜伴）",
+    "colCredits": "需扣點數",
+    "colPlan": "最划算的購買方式",
+    "colCost": "零餘額時最低購買金額",
+    "colBranded": "加購品牌客製化後需購買金額",
+    "people": "{count} 人",
+    "credits": "{count} 點",
+    "brandedTotal": "（共 {count} 點）",
+    "costNote": "每人 1 點，報名者與攜伴分別計算；依報名／匯入人數計算，不是實際到場人數；建立活動免費；人數上限只是容量設定，不扣點；點數可跨活動使用，用不完會保留在帳號中。",
+    "fullPricing": "完整價格說明",
+    "faqTitle": "常見問題",
+    "relatedTitle": "相關頁面",
+    "moreTitle": "其他適用情境與使用指南",
+    "ctaTitle": "準備好試試看了嗎？",
+    "ctaBody": "建立活動免費，點數用多少扣多少。"
+  }
+}

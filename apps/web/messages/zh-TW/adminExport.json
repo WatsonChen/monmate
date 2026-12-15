@@ -1,0 +1,22 @@
+{
+  "loadFailed": "讀取活動失敗",
+  "connectFailed": "無法連線到伺服器，請稍後再試",
+  "notConfigured": "尚未設定 API 或活動",
+  "exportFailed": "匯出失敗",
+  "dataFailed": "讀取數據失敗",
+  "eyebrow": "匯出報表",
+  "title": "下載報到紀錄",
+  "chooseEvent": "選擇活動",
+  "csv": {
+    "title": "CSV / Excel 報表",
+    "desc": "包含姓名、電話、報到狀態、報到時間、報到方式",
+    "exporting": "匯出中...",
+    "button": "匯出報表"
+  },
+  "pdf": {
+    "title": "PDF 活動摘要報告",
+    "desc": "報名/報到統計與圖表，適合列印或存成 PDF",
+    "generating": "產生中...",
+    "button": "下載 PDF"
+  }
+}

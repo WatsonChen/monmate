@@ -8,32 +8,17 @@ import type {
   PricingTierDTO
 } from "@monmate/types";
 import { CreditCard, RefreshCcw, Receipt, History } from "lucide-react";
+import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { apiFetch } from "../lib/api";
 import { perPointPrice } from "../lib/pricing";
 import { REFUND_TERMS_VERSION } from "../lib/refund-terms";
 import { PurchaseConsentDialog } from "./PurchaseConsentDialog";
 import { DotsLoading } from "./DotsLoading";
-import { SIGNUP_BONUS_RULES } from "../lib/signup-bonus";
+import { signupBonusCopy } from "../lib/signup-bonus";
 
-function formatDate(value: string) {
-  return new Date(value).toLocaleString("zh-TW", {
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit"
-  });
-}
-
-const statusLabel: Record<string, string> = {
-  PENDING: "待付款",
-  PAID: "已付款",
-  FAILED: "付款失敗",
-  EXPIRED: "已過期",
-  CANCELED: "已取消",
-  REFUNDED: "已退款"
-};
+// 狀態與異動項目的文字在 messages/<locale>/adminBilling.json 的 status.* / reason.*
+const STATUS_KEYS = ["PENDING", "PAID", "FAILED", "EXPIRED", "CANCELED", "REFUNDED"];
 
 const statusColor: Record<string, string> = {
   PAID: "text-green-600",
@@ -44,16 +29,23 @@ const statusColor: Record<string, string> = {
   REFUNDED: "text-blue-500"
 };
 
-const reasonLabel: Record<CreditTransactionReason, string> = {
-  PAYMENT_TOPUP: "購買加值",
-  ATTENDEE_CREATE: "新增報名者",
-  ATTENDEE_IMPORT: "匯入報名者",
-  MANUAL_ADJUSTMENT: "人工調整",
-  SIGNUP_BONUS: "註冊贈點",
-  FEATURE_UNLOCK: "解鎖進階功能"
-};
+const REASON_KEYS: CreditTransactionReason[] = [
+  "PAYMENT_TOPUP",
+  "ATTENDEE_CREATE",
+  "ATTENDEE_IMPORT",
+  "MANUAL_ADJUSTMENT",
+  "SIGNUP_BONUS",
+  "FEATURE_UNLOCK"
+];
 
 export function AdminBillingClient() {
+  const t = useTranslations("adminBilling");
+  const tc = useTranslations("common");
+  const format = useFormatter();
+  const formatDate = (value: string) =>
+    format.dateTime(new Date(value), { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+  // 金額一律是新台幣；語系只影響數字的千分位格式
+  const twd = (n: number) => `NT$ ${format.number(n)}`;
   const [token, setToken] = useState("");
   const [billing, setBilling] = useState<BillingStatusDTO | null>(null);
   const [pricingTiers, setPricingTiers] = useState<PricingTierDTO[]>([]);
@@ -86,33 +78,33 @@ export function AdminBillingClient() {
     if (paymentId && storedToken) {
       void confirmPayment(paymentId, storedToken);
     } else if (params.get("payment") === "failed") {
-      setMessage("付款失敗，請重試。");
+      setMessage(t("paymentFailedRetry"));
     }
     void loadBilling(storedToken);
     void loadPricingTiers(storedToken);
   }, []);
 
   async function confirmPayment(paymentId: string, authToken: string) {
-    setMessage("正在確認付款結果…");
+    setMessage(t("confirming"));
     for (let i = 0; i < 30; i += 1) {
       const res = await apiFetch<PaymentStatusDTO>(`/billing/payments/${paymentId}`, { token: authToken });
       if (res.success && res.data) {
         const p = res.data;
         if (p.status === "PAID") {
-          setMessage("付款完成！點數已入帳。");
+          setMessage(t("paymentDone"));
           void loadBilling(authToken);
           window.dispatchEvent(new CustomEvent("credits-changed"));
           return;
         }
         if (p.status === "FAILED" || p.status === "CANCELED" || p.status === "EXPIRED") {
-          setMessage("付款失敗或已取消，沒有扣款也沒有加點，可以重新購買。");
+          setMessage(t("paymentCanceled"));
           return;
         }
         if (p.stale) break;
       }
       await new Promise((resolve) => setTimeout(resolve, 2000));
     }
-    setMessage("尚未收到付款結果。若你已付款，點數會在金流通知到達後自動入帳，請稍後重新整理本頁。");
+    setMessage(t("paymentPending"));
   }
 
   async function checkout() {
@@ -126,7 +118,7 @@ export function AdminBillingClient() {
     });
     setIsCheckingOut(false);
     if (!res.success || !res.data) {
-      setMessage(res.error?.message ?? "建立付款連結失敗");
+      setMessage(res.error?.message ?? t("checkoutFailed"));
       return;
     }
     const form = document.createElement("form");
@@ -149,13 +141,13 @@ export function AdminBillingClient() {
   return (
     <>
       <div>
-        <p className="text-sm font-bold text-orange">儲值</p>
-        <h1 className="text-2xl font-bold">點數管理</h1>
+        <p className="text-sm font-bold text-orange">{t("kicker")}</p>
+        <h1 className="text-2xl font-bold">{t("title")}</h1>
       </div>
 
       {message && (
         <section className={`mt-5 rounded-lg border p-4 text-sm font-semibold ${
-          message.includes("完成") ? "border-green-200 bg-green-50 text-green-700" : "border-orange/20 bg-orange/10"
+          message === t("paymentDone") ? "border-green-200 bg-green-50 text-green-700" : "border-orange/20 bg-orange/10"
         }`}>
           {message}
         </section>
@@ -169,8 +161,8 @@ export function AdminBillingClient() {
               <CreditCard size={20} />
             </span>
             <div>
-              <h2 className="text-lg font-bold">目前點數</h2>
-              <p className="text-sm text-charcoal/60">可用於新增報到名額，或解鎖活動的進階功能</p>
+              <h2 className="text-lg font-bold">{t("currentCredits")}</h2>
+              <p className="text-sm text-charcoal/60">{t("currentCreditsHint")}</p>
             </div>
             <button
               type="button"
@@ -182,18 +174,19 @@ export function AdminBillingClient() {
           </div>
           <div className="mt-5 flex items-end gap-2">
             <span className="text-5xl font-bold text-orange">{credits}</span>
-            <span className="mb-1 text-lg font-semibold text-charcoal/60">點</span>
+            <span className="mb-1 text-lg font-semibold text-charcoal/60">{t("unit")}</span>
           </div>
           <p className="mt-2 text-xs text-charcoal/50">
-            新增或匯入報名者時依實際人數扣點，活動的人數上限僅作為容量設定
+            {t("deductNote")}
           </p>
-          <p className="mt-1 text-xs text-charcoal/50">{SIGNUP_BONUS_RULES}</p>
+          <p className="mt-1 text-xs text-charcoal/50">{signupBonusCopy(tc).rules}</p>
         </section>
 
         {/* 購買方案 */}
         <section className="rounded-lg border border-charcoal/10 bg-white p-5">
-          <h2 className="text-lg font-bold">購買點數</h2>
-          <p className="mt-1 text-sm text-charcoal/60">選擇方案後前往藍新金流付款</p>
+          <h2 className="text-lg font-bold">{t("buyCredits")}</h2>
+          <p className="mt-1 text-sm text-charcoal/60">{t("buyHint")}</p>
+          <p className="mt-1 text-xs text-charcoal/50">{tc("currencyNote")}</p>
 
           <div className="mt-4 space-y-2">
             {pricingTiers.map((tier) => (
@@ -208,15 +201,15 @@ export function AdminBillingClient() {
                 <span>
                   <span className="block font-bold">{tier.label}</span>
                   <span className="text-xs text-charcoal/55">
-                    {tier.attendeeCredits} 點 · {tier.attendeeRange}
+                    {tc("credits", { count: tier.attendeeCredits })} · {tier.attendeeRange}
                   </span>
                 </span>
                 <span className="flex items-center gap-2 font-bold">
                   <span className="flex flex-col items-end">
                     <span className="text-xs font-normal text-charcoal/40 line-through">
-                      NT$ {(tier.amount * 5).toLocaleString()}
+                      {twd(tier.amount * 5)}
                     </span>
-                    NT$ {tier.amount.toLocaleString()}
+                    {twd(tier.amount)}
                   </span>
                   <input
                     type="radio"
@@ -234,26 +227,26 @@ export function AdminBillingClient() {
           {selectedTier && (
             <div className="mt-4 rounded-lg bg-paper p-3 text-sm">
               <div className="flex justify-between">
-                <span className="text-charcoal/60">購買點數</span>
-                <span className="font-bold">{selectedTier.attendeeCredits} 點</span>
+                <span className="text-charcoal/60">{t("summaryCredits")}</span>
+                <span className="font-bold">{tc("credits", { count: selectedTier.attendeeCredits })}</span>
               </div>
               <div className="mt-1 flex justify-between">
-                <span className="text-charcoal/60">單價</span>
+                <span className="text-charcoal/60">{t("unitPrice")}</span>
                 <span className="flex flex-col items-end font-semibold">
                   <span className="text-xs font-normal text-charcoal/40 line-through">
-                    NT$ {(selectedTier.amount * 5 / selectedTier.attendeeCredits).toFixed(2)} / 點
+                    {t("perCredit", { price: `NT$ ${(selectedTier.amount * 5 / selectedTier.attendeeCredits).toFixed(2)}` })}
                   </span>
-                  NT$ {perPointPrice({ credits: selectedTier.attendeeCredits, price: selectedTier.amount })} / 點
+                  {t("perCredit", { price: `NT$ ${perPointPrice({ credits: selectedTier.attendeeCredits, price: selectedTier.amount })}` })}
                 </span>
               </div>
               <div className="mt-2 flex justify-between border-t border-charcoal/10 pt-2">
-                <span className="font-semibold">總計</span>
+                <span className="font-semibold">{t("total")}</span>
                 <span className="flex flex-col items-end">
                   <span className="text-xs font-normal text-charcoal/40 line-through">
-                    NT$ {(selectedTier.amount * 5).toLocaleString()}
+                    {twd(selectedTier.amount * 5)}
                   </span>
                   <span className="text-lg font-bold text-orange">
-                    NT$ {selectedTier.amount.toLocaleString()}
+                    {twd(selectedTier.amount)}
                   </span>
                 </span>
               </div>
@@ -267,12 +260,12 @@ export function AdminBillingClient() {
             className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-orange text-sm font-bold text-white disabled:opacity-40"
           >
             <CreditCard size={16} />
-            {isCheckingOut ? <>前往付款<DotsLoading /></> : "立即購買"}
+            {isCheckingOut ? <>{t("goingToPay")}<DotsLoading /></> : t("buyNow")}
           </button>
           <PurchaseConsentDialog
             open={confirmOpen}
-            planLabel={selectedTier ? `${selectedTier.label}（${selectedTier.attendeeCredits} 點）` : ""}
-            priceText={selectedTier ? `NT$ ${selectedTier.amount.toLocaleString()}` : ""}
+            planLabel={selectedTier ? t("planLabel", { label: selectedTier.label, credits: selectedTier.attendeeCredits }) : ""}
+            priceText={selectedTier ? twd(selectedTier.amount) : ""}
             busy={isCheckingOut}
             onCancel={() => setConfirmOpen(false)}
             onConfirm={() => void checkout()}
@@ -285,16 +278,16 @@ export function AdminBillingClient() {
         <section className="mt-5 rounded-lg border border-charcoal/10 bg-white p-5">
           <div className="flex items-center gap-2">
             <Receipt size={18} />
-            <h2 className="text-lg font-bold">付款紀錄</h2>
+            <h2 className="text-lg font-bold">{t("paymentHistory")}</h2>
           </div>
           <div className="mt-4 overflow-x-auto">
             <div className="min-w-[560px] overflow-hidden rounded-lg border border-charcoal/10">
               <div className="grid grid-cols-[1fr_1fr_1fr_1fr_1fr] bg-cloud px-4 py-3 text-sm font-bold">
-                <span>方案</span>
-                <span>點數</span>
-                <span>金額</span>
-                <span>狀態</span>
-                <span>日期</span>
+                <span>{t("colPlan")}</span>
+                <span>{t("colCredits")}</span>
+                <span>{t("colAmount")}</span>
+                <span>{t("colStatus")}</span>
+                <span>{t("colDate")}</span>
               </div>
               {billing.recentPayments.map((p) => (
                 <div
@@ -303,9 +296,9 @@ export function AdminBillingClient() {
                 >
                   <span className="font-semibold">{p.pricingTier ?? "—"}</span>
                   <span>{p.creditsGranted > 0 ? `+${p.creditsGranted}` : "—"}</span>
-                  <span>NT$ {p.amountTotal?.toLocaleString() ?? "—"}</span>
+                  <span>{p.amountTotal != null ? twd(p.amountTotal) : "—"}</span>
                   <span className={`font-bold ${statusColor[p.status] ?? ""}`}>
-                    {statusLabel[p.status] ?? p.status}
+                    {STATUS_KEYS.includes(p.status) ? t(`status.${p.status}`) : p.status}
                   </span>
                   <span className="text-charcoal/60">{p.paidAt ? formatDate(p.paidAt) : formatDate(p.createdAt)}</span>
                 </div>
@@ -320,30 +313,30 @@ export function AdminBillingClient() {
         <section className="mt-5 rounded-lg border border-charcoal/10 bg-white p-5">
           <div className="flex items-center gap-2">
             <History size={18} />
-            <h2 className="text-lg font-bold">點數異動明細</h2>
+            <h2 className="text-lg font-bold">{t("transactions")}</h2>
           </div>
           <div className="mt-4 overflow-x-auto">
             <div className="min-w-[560px] overflow-hidden rounded-lg border border-charcoal/10">
               <div className="grid grid-cols-[1fr_1fr_1fr_1fr] bg-cloud px-4 py-3 text-sm font-bold">
-                <span>項目</span>
-                <span>異動</span>
-                <span>異動後餘額</span>
-                <span>日期</span>
+                <span>{t("colItem")}</span>
+                <span>{t("colChange")}</span>
+                <span>{t("colBalanceAfter")}</span>
+                <span>{t("colDate")}</span>
               </div>
-              {billing.recentTransactions.map((t) => (
+              {billing.recentTransactions.map((tx) => (
                 <div
-                  key={t.id}
+                  key={tx.id}
                   className="grid grid-cols-[1fr_1fr_1fr_1fr] items-center border-t border-charcoal/10 px-4 py-3 text-sm"
                 >
                   <span className="font-semibold">
-                    {reasonLabel[t.reason] ?? t.reason}
-                    {t.note && <span className="block text-xs font-normal text-charcoal/50">{t.note}</span>}
+                    {REASON_KEYS.includes(tx.reason) ? t(`reason.${tx.reason}`) : tx.reason}
+                    {tx.note && <span className="block text-xs font-normal text-charcoal/50">{tx.note}</span>}
                   </span>
-                  <span className={`font-bold ${t.amount > 0 ? "text-green-600" : "text-red-500"}`}>
-                    {t.amount > 0 ? `+${t.amount}` : t.amount}
+                  <span className={`font-bold ${tx.amount > 0 ? "text-green-600" : "text-red-500"}`}>
+                    {tx.amount > 0 ? `+${tx.amount}` : tx.amount}
                   </span>
-                  <span>{t.balanceAfter}</span>
-                  <span className="text-charcoal/60">{formatDate(t.createdAt)}</span>
+                  <span>{tx.balanceAfter}</span>
+                  <span className="text-charcoal/60">{formatDate(tx.createdAt)}</span>
                 </div>
               ))}
             </div>

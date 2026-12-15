@@ -1,0 +1,16 @@
+{
+  "siteName": "MonMate Event Check-in",
+  "title": "MonMate Event Check-in | QR code check-in, online registration, guest list management",
+  "titleTemplate": "%s | MonMate Event Check-in",
+  "description": "MonMate is an event check-in platform that combines online registration with QR code check-in: create an event, open registration or import a guest list, then check people in on site by scanning a QR code, entering a code or looking up a phone number on a phone. It also offers attendance-rate analytics, report export and surveys. Great for talks, courses, brand events and expos.",
+  "keywords": [
+    "MonMate",
+    "event check-in system",
+    "QR code check-in",
+    "online registration",
+    "event registration",
+    "guest list management",
+    "seminar check-in",
+    "expo check-in"
+  ]
+}

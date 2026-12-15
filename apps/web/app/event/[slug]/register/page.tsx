@@ -1,5 +1,6 @@
 import type { ApiResponse } from "@monmate/types";
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { Link } from "../../../../i18n/navigation";
 import { BrandLogo } from "../../../components/BrandLogo";
 import { EventRegisterClient } from "../../../components/EventRegisterClient";
 
@@ -55,15 +56,16 @@ export default async function EventRegisterPage({
 }) {
   const { slug } = await params;
   const { token } = await searchParams;
+  const t = await getTranslations("event");
 
   if (!token) {
     return (
       <main className="mx-auto grid min-h-dvh max-w-md place-items-center px-5 py-8">
         <section className="w-full rounded-lg border border-charcoal/10 bg-white p-6 text-center shadow-soft">
           <BrandLogo variant="horizontal" className="mx-auto h-16 w-48 object-contain" />
-          <h1 className="mt-6 text-xl font-bold">連結無效</h1>
+          <h1 className="mt-6 text-xl font-bold">{t("invalidLinkTitle")}</h1>
           <p className="mt-2 text-sm leading-6 text-charcoal/65">
-            請使用簡訊中收到的完整連結開啟報名頁面。
+            {t("invalidLinkBody")}
           </p>
         </section>
       </main>
@@ -77,9 +79,9 @@ export default async function EventRegisterPage({
       <main className="mx-auto grid min-h-dvh max-w-md place-items-center px-5 py-8">
         <section className="w-full rounded-lg border border-charcoal/10 bg-white p-6 text-center shadow-soft">
           <BrandLogo variant="horizontal" className="mx-auto h-16 w-48 object-contain" />
-          <h1 className="mt-6 text-xl font-bold">找不到活動</h1>
+          <h1 className="mt-6 text-xl font-bold">{t("registerNotFoundTitle")}</h1>
           <Link href="/" className="mt-5 inline-flex h-11 items-center rounded-lg bg-orange px-4 text-sm font-bold text-white">
-            回到 MonMate
+            {t("backToMonmate")}
           </Link>
         </section>
       </main>

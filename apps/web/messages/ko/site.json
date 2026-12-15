@@ -1,0 +1,81 @@
+{
+  "links": {
+    "school": {
+      "label": "학교 행사",
+      "note": "학부모회, 교내 연수, 세미나"
+    },
+    "seminar": {
+      "label": "강연·강좌·교육",
+      "note": "여러 회차 출석 확인과 사후 대조"
+    },
+    "brandEvent": {
+      "label": "브랜드 행사·전시회",
+      "note": "브랜드 커스터마이징과 셀프 체크인"
+    },
+    "community": {
+      "label": "커뮤니티 모임",
+      "note": "방문객은 이름과 전화번호만 입력"
+    },
+    "excelList": {
+      "label": "엑셀 명단이 이미 있는 경우",
+      "note": "명단을 가져오고 현장에서는 체크인만"
+    },
+    "caseElementary": {
+      "tag": "고객 사례",
+      "label": "초등학교 학부모회 사례",
+      "note": "현장 QR 코드 셀프 체크인으로 전환"
+    }
+  },
+  "guides": {
+    "offlineCheckIn": {
+      "label": "행사장 네트워크가 불안정할 때 체크인은 어떻게 대비하나요?",
+      "desc": "종이 명단, 코드 체크인, 전화번호 조회 등 대비 방법과 MonMate의 체크인 방식 및 네트워크 요건을 정리했습니다."
+    },
+    "exportReport": {
+      "label": "행사가 끝난 뒤 출석 보고서는 어떻게 내보내나요?",
+      "desc": "체크인 기록과 CSV·엑셀 내보내기를 설명하며, 학술대회·강좌·학교 행사 주최자에게 알맞습니다."
+    }
+  },
+  "scenarioPage": {
+    "nav": {
+      "pains": "흔한 어려움",
+      "flow": "사용 흐름",
+      "suitable": "알맞은 행사",
+      "compare": "방식 비교",
+      "staffing": "현장 인력",
+      "cost": "비용 예시",
+      "faq": "자주 묻는 질문"
+    },
+    "navAria": "이 페이지의 내용",
+    "crumbScenarios": "활용 사례",
+    "crumbHome": "홈",
+    "defaultSecondaryCta": "비용 계산 보기",
+    "painsTitle": "체크인에서 흔한 어려움",
+    "flowTitle": "MonMate 사용 흐름",
+    "valueProp": "스태프가 명단을 하나씩 대조하는 일에서 벗어나 예외 상황 처리와 동선 안내에만 집중할 수 있습니다.",
+    "step1": "STEP 1",
+    "step2": "STEP 2",
+    "step3": "STEP 3",
+    "before": "행사 전",
+    "during": "행사 당일",
+    "after": "행사 후",
+    "withMonmate": "MonMate를 쓰면",
+    "staffingTitle": "현장 인력은 어떻게 배치하나요",
+    "costTitle": "비용 예시",
+    "colPeople": "등록/가져오기 인원 (동반 포함)",
+    "colCredits": "차감 포인트",
+    "colPlan": "가장 저렴한 구매 방법",
+    "colCost": "잔액이 0일 때 최소 구매 금액",
+    "colBranded": "브랜드 커스터마이징 추가 시 구매 금액",
+    "people": "{count}명",
+    "credits": "{count}포인트",
+    "brandedTotal": "(총 {count}포인트)",
+    "costNote": "1인당 1포인트이며 등록자와 동반 인원은 따로 계산합니다. 등록/가져오기 인원 기준이며 실제 참석자 수가 아닙니다. 행사 만들기는 무료이고 인원 상한은 용량 설정일 뿐 포인트를 차감하지 않습니다. 포인트는 행사 간에 함께 쓸 수 있고 남은 포인트는 계정에 보관됩니다.",
+    "fullPricing": "전체 요금 안내",
+    "faqTitle": "자주 묻는 질문",
+    "relatedTitle": "관련 페이지",
+    "moreTitle": "다른 활용 사례와 사용 가이드",
+    "ctaTitle": "써 볼 준비가 되셨나요?",
+    "ctaBody": "행사 만들기는 무료이며 포인트는 쓴 만큼만 차감됩니다."
+  }
+}

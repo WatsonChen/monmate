@@ -1,0 +1,16 @@
+{
+  "notFound": "티켓을 찾을 수 없습니다",
+  "notFoundHint": "링크가 올바른지 확인해 주세요",
+  "title": "입장 티켓",
+  "checkedIn": "체크인 완료",
+  "codeLabel": "체크인 코드",
+  "showQr": "QR 코드 보기",
+  "showCodeOnly": "코드만 보기",
+  "saveTitle": "이 티켓을 저장해 주세요",
+  "saveBody": "이 페이지의 주소가 입장 증빙입니다. 닫으면 전화번호로 다시 찾을 수 없으니 스크린샷을 찍거나 LINE으로 링크를 본인에게 보내 두세요.",
+  "shareText": "{name} 입장 티켓 (타인에게 전달하지 마세요)",
+  "saveToLine": "LINE으로 나에게 보내 저장하기",
+  "noStaffTitle": "현장에 스태프가 없나요?",
+  "noStaffBody": "행사장에 게시된 QR 코드를 스캔하면 직접 체크인할 수 있습니다",
+  "poweredBy": "Powered by MonMate"
+}

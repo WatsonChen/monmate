@@ -1,0 +1,18 @@
+{
+  "genderMale": "男性",
+  "genderFemale": "女性",
+  "genderOther": "その他",
+  "errEmail": "メールアドレスを入力してください",
+  "errAge": "年齢を入力してください",
+  "errGender": "性別を選択してください",
+  "errCapacity": "参加人数を入力してください",
+  "errCapacityMin": "参加人数は 1 名以上にしてください",
+  "errCustom": "「{label}」を入力してください",
+  "email": "メールアドレス",
+  "age": "年齢",
+  "agePlaceholder": "年齢を入力",
+  "gender": "性別",
+  "capacity": "参加人数",
+  "capacityPlaceholder": "参加人数を入力",
+  "customPlaceholder": "{label}を入力"
+}

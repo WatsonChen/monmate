@@ -1,0 +1,10 @@
+{
+  "optionsPlaceholder": "옵션 (쉼표로 구분)",
+  "presetTitle": "기본 항목 (이름과 휴대폰 번호는 항상 필수)",
+  "required": "필수",
+  "fieldNamePlaceholder": "항목 이름 (예: 회사명)",
+  "typeText": "텍스트",
+  "typeNumber": "숫자",
+  "typeSelect": "단일 선택",
+  "addCustom": "사용자 지정 항목 추가"
+}

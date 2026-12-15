@@ -1,0 +1,17 @@
+{
+  "loadFailed": "포인트 패키지를 불러오지 못했습니다",
+  "checkoutFailed": "결제 링크를 만들지 못했습니다",
+  "defaultTitle": "포인트가 부족합니다. 먼저 충전해 주세요",
+  "defaultDescription": "결제가 끝나면 이 작업으로 자동으로 돌아오므로 파일을 다시 선택할 필요가 없습니다.",
+  "billedPeople": "이번에 실제로 추가되는 과금 인원",
+  "neededCredits": "이번에 필요한 포인트",
+  "balance": "현재 잔액",
+  "balanceAfter": "작업 후 예상 잔액",
+  "floorNote": "계정에서는 최대 {allowance}포인트의 임시 한도를 먼저 사용할 수 있으며, 작업 후 잔액은 {floor}포인트 이상이어야 합니다. 최소 <strong>{min}</strong>포인트를 더 구매해야 합니다.",
+  "notEnough": " · 이번 작업에는 아직 부족합니다",
+  "afterPurchase": "구매 후 이번 작업을 마쳤을 때의 예상 잔액: <strong>{credits}</strong>",
+  "stillBelowFloor": " (아직 하한보다 낮습니다. 더 큰 포인트 패키지를 선택하거나 나눠서 구매해 주세요)",
+  "later": "나중에",
+  "goingToPay": "결제 페이지로 이동 중",
+  "goToPay": "결제하러 가기"
+}

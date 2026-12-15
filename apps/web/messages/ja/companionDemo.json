@@ -1,0 +1,8 @@
+{
+  "prompt": "試してみましょう：登録者1名が同伴者を何名連れてくる？",
+  "registrant": "登録",
+  "total": "合計 <strong>{count}</strong> 名、<strong>{count}</strong> ポイント消費",
+  "remove": "同伴者を1名減らす",
+  "add": "同伴者を1名増やす",
+  "companions": "同伴 {count}"
+}

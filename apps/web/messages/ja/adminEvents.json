@@ -1,0 +1,21 @@
+{
+  "statusEnded": "終了",
+  "statusOngoing": "開催中",
+  "statusOpen": "登録受付中",
+  "statusNotOpen": "受付前",
+  "loadFailed": "イベントを読み込めませんでした",
+  "networkError": "サーバーに接続できません。しばらくしてからもう一度お試しください。",
+  "kicker": "イベント一覧",
+  "title": "イベントと受付リンクの管理",
+  "addEvent": "イベントを追加",
+  "pleaseLogin": "先に管理画面にログインしてください。",
+  "goLogin": "ログインへ",
+  "tableTitle": "イベント情報",
+  "searchPlaceholder": "イベント名／スラッグで検索",
+  "colEvent": "イベント",
+  "colStart": "開始",
+  "colRegistrations": "登録",
+  "colCheckIns": "受付記録",
+  "colStatus": "状態",
+  "empty": "イベントのデータはまだありません"
+}

@@ -1,0 +1,21 @@
+{
+  "statusEnded": "Ended",
+  "statusOngoing": "In progress",
+  "statusOpen": "Open for registration",
+  "statusNotOpen": "Not open yet",
+  "loadFailed": "Failed to load events",
+  "networkError": "Unable to reach the server. Please try again later.",
+  "kicker": "Events",
+  "title": "Manage events and check-in links",
+  "addEvent": "New event",
+  "pleaseLogin": "Please log in to the dashboard first.",
+  "goLogin": "Go to login",
+  "tableTitle": "Event details",
+  "searchPlaceholder": "Search by event name / slug",
+  "colEvent": "Event",
+  "colStart": "Starts",
+  "colRegistrations": "Registered",
+  "colCheckIns": "Check-ins",
+  "colStatus": "Status",
+  "empty": "No events yet"
+}

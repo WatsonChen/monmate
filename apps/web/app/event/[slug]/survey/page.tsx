@@ -1,8 +1,10 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import { apiFetch } from "../../../lib/api";
+import { LanguageSwitcher } from "../../../components/LanguageSwitcher";
 import { LogoLoading } from "../../../components/LogoLoading";
 
 type Question = { id: string; question: string; type: string; options: string[]; order: number };
@@ -10,6 +12,7 @@ type Survey = { id: string; title: string; questions: Question[] };
 type SurveyData = { survey: Survey; attendeeId: string; attendeeName: string };
 
 export default function SurveyPage() {
+  const t = useTranslations("survey");
   const params = useParams<{ slug: string }>();
   const searchParams = useSearchParams();
   const token = searchParams.get("token") ?? "";
@@ -45,23 +48,26 @@ export default function SurveyPage() {
     <main className="grid min-h-dvh place-items-center p-6 text-center">
       <div>
         <p className="text-4xl">🙏</p>
-        <p className="mt-3 text-xl font-bold">感謝您的回饋！</p>
-        <p className="mt-1 text-sm text-charcoal/60">您的意見對我們很重要</p>
+        <p className="mt-3 text-xl font-bold">{t("thanksTitle")}</p>
+        <p className="mt-1 text-sm text-charcoal/60">{t("thanksBody")}</p>
       </div>
     </main>
   );
   if (!data) return (
     <main className="grid min-h-dvh place-items-center p-6 text-center">
-      <p className="font-semibold text-charcoal/60">找不到問卷</p>
+      <p className="font-semibold text-charcoal/60">{t("notFound")}</p>
     </main>
   );
 
   return (
     <main className="min-h-dvh bg-paper p-4">
       <div className="mx-auto max-w-sm space-y-4">
+        <div className="flex justify-end">
+          <LanguageSwitcher className="h-9" />
+        </div>
         <div className="text-center">
           <h1 className="text-xl font-bold">{data.survey.title}</h1>
-          <p className="mt-1 text-sm text-charcoal/60">Hi {data.attendeeName}，請花一分鐘填寫問卷</p>
+          <p className="mt-1 text-sm text-charcoal/60">{t("intro", { name: data.attendeeName })}</p>
         </div>
 
         {data.survey.questions.map((q) => (
@@ -73,7 +79,7 @@ export default function SurveyPage() {
                 onChange={(e) => setAnswers((prev) => ({ ...prev, [q.id]: e.target.value }))}
                 className="mt-2 w-full rounded-lg border border-charcoal/15 p-2 text-sm outline-none focus:border-mint"
                 rows={3}
-                placeholder="請輸入您的回覆…"
+                placeholder={t("textPlaceholder")}
               />
             )}
             {q.type === "rating" && (
@@ -114,7 +120,7 @@ export default function SurveyPage() {
           onClick={() => void submit()}
           className="w-full rounded-lg bg-orange py-3 font-bold text-white"
         >
-          送出問卷
+          {t("submit")}
         </button>
       </div>
     </main>

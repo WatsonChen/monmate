@@ -1,0 +1,35 @@
+{
+  "chooseFirst": "先にイベントを選択してください",
+  "sendFailed": "送信できませんでした",
+  "tpl": {
+    "without": {
+      "label": "チケットを直接送る",
+      "desc": "SMSにQRコードのリンクを含みます。開くだけで受付でき、入力は不要です"
+    },
+    "with": {
+      "label": "登録情報の入力を必須にする",
+      "desc": "SMSに登録リンクを含みます。入力を完了するとQRコードが表示されます"
+    }
+  },
+  "eyebrow": "SMS招待",
+  "title": "イベント招待を送信",
+  "chooseEvent": "イベントを選択",
+  "pleaseChoose": "— 選択してください —",
+  "chooseTemplate": "SMSテンプレートを選択",
+  "previewTitle": "SMSプレビュー",
+  "previewNote": "実際に送信される内容のサンプルです（SMSは現在、繁体字中国語で送信されます）。",
+  "sample": {
+    "without": "【MonMate】王小明 您好，您已報名「活動名稱」(2026/6/5)。報到 QR Code：https://monmate.vercel.app/event/slug/ticket?token=...",
+    "with": "【MonMate】王小明 您好，您已受邀參加「活動名稱」(2026/6/5)。請點擊連結完成報名並取得報到 QR Code：https://monmate.vercel.app/event/slug/ticket?token=..."
+  },
+  "result": "✅ {sent} 件を送信しました（失敗 {failed} 件）",
+  "sending": "送信中…",
+  "send": "SMS招待を送信",
+  "confirm": {
+    "title": "SMS招待を送信しますか？",
+    "body": "「{name}」の登録者全員に送信します。SMSには別途費用がかかり、この操作は取り消せません。",
+    "thisEvent": "このイベント",
+    "cancel": "キャンセル",
+    "send": "送信する"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "eyebrow": "보고서 분석",
+  "title": "행사 데이터",
+  "updatedAt": "{time} 업데이트",
+  "refresh": "새로고침",
+  "chooseEvent": "행사 선택",
+  "pleaseChoose": "— 선택해 주세요 —",
+  "report": {
+    "title": "행사 데이터 요약 보고서 · 생성 {date}",
+    "registeredGroups": "등록 (건)",
+    "registeredPeople": "총 등록 인원",
+    "checkedInPeople": "실제 체크인 인원",
+    "rate": "체크인율",
+    "gender": "성별 분포",
+    "method": "체크인 방식 분포",
+    "age": "연령 분포",
+    "time": "체크인 시간대 분포"
+  },
+  "gender": {
+    "M": "남성",
+    "F": "여성",
+    "OTHER": "기타"
+  },
+  "method": {
+    "QR_CODE": "QR 코드",
+    "MANUAL_CODE": "코드",
+    "PHONE": "전화번호"
+  },
+  "age": {
+    "under18": "18세 이하",
+    "over50": "50세 이상"
+  }
+}

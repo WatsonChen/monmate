@@ -1,0 +1,8 @@
+{
+  "thanksTitle": "Thank you for your feedback!",
+  "thanksBody": "Your feedback matters to us",
+  "notFound": "Survey not found",
+  "intro": "Hi {name}, please take a minute to fill out this survey",
+  "textPlaceholder": "Enter your response…",
+  "submit": "Submit survey"
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type { RegistrationField } from "@monmate/types";
 import { GripVertical, Plus, Trash2 } from "lucide-react";
@@ -9,19 +10,16 @@ type Props = {
   onChange: (fields: RegistrationField[]) => void;
 };
 
+// label 是 registrationFields 命名空間裡的 key（與報名表單共用同一組翻譯）
 const PRESET_FIELDS: { key: string; label: string }[] = [
-  { key: "email", label: "電子郵件" },
-  { key: "age", label: "年齡" },
-  { key: "gender", label: "性別" },
-  { key: "capacity", label: "報名人數" }
+  { key: "email", label: "email" },
+  { key: "age", label: "age" },
+  { key: "gender", label: "gender" },
+  { key: "capacity", label: "capacity" }
 ];
 
 function isPreset(key: string) {
   return PRESET_FIELDS.some((p) => p.key === key);
-}
-
-function labelForKey(key: string) {
-  return PRESET_FIELDS.find((p) => p.key === key)?.label ?? key;
 }
 
 // Owns its own draft text instead of always displaying options.join(","):
@@ -31,6 +29,7 @@ function labelForKey(key: string) {
 // raw text local lets the user type a comma and keep going; the parsed,
 // trimmed options list is still pushed up to the parent on every change.
 function OptionsInput({ options, onChange }: { options: string[]; onChange: (options: string[]) => void }) {
+  const t = useTranslations("registrationFieldsEditor");
   const [text, setText] = useState(options.join(","));
 
   return (
@@ -40,13 +39,15 @@ function OptionsInput({ options, onChange }: { options: string[]; onChange: (opt
         setText(e.target.value);
         onChange(e.target.value.split(",").map((s) => s.trim()).filter(Boolean));
       }}
-      placeholder="選項（用逗號分隔）"
+      placeholder={t("optionsPlaceholder")}
       className="h-9 w-36 shrink-0 rounded-lg border border-charcoal/15 bg-white px-3 text-sm outline-none focus:border-mint"
     />
   );
 }
 
 export function RegistrationFieldsEditor({ fields, onChange }: Props) {
+  const t = useTranslations("registrationFieldsEditor");
+  const tf = useTranslations("registrationFields");
   const presetState = Object.fromEntries(
     PRESET_FIELDS.map((p) => [p.key, fields.find((f) => f.key === p.key) ?? null])
   );
@@ -81,7 +82,7 @@ export function RegistrationFieldsEditor({ fields, onChange }: Props) {
     <div className="space-y-3">
       {/* Preset fields */}
       <div className="rounded-lg border border-charcoal/10 bg-paper p-3">
-        <p className="mb-2 text-xs font-bold text-charcoal/50">預設欄位（姓名、手機永遠必填）</p>
+        <p className="mb-2 text-xs font-bold text-charcoal/50">{t("presetTitle")}</p>
         <div className="space-y-2">
           {PRESET_FIELDS.map(({ key, label }) => {
             const active = presetState[key] !== null;
@@ -95,7 +96,7 @@ export function RegistrationFieldsEditor({ fields, onChange }: Props) {
                     onChange={(e) => togglePreset(key, e.target.checked)}
                     className="h-4 w-4 rounded accent-orange"
                   />
-                  {label}
+                  {tf(label)}
                 </label>
                 {active && (
                   <label className="flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-charcoal/60">
@@ -105,7 +106,7 @@ export function RegistrationFieldsEditor({ fields, onChange }: Props) {
                       onChange={(e) => setPresetRequired(key, e.target.checked)}
                       className="h-3.5 w-3.5 rounded accent-orange"
                     />
-                    必填
+                    {t("required")}
                   </label>
                 )}
               </div>
@@ -123,7 +124,7 @@ export function RegistrationFieldsEditor({ fields, onChange }: Props) {
               <input
                 value={f.label ?? ""}
                 onChange={(e) => updateCustomField(f.key, { label: e.target.value })}
-                placeholder="欄位名稱（例：公司名稱）"
+                placeholder={t("fieldNamePlaceholder")}
                 className="h-9 min-w-0 flex-1 rounded-lg border border-charcoal/15 bg-white px-3 text-sm outline-none focus:border-mint"
               />
               <select
@@ -131,9 +132,9 @@ export function RegistrationFieldsEditor({ fields, onChange }: Props) {
                 onChange={(e) => updateCustomField(f.key, { type: e.target.value as "text" | "number" | "select" })}
                 className="h-9 shrink-0 rounded-lg border border-charcoal/15 bg-white px-2 text-sm outline-none focus:border-mint"
               >
-                <option value="text">文字</option>
-                <option value="number">數字</option>
-                <option value="select">單選</option>
+                <option value="text">{t("typeText")}</option>
+                <option value="number">{t("typeNumber")}</option>
+                <option value="select">{t("typeSelect")}</option>
               </select>
               {f.type === "select" && (
                 <OptionsInput
@@ -148,7 +149,7 @@ export function RegistrationFieldsEditor({ fields, onChange }: Props) {
                   onChange={(e) => updateCustomField(f.key, { required: e.target.checked })}
                   className="h-3.5 w-3.5 rounded accent-orange"
                 />
-                必填
+                {t("required")}
               </label>
               <button
                 type="button"
@@ -168,7 +169,7 @@ export function RegistrationFieldsEditor({ fields, onChange }: Props) {
         className="flex h-9 items-center gap-2 rounded-lg border border-dashed border-charcoal/25 px-3 text-sm font-semibold text-charcoal/60 hover:border-orange/40 hover:text-orange"
       >
         <Plus size={15} />
-        新增自訂欄位
+        {t("addCustom")}
       </button>
     </div>
   );

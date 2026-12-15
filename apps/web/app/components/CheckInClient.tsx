@@ -9,38 +9,40 @@ import {
   Search,
   XCircle
 } from "lucide-react";
+import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { apiFetch } from "../lib/api";
 import { BrandLogo } from "./BrandLogo";
 import { DotsLoading } from "./DotsLoading";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 import { SuccessCracker } from "./SuccessCracker";
 
 type Method = "qr" | "manual";
 
 const statusCopy = {
   SUCCESS: {
-    title: "報到成功！",
+    titleKey: "statusSuccess",
     tone: "bg-mint/25 border-mint text-charcoal",
     icon: Check
   },
   ALREADY_CHECKED_IN: {
-    title: "已報到過",
+    titleKey: "statusAlready",
     tone: "bg-orange/10 border-orange/30 text-charcoal",
     icon: Check
   },
   NOT_FOUND: {
-    title: "找不到報名資料",
+    titleKey: "statusNotFound",
     tone: "bg-orange/10 border-orange/30 text-charcoal",
     icon: Search
   },
   INVALID: {
-    title: "QR Code / 序號無效",
+    titleKey: "statusInvalid",
     tone: "bg-red-50 border-red-200 text-red-900",
     icon: XCircle
   },
   // 工作人員現場報到不受開放時間限制，此狀態實際上不會出現，僅為型別完整性保留
   NOT_STARTED: {
-    title: "活動尚未開放報到",
+    titleKey: "statusNotStarted",
     tone: "bg-orange/10 border-orange/30 text-charcoal",
     icon: XCircle
   }
@@ -59,6 +61,9 @@ export function CheckInClient({
   eventLocation,
   allowEventIdInput = false
 }: CheckInClientProps) {
+  const t = useTranslations("checkin");
+  const format = useFormatter();
+  const formatTime = (value: string) => format.dateTime(new Date(value), { dateStyle: "short", timeStyle: "medium" });
   const [eventId, setEventId] = useState(initialEventId);
   const [method, setMethod] = useState<Method>("qr");
   const [credential, setCredential] = useState("");
@@ -85,14 +90,14 @@ export function CheckInClient({
       });
 
       if (!response.success || !response.data) {
-        setError(response.error?.message ?? "報到失敗");
+        setError(response.error?.message ?? t("errFailed"));
         return;
       }
 
       setResult(response.data);
       setCredential("");
     } catch {
-      setError("無法連線到報到服務");
+      setError(t("errNetwork"));
     } finally {
       setIsSubmitting(false);
     }
@@ -108,9 +113,12 @@ export function CheckInClient({
           variant="horizontal"
           className="h-14 w-40 object-contain object-left"
         />
-        <span className="rounded-full bg-mint/30 px-3 py-1 text-xs font-semibold text-charcoal">
-          現場報到
-        </span>
+        <div className="flex items-center gap-2">
+          <LanguageSwitcher className="h-9" />
+          <span className="rounded-full bg-mint/30 px-3 py-1 text-xs font-semibold text-charcoal">
+            {t("badge")}
+          </span>
+        </div>
       </header>
 
       {isSuccess ? (
@@ -122,24 +130,24 @@ export function CheckInClient({
               variant="horizontal"
               className="mx-auto h-16 w-48 object-contain"
             />
-            <h1 className="mt-8 text-2xl font-bold">來賓報到</h1>
+            <h1 className="mt-8 text-2xl font-bold">{t("guestCheckin")}</h1>
             <p className="mt-2 text-sm font-semibold text-charcoal/60">
-              {eventName ?? "MonMate 活動"}
+              {eventName ?? t("defaultEventName")}
             </p>
 
             <div className="mx-auto mt-10 flex h-36 w-36 items-center justify-center rounded-full bg-mint shadow-soft">
               <Check className="text-white" size={88} strokeWidth={2.6} />
             </div>
 
-            <h2 className="mt-8 text-3xl font-bold">報到成功！</h2>
+            <h2 className="mt-8 text-3xl font-bold">{t("statusSuccess")}</h2>
             {result.attendee ? (
               <p className="mt-3 text-sm font-semibold text-charcoal/60">
-                {result.attendee.name}，電話末三碼 {result.attendee.phoneLastThree}
+                {t("attendeeLine", { name: result.attendee.name, last3: result.attendee.phoneLastThree })}
               </p>
             ) : null}
             {result.attendee?.checkedInAt ? (
               <p className="mt-2 text-xs font-semibold text-charcoal/50">
-                {new Date(result.attendee.checkedInAt).toLocaleString("zh-TW")}
+                {formatTime(result.attendee.checkedInAt)}
               </p>
             ) : null}
 
@@ -153,13 +161,13 @@ export function CheckInClient({
                 }}
                 className="flex h-14 w-full items-center justify-center rounded-lg bg-orange text-base font-bold text-white shadow-soft"
               >
-                下一位來賓
+                {t("nextGuest")}
               </button>
               <Link
                 href="/admin"
                 className="flex h-14 w-full items-center justify-center rounded-lg border border-orange/35 bg-white text-base font-bold text-charcoal/70"
               >
-                查看報到紀錄
+                {t("viewRecords")}
               </Link>
             </div>
           </div>
@@ -169,7 +177,7 @@ export function CheckInClient({
           <section className="mt-8 rounded-lg border border-charcoal/10 bg-white p-4 shadow-soft">
             {eventName ? (
               <div className="mb-5 rounded-lg bg-mint/15 px-4 py-3">
-                <p className="text-xs font-semibold text-charcoal/60">活動</p>
+                <p className="text-xs font-semibold text-charcoal/60">{t("eventLabel")}</p>
                 <h1 className="mt-1 text-xl font-bold text-charcoal">{eventName}</h1>
                 {eventLocation ? (
                   <p className="mt-1 text-sm font-semibold text-charcoal/60">
@@ -182,14 +190,14 @@ export function CheckInClient({
             {allowEventIdInput ? (
               <>
                 <label className="text-sm font-semibold text-charcoal" htmlFor="eventId">
-                  活動 ID
+                  {t("eventId")}
                 </label>
                 <input
                   id="eventId"
                   value={eventId}
                   onChange={(event) => setEventId(event.target.value)}
                   className="mt-2 h-12 w-full rounded-lg border border-charcoal/15 bg-paper px-3 text-base outline-none focus:border-mint"
-                  placeholder="輸入後台活動 ID"
+                  placeholder={t("eventIdPlaceholder")}
                 />
               </>
             ) : null}
@@ -213,19 +221,19 @@ export function CheckInClient({
                 }`}
               >
                 <Keyboard size={18} />
-                手動序號
+                {t("manualCode")}
               </button>
             </div>
 
             <label className="mt-5 block text-sm font-semibold text-charcoal" htmlFor="credential">
-              {method === "qr" ? "QR Token" : "報到序號"}
+              {method === "qr" ? t("qrToken") : t("checkInCode")}
             </label>
             <input
               id="credential"
               value={credential}
               onChange={(event) => setCredential(event.target.value)}
               className="mt-2 h-14 w-full rounded-lg border border-charcoal/15 bg-paper px-4 text-lg font-semibold tracking-wide outline-none focus:border-mint"
-              placeholder={method === "qr" ? "掃描後貼上或輸入 token" : "例如 MM0001"}
+              placeholder={method === "qr" ? t("qrPlaceholder") : t("codePlaceholder")}
             />
 
             <button
@@ -235,7 +243,7 @@ export function CheckInClient({
               className="mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-lg bg-orange text-base font-bold text-white shadow-soft disabled:cursor-not-allowed disabled:bg-charcoal/25"
             >
               <QrCode size={20} />
-              {isSubmitting ? <>處理中<DotsLoading /></> : "開始掃描報到"}
+              {isSubmitting ? <>{t("processing")}<DotsLoading /></> : t("start")}
             </button>
           </section>
 
@@ -254,17 +262,17 @@ export function CheckInClient({
                   </span>
                 ) : null}
                 <div>
-                  <p className="text-lg font-bold">{statusCopy[result.status].title}</p>
+                  <p className="text-lg font-bold">{t(statusCopy[result.status].titleKey)}</p>
                   {result.attendee ? (
                     <p className="text-sm text-charcoal/70">
-                      {result.attendee.name}，電話末三碼 {result.attendee.phoneLastThree}
+                      {t("attendeeLine", { name: result.attendee.name, last3: result.attendee.phoneLastThree })}
                     </p>
                   ) : null}
                 </div>
               </div>
               {result.attendee?.checkedInAt ? (
                 <p className="mt-3 rounded-md bg-white/75 px-3 py-2 text-sm">
-                  報到時間：{new Date(result.attendee.checkedInAt).toLocaleString("zh-TW")}
+                  {t("checkedInAt", { time: formatTime(result.attendee.checkedInAt) })}
                 </p>
               ) : null}
             </section>

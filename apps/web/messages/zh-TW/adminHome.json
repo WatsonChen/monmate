@@ -1,0 +1,19 @@
+{
+  "loadFailed": "讀取後台資料失敗",
+  "networkError": "無法連線到伺服器，請稍後再試",
+  "title": "活動報到總覽",
+  "addEvent": "新增活動",
+  "demoPage": "Demo 報到頁",
+  "pleaseLogin": "請先登入後台。",
+  "goLogin": "前往登入",
+  "statEvents": "活動數",
+  "statRegistrations": "總報名",
+  "statCheckIns": "報到紀錄",
+  "statCredits": "點數",
+  "recentEvent": "最近活動",
+  "noEventsYet": "尚未建立活動",
+  "registrations": "報名 {count}",
+  "noEventsHint": "建立活動後即可匯入名單、產生報到序號與 QR Token，並在這裡查看報到狀態。",
+  "createEvent": "建立活動",
+  "viewEvents": "查看活動"
+}

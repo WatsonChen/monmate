@@ -1,0 +1,10 @@
+{
+  "optionsPlaceholder": "選択肢（カンマ区切り）",
+  "presetTitle": "標準項目（お名前と電話番号は常に必須）",
+  "required": "必須",
+  "fieldNamePlaceholder": "項目名（例：会社名）",
+  "typeText": "テキスト",
+  "typeNumber": "数字",
+  "typeSelect": "単一選択",
+  "addCustom": "カスタム項目を追加"
+}

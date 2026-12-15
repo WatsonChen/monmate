@@ -1,0 +1,89 @@
+{
+  "about": {
+    "meta": {
+      "title": "About MonMate | Event Check-in and Registration Platform | Contact",
+      "description": "MonMate is a Taiwan-based event check-in and registration platform: create events, register or import lists, check in by QR code, code or phone, and get attendance data and surveys. This page explains the service, pricing and how to contact us."
+    },
+    "crumbHome": "Home",
+    "crumb": "About MonMate",
+    "eyebrow": "About us",
+    "h1": "About MonMate",
+    "intro": "MonMate is an event check-in and registration platform that lets organizers handle everything in one place, from preparing the list to on-site check-in and post-event attendance stats.",
+    "serviceTitle": "What we offer",
+    "service": [
+      "Create events and open online registration, or import an Excel/CSV list.",
+      "Check in on site by QR code, code or phone number, with staff working from their phones.",
+      "See the check-in rate and time-slot distribution, export reports, and send a survey after the event."
+    ],
+    "serviceNote": "Suitable for school events, seminars and courses, brand events, expos and community meetups. Check-in needs a network connection; see <link>backup approaches when the venue network is unreliable</link>.",
+    "pricingTitle": "How pricing works",
+    "pricing": "Creating events is free. Organizers buy credits first, then 1 credit per person is used when registering or importing a list; credits work across events and unused credits stay in your account. For the full rules and cost estimates, see <pricing>Pricing</pricing>; for purchase and refund rules, see <refund>Refund policy</refund>.",
+    "trustTitle": "Data and payments",
+    "privacy": "For how personal data is collected and used, see the <link>Privacy policy</link>.",
+    "payment": "Payments are processed through NewebPay, and the service does not store full credit card numbers.",
+    "contactTitle": "Contact us",
+    "contact": "For questions about using the product, payments or refunds, email:",
+    "poweredBy": "MonMate powered by",
+    "company": "Weihui Digital (瑋慧數位)"
+  },
+  "case": {
+    "meta": {
+      "title": "Customer story: Check-in for elementary school parent meetings and seminars",
+      "description": "How a Taiwanese elementary school moved from manual check-in to MonMate: a QR code posted on site lets attendees check themselves in, and staff only handle exceptions and guide the flow."
+    },
+    "crumbHome": "Home",
+    "crumb": "Customer story: elementary school parent meetings and seminars",
+    "eyebrow": "Customer story · Anonymous",
+    "h1": "A Taiwanese elementary school uses QR codes for self check-in at parent meetings and seminars",
+    "anon": "This story is shared anonymously, and the school's name is not disclosed.",
+    "compareTitle": "The difference at the entrance",
+    "compareBody": "At this school's parent meetings and seminars, the guest list used to be checked name by name at the entrance. Drag the slider in the middle to see how the entrance flow and the staff's role changed.",
+    "backgroundTitle": "Background",
+    "background": "The school used to check people in manually, for events including parent meetings and seminars. At every event, the organizer and staff checked the list name by name at the entrance.",
+    "afterTitle": "After switching to MonMate",
+    "after": [
+      "A QR code is posted on site so attendees scan it and check themselves in.",
+      "Staff moved from checking every guest by hand to only handling exceptions and guiding the flow.",
+      "The organizer found tidying up the data quick and smooth, and will keep using it for the next event."
+    ],
+    "moreTitle": "Want to know more?"
+  },
+  "flow": {
+    "before": [
+      {
+        "title": "Arrive at the entrance",
+        "note": "Attendees come to the event entrance"
+      },
+      {
+        "title": "Name-by-name list check",
+        "note": "The organizer and staff check the list by hand at the entrance"
+      },
+      {
+        "title": "Enter",
+        "note": "Go in after being checked"
+      }
+    ],
+    "after": [
+      {
+        "title": "See the on-site QR code",
+        "note": "Posted at the event venue"
+      },
+      {
+        "title": "Scan with a phone",
+        "note": "Attendees check themselves in"
+      },
+      {
+        "title": "Walk straight in",
+        "note": "Once checked in, they can enter"
+      }
+    ],
+    "staffLabel": "Staff:",
+    "staffBefore": "Check every attendee.",
+    "staffAfter": "Only handle exceptions and guide the flow.",
+    "labelBefore": "Before",
+    "labelAfter": "After",
+    "sliderLabel": "Drag to compare before and after",
+    "hint": "Drag the slider left and right to compare before and after.",
+    "note": "Illustrative flow, not actual data."
+  }
+}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Link } from "../../i18n/navigation";
+import { getLocale, getTranslations } from "next-intl/server";
 import { CheckCircle2 } from "lucide-react";
 import {
   Breadcrumb,
@@ -11,6 +12,8 @@ import {
   type Crumb,
 } from "./SiteChrome";
 import { FaqAccordion } from "./FaqAccordion";
+import { ogLocale, type Locale } from "../../i18n/config";
+import { localePath, localizedAlternates } from "../../i18n/seo";
 
 export type GuideSection = {
   id: string;
@@ -22,32 +25,57 @@ export type GuideSection = {
   note?: string;
 };
 
-export type GuideContent = {
-  path: string;
-  metaTitle: string;
-  description: string;
-  h1: string;
-  eyebrow: string;
-  intro: string[];
-  crumbName: string;
-  sections: GuideSection[];
-  faq: [string, string][];
-  related: { label: string; href: string; desc: string }[];
+export type GuideId = "offlineCheckIn" | "exportReport";
+
+/** 指南頁的結構設定（網址與相關連結）；文字都在 messages/<locale>/guides.json */
+export const GUIDE_CONFIG: Record<GuideId, { path: string; relatedHrefs: string[] }> = {
+  offlineCheckIn: {
+    path: "/guides/offline-check-in",
+    relatedHrefs: ["/scenarios/seminar", "/scenarios/excel-list", "/pricing"],
+  },
+  exportReport: {
+    path: "/guides/export-attendance-report",
+    relatedHrefs: ["/scenarios/seminar", "/scenarios/excel-list", "/pricing"],
+  },
 };
 
-export function guideMetadata(c: GuideContent): Metadata {
+export async function guideMetadata(id: GuideId): Promise<Metadata> {
+  const t = await getTranslations("guides");
+  const locale = (await getLocale()) as Locale;
+  const path = GUIDE_CONFIG[id].path;
+  const title = t(`${id}.metaTitle`);
+  const description = t(`${id}.description`);
   return {
     // 標題已自帶品牌名，不再套用全站的標題模板
-    title: { absolute: c.metaTitle },
-    description: c.description,
-    alternates: { canonical: c.path },
-    openGraph: { type: "website", locale: "zh_TW", title: c.metaTitle, description: c.description, url: c.path },
+    title: { absolute: title },
+    description,
+    alternates: localizedAlternates(path, locale),
+    openGraph: { type: "website", locale: ogLocale[locale], title, description, url: localePath(locale, path) },
   };
 }
 
-export function GuidePage({ c }: { c: GuideContent }) {
+export async function GuidePage({ id }: { id: GuideId }) {
+  const t = await getTranslations("guides");
+  const tc = await getTranslations("common");
+  const locale = (await getLocale()) as Locale;
+  const cfg = GUIDE_CONFIG[id];
+  const c = {
+    path: cfg.path,
+    metaTitle: t(`${id}.metaTitle`),
+    description: t(`${id}.description`),
+    h1: t(`${id}.h1`),
+    eyebrow: t(`${id}.eyebrow`),
+    crumbName: t(`${id}.crumbName`),
+    intro: t.raw(`${id}.intro`) as string[],
+    sections: t.raw(`${id}.sections`) as GuideSection[],
+    faq: t.raw(`${id}.faq`) as [string, string][],
+    related: (t.raw(`${id}.related`) as { label: string; desc: string }[]).map((r, i) => ({
+      ...r,
+      href: cfg.relatedHrefs[i] ?? "/",
+    })),
+  };
   const crumbs: Crumb[] = [
-    { name: "首頁", href: "/" },
+    { name: t("chrome.home"), href: "/" },
     { name: c.crumbName, href: c.path },
   ];
   let toneIndex = 0;
@@ -56,7 +84,15 @@ export function GuidePage({ c }: { c: GuideContent }) {
   return (
     <PageShell>
       <JsonLd
-        data={pageJsonLd({ path: c.path, name: c.metaTitle, description: c.description, crumbs, faq: c.faq })}
+        data={pageJsonLd({
+          locale,
+          siteName: tc("siteName"),
+          path: c.path,
+          name: c.metaTitle,
+          description: c.description,
+          crumbs,
+          faq: c.faq,
+        })}
       />
       <div className="mx-auto max-w-4xl px-5 pb-8 pt-8">
         <Breadcrumb crumbs={crumbs} />
@@ -70,10 +106,10 @@ export function GuidePage({ c }: { c: GuideContent }) {
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <CtaButton />
           <Link href="/pricing" className="text-sm font-bold text-orange">
-            查看費用試算 →
+            {t("chrome.pricingLink")}
           </Link>
         </div>
-        <nav aria-label="本頁內容" className="mt-8 flex flex-wrap gap-2">
+        <nav aria-label={t("chrome.navAria")} className="mt-8 flex flex-wrap gap-2">
           {c.sections.map((s) => (
             <a
               key={s.id}
@@ -87,7 +123,7 @@ export function GuidePage({ c }: { c: GuideContent }) {
             href="#faq"
             className="rounded-full border border-charcoal/10 bg-white px-4 py-1.5 text-sm font-semibold text-charcoal/70 transition-colors hover:border-orange/40 hover:text-orange"
           >
-            常見問題
+            {t("chrome.faq")}
           </a>
         </nav>
       </div>
@@ -131,11 +167,11 @@ export function GuidePage({ c }: { c: GuideContent }) {
         </Section>
       ))}
 
-      <Section id="faq" title="常見問題" tone={nextTone()}>
+      <Section id="faq" title={t("chrome.faq")} tone={nextTone()}>
         <FaqAccordion items={c.faq} />
       </Section>
 
-      <Section id="related" title="相關頁面" tone={nextTone()}>
+      <Section id="related" title={t("chrome.related")} tone={nextTone()}>
         <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
           {c.related.map((r) => (
             <Link
@@ -152,12 +188,12 @@ export function GuidePage({ c }: { c: GuideContent }) {
 
       <section className="bg-paper">
         <div className="mx-auto max-w-4xl px-5 py-12 text-center">
-          <h2 className="text-2xl font-bold">準備好試試看了嗎？</h2>
-          <p className="mt-3 text-sm text-charcoal/70">建立活動免費，點數用多少扣多少。</p>
+          <h2 className="text-2xl font-bold">{t("chrome.ctaTitle")}</h2>
+          <p className="mt-3 text-sm text-charcoal/70">{t("chrome.ctaBody")}</p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
             <CtaButton />
             <Link href="/pricing" className="text-sm font-bold text-orange">
-              查看費用試算 →
+              {t("chrome.pricingLink")}
             </Link>
           </div>
         </div>

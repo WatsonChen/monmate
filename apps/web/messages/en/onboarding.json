@@ -1,0 +1,13 @@
+{
+  "step1Title": "Get your guest list in",
+  "step1BodyOpen": "Share the link under \"Event page\" below (or via LINE) so people can register themselves — or add people or import Excel directly in the registration list below.",
+  "step1BodyInvite": "Add attendees or import Excel in the registration list below, then send each attendee their invitation link.",
+  "step2Title": "Prepare on-site check-in",
+  "step2Body": "Download the \"On-site QR\" below and post it at the entrance so guests can scan and check themselves in. If you have people helping on site, add accounts under \"Staff\" — they just scan guests' tickets with their phones. (Skip this if no one is helping.)",
+  "step3Title": "Check in on the day",
+  "step3Body": "Check-in status appears in the list below in real time. After the event, download attendance records from \"Export reports\".",
+  "ariaLabel": "Getting started guide",
+  "title": "Three steps to event check-in",
+  "subtitle": "Completed steps are checked off automatically",
+  "dismiss": "Dismiss guide"
+}

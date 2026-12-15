@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { LanguageSwitcher } from "../../components/LanguageSwitcher";
 import { apiFetch } from "../../lib/api";
 import type { CheckInResultDTO, EventDTO, UserDTO } from "@monmate/types";
 import { Info, Camera, CameraOff, Check, Search, XCircle, StickyNote, Users } from "lucide-react";
@@ -9,15 +11,16 @@ import { DotsLoading } from "../../components/DotsLoading";
 import { SuccessCracker } from "../../components/SuccessCracker";
 
 const resultConfig = {
-  SUCCESS: { color: "bg-mint/20 border-mint/50", icon: Check, iconBg: "bg-mint", label: "報到成功！" },
-  ALREADY_CHECKED_IN: { color: "bg-orange/10 border-orange/30", icon: Check, iconBg: "bg-orange", label: "已全員報到" },
-  NOT_FOUND: { color: "bg-red-50 border-red-200", icon: Search, iconBg: "bg-orange", label: "找不到此代碼" },
-  INVALID: { color: "bg-red-50 border-red-200", icon: XCircle, iconBg: "bg-orange", label: "代碼無效" },
+  SUCCESS: { color: "bg-mint/20 border-mint/50", icon: Check, iconBg: "bg-mint" },
+  ALREADY_CHECKED_IN: { color: "bg-orange/10 border-orange/30", icon: Check, iconBg: "bg-orange" },
+  NOT_FOUND: { color: "bg-red-50 border-red-200", icon: Search, iconBg: "bg-orange" },
+  INVALID: { color: "bg-red-50 border-red-200", icon: XCircle, iconBg: "bg-orange" },
   // 工作人員現場報到不受開放時間限制，此狀態實際上不會出現，僅為型別完整性保留
-  NOT_STARTED: { color: "bg-orange/10 border-orange/30", icon: XCircle, iconBg: "bg-orange", label: "活動尚未開放報到" }
+  NOT_STARTED: { color: "bg-orange/10 border-orange/30", icon: XCircle, iconBg: "bg-orange" }
 } as const;
 
 export default function StaffScanPage() {
+  const t = useTranslations("staffScan");
   const router = useRouter();
   const [user, setUser] = useState<UserDTO | null>(null);
   const [events, setEvents] = useState<EventDTO[]>([]);
@@ -113,7 +116,7 @@ export default function StaffScanPage() {
     setIsChecking(false);
 
     if (!res.success || !res.data) {
-      setMessage(res.error?.message ?? "查詢失敗");
+      setMessage(res.error?.message ?? t("lookupFailed"));
       return;
     }
 
@@ -135,7 +138,7 @@ export default function StaffScanPage() {
     setNoteSaved(false);
     setNoteMessage("");
     setManualCode("");
-  }, [eventId, isChecking]);
+  }, [eventId, isChecking, t]);
 
   // Step 2: 工作人員確認人數 → 實際報到
   async function confirmCheckIn() {
@@ -169,7 +172,7 @@ export default function StaffScanPage() {
     setPreview(null);
     setPendingCredential(null);
 
-    if (!res.success || !res.data) { setMessage(res.error?.message ?? "報到失敗"); return; }
+    if (!res.success || !res.data) { setMessage(res.error?.message ?? t("checkInFailed")); return; }
     setLastCount(countToCheckIn);
     setResult(res.data);
     setNote(res.data.attendee?.note ?? "");
@@ -190,7 +193,7 @@ export default function StaffScanPage() {
     setNoteSaving(false);
     if (!res.success) {
       setNoteSaved(false);
-      setNoteMessage(res.error?.message ?? "備註儲存失敗");
+      setNoteMessage(res.error?.message ?? t("noteSaveFailed"));
       return;
     }
     const savedNote = trimmedNote || null;
@@ -248,16 +251,16 @@ export default function StaffScanPage() {
       <div className="rounded-lg bg-white/80 px-3 py-2.5 space-y-1.5">
         <div className="flex items-center gap-1.5 text-xs font-bold text-charcoal/60">
           <Users size={12} />
-          <span>人數名額</span>
+          <span>{t("capacity.title")}</span>
         </div>
         <div className="flex gap-3 text-sm font-semibold">
-          <span className="text-charcoal/50">共 <span className="text-charcoal font-bold">{cap}</span> 人</span>
+          <span className="text-charcoal/50">{t.rich("capacity.total", { count: cap, b: (c) => <span className="text-charcoal font-bold">{c}</span> })}</span>
           <span className="text-charcoal/30">·</span>
-          <span className="text-charcoal/50">已到 <span className="text-green-600 font-bold">{done}</span> 人</span>
+          <span className="text-charcoal/50">{t.rich("capacity.arrived", { count: done, b: (c) => <span className="text-green-600 font-bold">{c}</span> })}</span>
           <span className="text-charcoal/30">·</span>
           {mode === "result"
-            ? <span className="text-charcoal/50">本次 <span className="text-orange font-bold">+{lastCount}</span></span>
-            : <span className="text-charcoal/50">可報到 <span className="text-orange font-bold">{remaining}</span> 人</span>
+            ? <span className="text-charcoal/50">{t.rich("capacity.thisTime", { count: lastCount, b: (c) => <span className="text-orange font-bold">{c}</span> })}</span>
+            : <span className="text-charcoal/50">{t.rich("capacity.remaining", { count: remaining, b: (c) => <span className="text-orange font-bold">{c}</span> })}</span>
           }
         </div>
       </div>
@@ -271,19 +274,22 @@ export default function StaffScanPage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-xl font-bold">工作人員報到</h1>
+            <h1 className="text-xl font-bold">{t("header.title")}</h1>
             {user && <p className="text-sm text-charcoal/60">{user.name}</p>}
           </div>
-          <button type="button"
-            onClick={() => { setScannerOn(false); window.localStorage.removeItem("monmate.token"); router.push("/admin/login"); }}
-            className="rounded-lg border border-charcoal/15 bg-white px-3 py-1.5 text-xs font-semibold">
-            登出
-          </button>
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher />
+            <button type="button"
+              onClick={() => { setScannerOn(false); window.localStorage.removeItem("monmate.token"); router.push("/admin/login"); }}
+              className="rounded-lg border border-charcoal/15 bg-white px-3 py-1.5 text-xs font-semibold">
+              {t("header.logout")}
+            </button>
+          </div>
         </div>
 
         {/* Event */}
         <div className="rounded-lg border border-charcoal/10 bg-white p-4 space-y-2">
-          <p className="text-sm font-semibold">活動</p>
+          <p className="text-sm font-semibold">{t("event.title")}</p>
           {isStaff ? (
             <>
               {events.length > 1 ? (
@@ -292,23 +298,23 @@ export default function StaffScanPage() {
                   {events.map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}
                 </select>
               ) : (
-                <p className="text-sm font-medium text-charcoal">{eventName || <span className="text-charcoal/40">載入中<DotsLoading /></span>}</p>
+                <p className="text-sm font-medium text-charcoal">{eventName || <span className="text-charcoal/40">{t("event.loading")}<DotsLoading /></span>}</p>
               )}
               <div className="flex items-start gap-2 rounded-lg bg-mint/10 px-3 py-2 text-xs text-charcoal/70">
                 <Info size={13} className="mt-0.5 shrink-0 text-mint" />
-                <span>你的帳號只能看到被指派的活動。</span>
+                <span>{t("event.staffNote")}</span>
               </div>
             </>
           ) : (
             <>
               <select value={eventId} onChange={(e) => selectEvent(e.target.value)}
                 className="h-10 w-full rounded-lg border border-charcoal/15 bg-paper px-3 text-sm outline-none focus:border-mint">
-                <option value="">— 選擇活動 —</option>
+                <option value="">{t("event.choose")}</option>
                 {events.map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}
               </select>
               <div className="flex items-start gap-2 rounded-lg bg-charcoal/5 px-3 py-2 text-xs text-charcoal/60">
                 <Info size={13} className="mt-0.5 shrink-0" />
-                <span>這裡會列出你建立的活動，以及被指派你擔任工作人員的活動。</span>
+                <span>{t("event.ownerNote")}</span>
               </div>
             </>
           )}
@@ -317,10 +323,10 @@ export default function StaffScanPage() {
         {/* QR Scanner */}
         <div className="rounded-lg border border-charcoal/10 bg-white p-4 space-y-3">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-semibold">QR 掃描</p>
+            <p className="text-sm font-semibold">{t("scanner.title")}</p>
             <button type="button" disabled={!eventId} onClick={() => setScannerOn((v) => !v)}
               className="flex items-center gap-1.5 rounded-lg border border-charcoal/15 px-3 py-1.5 text-xs font-semibold disabled:opacity-40">
-              {scannerOn ? <><CameraOff size={13} />關閉</> : <><Camera size={13} />開啟掃描</>}
+              {scannerOn ? <><CameraOff size={13} />{t("scanner.close")}</> : <><Camera size={13} />{t("scanner.open")}</>}
             </button>
           </div>
           <div id="qr-reader" className={scannerOn ? "overflow-hidden rounded-lg" : "hidden"} />
@@ -328,22 +334,22 @@ export default function StaffScanPage() {
 
         {/* Manual input */}
         <div className="rounded-lg border border-charcoal/10 bg-white p-4 space-y-3">
-          <p className="text-sm font-semibold">手動輸入 / 掃碼槍</p>
+          <p className="text-sm font-semibold">{t("manual.title")}</p>
           <div className="flex gap-2">
             <input ref={inputRef} value={manualCode}
               onChange={(e) => setManualCode(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && void lookup(manualCode)}
-              placeholder="輸入或掃描報到碼"
+              placeholder={t("manual.placeholder")}
               className="h-12 flex-1 rounded-lg border border-charcoal/15 bg-paper px-3 text-sm outline-none focus:border-mint"
               autoFocus />
             <button type="button"
               disabled={!manualCode.trim() || !eventId || isChecking}
               onClick={() => void lookup(manualCode)}
               className="h-12 rounded-lg bg-orange px-4 text-sm font-bold text-white disabled:opacity-40">
-              {isChecking ? <DotsLoading /> : "查詢"}
+              {isChecking ? <DotsLoading /> : t("manual.lookup")}
             </button>
           </div>
-          <p className="text-xs text-charcoal/50">掃碼槍掃描後會自動觸發</p>
+          <p className="text-xs text-charcoal/50">{t("manual.hint")}</p>
         </div>
 
         {/* 預覽卡 + 人數選擇（lookup 階段） */}
@@ -351,9 +357,9 @@ export default function StaffScanPage() {
           <div className="rounded-xl border-2 border-mint/40 bg-mint/10 p-5 space-y-4">
             {/* 姓名 */}
             <div>
-              <p className="text-xs font-semibold text-charcoal/50 mb-1">找到報名者</p>
+              <p className="text-xs font-semibold text-charcoal/50 mb-1">{t("preview.found")}</p>
               <p className="text-2xl font-extrabold">{preview.attendee.name}</p>
-              <p className="text-sm text-charcoal/60 mt-0.5">尾碼 …{preview.attendee.phoneLastThree}</p>
+              <p className="text-sm text-charcoal/60 mt-0.5">{t("preview.phoneSuffix", { suffix: preview.attendee.phoneLastThree })}</p>
             </div>
 
             {/* 人數名額條 */}
@@ -363,7 +369,7 @@ export default function StaffScanPage() {
             {preview.attendee.customFields && Object.keys(preview.attendee.customFields).length > 0 && (
               <div className="rounded-lg bg-white/70 px-3 py-2 space-y-1">
                 {Object.entries(preview.attendee.customFields).map(([k, v]) => (
-                  <p key={k} className="text-sm text-charcoal/80"><span className="font-semibold">{k}：</span>{v}</p>
+                  <p key={k} className="text-sm text-charcoal/80"><span className="font-semibold">{k}{t("fieldSeparator")}</span>{v}</p>
                 ))}
               </div>
             )}
@@ -376,13 +382,13 @@ export default function StaffScanPage() {
               if (remaining <= 0) return null;
               return (
                 <div className="rounded-lg bg-white/80 px-3 py-3 space-y-3">
-                  <p className="text-sm font-bold">本次報到幾人？</p>
+                  <p className="text-sm font-bold">{t("preview.howMany")}</p>
                   <div className="flex flex-wrap gap-2">
                     {Array.from({ length: remaining }, (_, i) => i + 1).map((n) => (
                       <button key={n} type="button"
                         onClick={() => setPendingCount(n)}
                         className={`h-11 min-w-[2.75rem] px-3 rounded-xl text-sm font-bold border-2 transition-colors ${pendingCount === n ? "border-orange bg-orange text-white shadow-sm" : "border-charcoal/15 bg-white text-charcoal hover:border-orange/40"}`}>
-                        {n} 人
+                        {t("preview.countPeople", { count: n })}
                       </button>
                     ))}
                   </div>
@@ -393,16 +399,16 @@ export default function StaffScanPage() {
             {/* 備註 */}
             <div className="space-y-1.5">
               <label className="flex items-center gap-1.5 text-xs font-semibold text-charcoal/60">
-                <StickyNote size={12} />備註
+                <StickyNote size={12} />{t("note.label")}
               </label>
               <textarea rows={2} value={note}
                 onChange={(e) => { setNote(e.target.value); setNoteSaved(false); setNoteMessage(""); }}
-                placeholder="輸入備註，所有工作人員可見…"
+                placeholder={t("note.placeholder")}
                 className="w-full resize-none rounded-lg border border-charcoal/15 bg-white px-3 py-2 text-sm outline-none focus:border-mint" />
               <button type="button" onClick={() => void saveNote(preview.attendee!.id)}
                 disabled={noteSaving}
                 className="rounded-lg bg-mint px-3 py-1.5 text-xs font-bold text-charcoal shadow-sm hover:bg-mint/90 disabled:opacity-40">
-                {noteSaving ? <>儲存中<DotsLoading /></> : noteSaved ? "✓ 已儲存" : "儲存備註"}
+                {noteSaving ? <>{t("note.saving")}<DotsLoading /></> : noteSaved ? t("note.saved") : t("note.save")}
               </button>
               {noteMessage && <p className="text-xs font-semibold text-red-600">{noteMessage}</p>}
             </div>
@@ -412,13 +418,13 @@ export default function StaffScanPage() {
               <button type="button"
                 onClick={() => { setPreview(null); setPendingCredential(null); setTimeout(() => inputRef.current?.focus(), 50); }}
                 className="h-12 flex-1 rounded-lg border border-charcoal/15 bg-white text-sm font-semibold text-charcoal/60">
-                取消
+                {t("actions.cancel")}
               </button>
               <button type="button"
                 disabled={isChecking || (preview.attendee.checkInCapacity ?? 1) <= (preview.attendee.checkInCount ?? 0)}
                 onClick={() => void confirmCheckIn()}
                 className="h-12 flex-[2] rounded-lg bg-orange text-sm font-bold text-white disabled:opacity-40">
-                {isChecking ? <>處理中<DotsLoading /></> : `確認報到 ${pendingCount} 人`}
+                {isChecking ? <>{t("actions.processing")}<DotsLoading /></> : t("actions.confirm", { count: pendingCount })}
               </button>
             </div>
           </div>
@@ -436,10 +442,10 @@ export default function StaffScanPage() {
                   <Icon size={22} className="text-white" strokeWidth={2.5} />
                 </span>
                 <div>
-                  <p className="text-lg font-extrabold tracking-tight">{cfg.label}</p>
+                  <p className="text-lg font-extrabold tracking-tight">{t(`result.${result.status}`)}</p>
                   {result.attendee && (
                     <p className="text-sm font-semibold text-charcoal/70">
-                      {result.attendee.name}・尾碼 …{result.attendee.phoneLastThree}
+                      {t("result.nameWithSuffix", { name: result.attendee.name, suffix: result.attendee.phoneLastThree })}
                     </p>
                   )}
                 </div>
@@ -450,7 +456,7 @@ export default function StaffScanPage() {
               {result.attendee?.customFields && Object.keys(result.attendee.customFields).length > 0 && (
                 <div className="rounded-lg bg-white/60 px-3 py-2 space-y-1">
                   {Object.entries(result.attendee.customFields).map(([k, v]) => (
-                    <p key={k} className="text-sm text-charcoal/80"><span className="font-semibold">{k}：</span>{v}</p>
+                    <p key={k} className="text-sm text-charcoal/80"><span className="font-semibold">{k}{t("fieldSeparator")}</span>{v}</p>
                   ))}
                 </div>
               )}
@@ -458,17 +464,17 @@ export default function StaffScanPage() {
               {result.attendee && (
                 <div className="space-y-1.5">
                   <label className="flex items-center gap-1.5 text-xs font-semibold text-charcoal/60">
-                    <StickyNote size={12} />工作人員備註
+                    <StickyNote size={12} />{t("note.staffLabel")}
                   </label>
                   <textarea rows={2} value={note}
                     onChange={(e) => { setNote(e.target.value); setNoteSaved(false); setNoteMessage(""); }}
-                    placeholder="輸入備註，所有工作人員可見…"
+                    placeholder={t("note.placeholder")}
                     className="w-full resize-none rounded-lg border border-charcoal/15 bg-white px-3 py-2 text-sm outline-none focus:border-mint" />
                   <button type="button"
                     onClick={() => void saveNote(result.attendee!.id)}
                     disabled={noteSaving}
                     className="rounded-lg bg-mint px-3 py-1.5 text-xs font-bold text-charcoal shadow-sm hover:bg-mint/90 disabled:opacity-40">
-                    {noteSaving ? <>儲存中<DotsLoading /></> : noteSaved ? "✓ 已儲存" : "儲存備註"}
+                    {noteSaving ? <>{t("note.saving")}<DotsLoading /></> : noteSaved ? t("note.saved") : t("note.save")}
                   </button>
                   {noteMessage && <p className="text-xs font-semibold text-red-600">{noteMessage}</p>}
                 </div>
@@ -485,7 +491,7 @@ export default function StaffScanPage() {
           <button type="button"
             onClick={() => { setScannerOn(false); router.push(`/admin/events/${eventId}`); }}
             className="w-full rounded-lg border border-charcoal/15 bg-white py-2 text-sm font-semibold">
-            返回後台
+            {t("backToDashboard")}
           </button>
         )}
       </div>
