@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import { BrandLogo } from "../../components/BrandLogo";
 import { apiFetch } from "../../lib/api";
 import { DotsLoading } from "../../components/DotsLoading";
+import { SIGNUP_BONUS_HEADLINE } from "../../lib/signup-bonus";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -136,6 +137,7 @@ export default function AdminLoginPage() {
         <p className="mt-3 text-center text-xs leading-5 text-charcoal/55">
           第一次使用？不用另外註冊，用 Google 登入會自動幫你建立帳號。
         </p>
+        <p className="mt-2 text-center text-xs font-bold leading-5 text-orange">{SIGNUP_BONUS_HEADLINE}</p>
       </section>
     </main>
   );

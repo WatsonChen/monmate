@@ -6,6 +6,7 @@ import { PricingPlayground } from "../components/PricingPlayground";
 import { ScenarioLinks } from "../components/ScenarioLinks";
 import { TierCards } from "../components/TierCards";
 import { FaqAccordion } from "../components/FaqAccordion";
+import { SIGNUP_BONUS_EXAMPLE_NOTE, SIGNUP_BONUS_HEADLINE, SIGNUP_BONUS_RULES } from "../lib/signup-bonus";
 import {
   Breadcrumb,
   CtaButton,
@@ -51,12 +52,16 @@ const hundredPlan = PRICING_TIERS.flatMap((t, i) =>
 
 const faq: [string, string][] = [
   [
+    "註冊有送點數嗎？",
+    `有。${SIGNUP_BONUS_HEADLINE}。${SIGNUP_BONUS_RULES}`,
+  ],
+  [
     "建立活動要收費嗎？",
     "不用。建立活動免費，只有新增或匯入報名者、以及解鎖品牌客製化時才會扣點。",
   ],
   [
     "100 人活動要多少錢？",
-    `100 人（含攜伴）需要 ${hundred.needed} 點。帳戶沒有餘額時，最少購買 ${hundredPlan}，約 ${formatTwd(hundred.total)}，活動後剩下 ${hundred.credits - hundred.needed} 點，可留到下一場使用。`,
+    `100 人（含攜伴）需要 ${hundred.needed} 點。${SIGNUP_BONUS_HEADLINE}，新帳號的第一場 100 人活動不用另外付費。帳戶沒有餘額時，最少購買 ${hundredPlan}，約 ${formatTwd(hundred.total)}，活動後剩下 ${hundred.credits - hundred.needed} 點，可留到下一場使用。`,
   ],
   [
     "活動設定的人數上限會扣點嗎？",
@@ -106,6 +111,12 @@ export default function PricingPage() {
               style={{ "--d": "180ms" } as React.CSSProperties}
             >
               建立活動免費。先儲值點數，之後新增或匯入報名者時依人數扣點，點數可以跨活動使用，用不完會保留在帳號中。
+            </p>
+            <p
+              className="pricing-rise mt-3 inline-block rounded-full bg-orange/10 px-3 py-1 text-sm font-bold text-orange"
+              style={{ "--d": "240ms" } as React.CSSProperties}
+            >
+              {SIGNUP_BONUS_HEADLINE}
             </p>
             <div className="pricing-rise mt-6" style={{ "--d": "300ms" } as React.CSSProperties}>
               <CtaButton />
@@ -194,7 +205,7 @@ export default function PricingPage() {
           </table>
         </div>
         <p className="mt-3 text-xs text-charcoal/60">
-          「本次需購買金額」是帳戶沒有餘額時，湊足本場所需點數的最低購買金額，不是每場都要重新付費；剩下的點數會保留在帳號，下一場活動可以繼續使用。實際金額以購買當下的方案價格為準。
+          「本次需購買金額」是帳戶沒有餘額時，湊足本場所需點數的最低購買金額，不是每場都要重新付費；剩下的點數會保留在帳號，下一場活動可以繼續使用。實際金額以購買當下的方案價格為準。{SIGNUP_BONUS_EXAMPLE_NOTE}
         </p>
       </Section>
 

@@ -14,6 +14,7 @@ import { perPointPrice } from "../lib/pricing";
 import { REFUND_TERMS_VERSION } from "../lib/refund-terms";
 import { PurchaseConsentDialog } from "./PurchaseConsentDialog";
 import { DotsLoading } from "./DotsLoading";
+import { SIGNUP_BONUS_RULES } from "../lib/signup-bonus";
 
 function formatDate(value: string) {
   return new Date(value).toLocaleString("zh-TW", {
@@ -48,6 +49,7 @@ const reasonLabel: Record<CreditTransactionReason, string> = {
   ATTENDEE_CREATE: "新增報名者",
   ATTENDEE_IMPORT: "匯入報名者",
   MANUAL_ADJUSTMENT: "人工調整",
+  SIGNUP_BONUS: "註冊贈點",
   FEATURE_UNLOCK: "解鎖進階功能"
 };
 
@@ -185,6 +187,7 @@ export function AdminBillingClient() {
           <p className="mt-2 text-xs text-charcoal/50">
             新增或匯入報名者時依實際人數扣點，活動的人數上限僅作為容量設定
           </p>
+          <p className="mt-1 text-xs text-charcoal/50">{SIGNUP_BONUS_RULES}</p>
         </section>
 
         {/* 購買方案 */}

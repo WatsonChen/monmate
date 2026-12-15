@@ -7,6 +7,10 @@ export type ApiError = {
 // 點數錢包最低可用餘額：帳戶層級的臨時額度（最多可先使用 3 點），與後端一致
 export const CREDIT_FLOOR = -3;
 
+// 新帳號註冊贈點（一次性），與後端 src/config/credit.ts 的 SIGNUP_BONUS_CREDITS 一致。
+// 網站上所有「註冊送 N 點」文案都從這個數字組出來，不要在頁面裡手寫。
+export const SIGNUP_BONUS_CREDITS = 100;
+
 // 點數不足（402 INSUFFICIENT_ATTENDEE_CREDITS）時後端附帶的細節，供儲值視窗使用
 export type InsufficientCreditsDetails = {
   required: number;
@@ -43,7 +47,8 @@ export type CreditTransactionReason =
   | "ATTENDEE_CREATE"
   | "ATTENDEE_IMPORT"
   | "MANUAL_ADJUSTMENT"
-  | "FEATURE_UNLOCK";
+  | "FEATURE_UNLOCK"
+  | "SIGNUP_BONUS";
 
 export type UserDTO = {
   id: string;

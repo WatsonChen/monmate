@@ -25,6 +25,7 @@ import { BrandLogo } from "./components/BrandLogo";
 import { CreditEstimator } from "./components/CreditEstimator";
 import { DemoVideoTrigger } from "./components/DemoVideoTrigger";
 import { FaqAccordion } from "./components/FaqAccordion";
+import { SIGNUP_BONUS_EXAMPLE_NOTE, SIGNUP_BONUS_HEADLINE, SIGNUP_BONUS_RULES } from "./lib/signup-bonus";
 import {
   BlobAccent,
   RingAccent,
@@ -303,7 +304,11 @@ const faqItems: [string, string][] = [
   ],
   [
     "100 人的活動要多少錢？",
-    `100 位報名者（含攜伴）共扣 100 點，購買 199 點方案 NT$${PRICING_TIERS[0].price}，剩下的點數會保留在帳號，下一場可以繼續使用。`,
+    `100 位報名者（含攜伴）共扣 100 點。${SIGNUP_BONUS_HEADLINE}，新帳號的第一場 100 人活動不用另外付費；之後或帳戶沒有餘額時，購買 199 點方案 NT$${PRICING_TIERS[0].price}，剩下的點數會保留在帳號，下一場可以繼續使用。`,
+  ],
+  [
+    "註冊有送點數嗎？",
+    `有。${SIGNUP_BONUS_HEADLINE}。${SIGNUP_BONUS_RULES}`,
   ],
   [
     "掃不到 QR Code 怎麼辦？",
@@ -311,7 +316,7 @@ const faqItems: [string, string][] = [
   ],
   [
     "點數怎麼算？可以跨活動用嗎？",
-    "儲值到帳號，每人 1 點（報名者與攜伴分別計算），品牌客製化每場 50 點，建立活動免費，點數可跨活動使用。價格區有試算器可預估整場預算。",
+    `儲值到帳號，每人 1 點（報名者與攜伴分別計算），品牌客製化每場 50 點，建立活動免費，點數可跨活動使用；${SIGNUP_BONUS_HEADLINE}。價格區有試算器可預估整場預算。`,
   ],
   ["同事可以一起顧報到桌嗎？", "可以，支援多帳號、多裝置同時上線。"],
   ["活動結束後可以整理資料嗎？", "可以查看報到狀態，並匯出報表對帳。"],
@@ -711,6 +716,9 @@ export default function HomePage() {
             <h2 className="mt-2 text-2xl font-bold">
               儲值點數，用多少扣多少
             </h2>
+            <p className="mt-3 inline-block rounded-full bg-orange/10 px-3 py-1 text-sm font-bold text-orange">
+              {SIGNUP_BONUS_HEADLINE}
+            </p>
             <p className="mt-3 text-sm leading-6 text-charcoal/65">
               先依需求購買點數，新增或匯入報名者依人數扣點，也能用來解鎖活動的進階功能；點數可以跨活動使用，不用每辦一場活動就重新開通，建立活動本身不額外收費。
             </p>
@@ -734,7 +742,7 @@ export default function HomePage() {
           <div className="md:col-span-2">
             <p className="mb-4 text-sm leading-6 text-charcoal/75">
               <span className="font-bold text-charcoal">費用範例：</span>
-              {priceExampleText}。每人 1 點，報名者與攜伴分別計算，建立活動免費。
+              {priceExampleText}。每人 1 點，報名者與攜伴分別計算，建立活動免費。{SIGNUP_BONUS_EXAMPLE_NOTE}
               <Link href="/pricing" className="ml-1 font-bold text-orange">
                 查看完整價格說明 →
               </Link>

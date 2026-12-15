@@ -3,6 +3,7 @@
 import { ChevronDown, Calculator } from "lucide-react";
 import { useState } from "react";
 import { BRANDING_CREDITS, cheapestPlan, describePlan, type PricingTier } from "../lib/pricing";
+import { SIGNUP_BONUS_EXAMPLE_NOTE } from "../lib/signup-bonus";
 
 const MAX_HEADCOUNT = 100000;
 
@@ -43,7 +44,7 @@ export function CreditEstimator({ tiers }: { tiers: PricingTier[] }) {
         <div className="overflow-hidden">
           <div className="px-5 pb-5">
             <p className="text-xs leading-5 text-charcoal/60">
-              每人 1 點，報名者與攜伴分別計算（1 位報名者帶 2 位同伴 = 3 點）；依新增或匯入的報名人數計算，不是當天實際到場人數。建立活動免費，人數上限只是容量設定、不會扣點。
+              每人 1 點，報名者與攜伴分別計算（1 位報名者帶 2 位同伴 = 3 點）；依新增或匯入的報名人數計算，不是當天實際到場人數。建立活動免費，人數上限只是容量設定、不會扣點。{SIGNUP_BONUS_EXAMPLE_NOTE}
             </p>
             <div className="mt-4 flex flex-wrap items-end gap-4">
               <label className="block">
