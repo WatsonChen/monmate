@@ -47,3 +47,49 @@
 - [使用指南總覽](https://www.monmate.tw/guides)
 - [關於 MonMate 與聯絡方式](https://www.monmate.tw/about)
 - [退款條款](https://www.monmate.tw/refund)
+
+## 多語言版本（Languages）
+每個頁面都有 English、日本語、한국어 版本，網址在繁中網址前加語言前綴：/en、/ja、/ko（繁中不加前綴）。例：價格說明 → https://www.monmate.tw/en/pricing
+隱私權條款與退款條款只有繁體中文版。
+
+### English
+- [Home](https://www.monmate.tw/en)
+- [Pricing](https://www.monmate.tw/en/pricing)
+- [School events](https://www.monmate.tw/en/scenarios/school)
+- [Seminars and courses](https://www.monmate.tw/en/scenarios/seminar)
+- [Existing Excel list](https://www.monmate.tw/en/scenarios/excel-list)
+- [Brand events and expos](https://www.monmate.tw/en/scenarios/brand-event)
+- [Community meetups](https://www.monmate.tw/en/scenarios/community)
+- [Guides](https://www.monmate.tw/en/guides)
+- [Backup check-in when the network is unreliable](https://www.monmate.tw/en/guides/offline-check-in)
+- [Export attendance reports](https://www.monmate.tw/en/guides/export-attendance-report)
+- [Customer story: elementary school](https://www.monmate.tw/en/cases/elementary-school)
+- [About and contact](https://www.monmate.tw/en/about)
+
+### 日本語
+- [Home](https://www.monmate.tw/ja)
+- [Pricing](https://www.monmate.tw/ja/pricing)
+- [School events](https://www.monmate.tw/ja/scenarios/school)
+- [Seminars and courses](https://www.monmate.tw/ja/scenarios/seminar)
+- [Existing Excel list](https://www.monmate.tw/ja/scenarios/excel-list)
+- [Brand events and expos](https://www.monmate.tw/ja/scenarios/brand-event)
+- [Community meetups](https://www.monmate.tw/ja/scenarios/community)
+- [Guides](https://www.monmate.tw/ja/guides)
+- [Backup check-in when the network is unreliable](https://www.monmate.tw/ja/guides/offline-check-in)
+- [Export attendance reports](https://www.monmate.tw/ja/guides/export-attendance-report)
+- [Customer story: elementary school](https://www.monmate.tw/ja/cases/elementary-school)
+- [About and contact](https://www.monmate.tw/ja/about)
+
+### 한국어
+- [Home](https://www.monmate.tw/ko)
+- [Pricing](https://www.monmate.tw/ko/pricing)
+- [School events](https://www.monmate.tw/ko/scenarios/school)
+- [Seminars and courses](https://www.monmate.tw/ko/scenarios/seminar)
+- [Existing Excel list](https://www.monmate.tw/ko/scenarios/excel-list)
+- [Brand events and expos](https://www.monmate.tw/ko/scenarios/brand-event)
+- [Community meetups](https://www.monmate.tw/ko/scenarios/community)
+- [Guides](https://www.monmate.tw/ko/guides)
+- [Backup check-in when the network is unreliable](https://www.monmate.tw/ko/guides/offline-check-in)
+- [Export attendance reports](https://www.monmate.tw/ko/guides/export-attendance-report)
+- [Customer story: elementary school](https://www.monmate.tw/ko/cases/elementary-school)
+- [About and contact](https://www.monmate.tw/ko/about)
